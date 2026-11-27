@@ -706,10 +706,10 @@ function checksMoc() {
   const o = $('cond').selectedOptions[0], rules = document.querySelector('input[name="rules"]:checked').value, tv = rules === 'ppp' ? o.dataset.ppp : o.dataset.pvp;
   if (Number.isFinite(moc) && tv !== '' && tv != null && moc !== +tv) warn('moc', 'МОС ' + moc + ' м відрізняється від таблиці (' + tv + ' м) для обраних умов польоту.');
   const ar = val('a-rel', 'МОСА · Нрел'), ap = val('a-per', 'МОСА · Нпер');
-  if (Number.isFinite(ar) && Number.isFinite(ap) && ap < ar) err('a-per', 'МОСА · Нпер (' + ap + ' м) менша за Нрел (' + ar + ' м): ΔНпер вийшла б від’ємною. Нпер має бути не меншою за Нрел.');
+  if (Number.isFinite(ar) && Number.isFinite(ap) && ap < ar) warn('a-per', 'МОСА: ΔНпер = Нпер − Нрел = ' + fm(ap - ar) + ' м (від’ємна). Це допустимо, якщо перешкода нижча за рельєф; лише перевірте, що Нпер (' + ap + ' м) введено правильно.');
   const nr = val('n-rel', 'МОСН · Нрел'), np = val('n-per', 'МОСН · Нпер'), el = val('n-elev', 'ELEV аеродрому');
   const qfe = val('n-qfe', 'QFE', { gt0: true }), qnh = val('n-qnh', 'QNH району', { gt0: true }), st = val('n-step', 'ΔH (баричний ступінь)', { gt0: true });
-  if (Number.isFinite(nr) && Number.isFinite(np) && np < nr) err('n-per', 'МОСН · Нпер (' + np + ' м) менша за Нрел (' + nr + ' м): ΔНпер вийшла б від’ємною. Нпер має бути не меншою за Нрел.');
+  if (Number.isFinite(nr) && Number.isFinite(np) && np < nr) warn('n-per', 'МОСН: ΔНпер = Нпер − Нрел = ' + fm(np - nr) + ' м (від’ємна). Це допустимо, якщо перешкода нижча за рельєф; лише перевірте, що Нпер (' + np + ' м) введено правильно.');
   if (Number.isFinite(el) && el < 0) warn('n-elev', 'ELEV = ' + el + ' м: від’ємна висота аеродрому — перевірте знак.');
   if (Number.isFinite(el) && Number.isFinite(nr) && nr < el) warn('n-rel', 'Нрел (' + nr + ' м) менша за ELEV (' + el + ' м): рельєф нижче за аеродром. Перевірте, чи це висоти в одній системі.');
   [['n-qfe', 'QFE', qfe], ['n-qnh', 'QNH району', qnh]].forEach(([id, n, v]) => { if (Number.isFinite(v) && v > 0 && (v < 600 || v > 800)) warn(id, n + ' = ' + v + ' мм рт. ст. поза звичним діапазоном 600–800. Можливо, введено в гПа (тоді переведіть: гПа × 0,75) або пропущено крапку.'); });
