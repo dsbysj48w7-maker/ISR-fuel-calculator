@@ -17,18 +17,18 @@
 /* Layout: tabs on top, stacked panels; two result cards side by side on wide screens. Same instrument-chart look as the circle calculator. */
 :root {
   --bg: #eef2f5; --surface: #ffffff; --soft: #e4edf3; --ink: #13232e; --muted: #58697a; --line: #d2dce4;
-  --red: #c62828; --accent: #1d5f7d; --accent-ink: #ffffff; --signal: #a85a12; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --ok: #2e7d4f; --red: #c62828; --accent: #1d5f7d; --accent-ink: #ffffff; --signal: #a85a12; --bad: #b3261e; --bad-bg: #fbe9e7;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
-    --red: #ff6b6b; --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
+    --ok: #6fcf97; --red: #ff6b6b; --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --red: #ff6b6b; --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
+  --ok: #6fcf97; --red: #ff6b6b; --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
   --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -59,7 +59,25 @@ input[type="text"], select {
   border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-variant-numeric: tabular-nums;
 }
 input.txt, select { font-family: var(--sans); font-weight: 400; }
-input[aria-invalid="true"] { border-color: var(--bad); }
+input[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+input[data-warn="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal); }
+.fmsg { font-size: 0.78rem; line-height: 1.3; }
+.fmsg.err { color: var(--bad); } .fmsg.warn { color: var(--signal); }
+.chk { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; }
+.chk details { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 2px 10px rgba(0,0,0,0.10); }
+.chk.err details { border-color: var(--bad); } .chk.warn details { border-color: var(--signal); }
+.chk summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; font-weight: 600; }
+.chk summary::-webkit-details-marker { display: none; }
+.chk summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
+.chk details[open] summary::after { content: "▴"; }
+.chk .ic, .chk .mi { flex: none; display: grid; place-items: center; border-radius: 50%; font: 700 14px/1 var(--sans); color: var(--bg); background: var(--ok); width: 24px; height: 24px; overflow: hidden; }
+.chk .mi { width: 20px; height: 20px; font-size: 13px; margin-top: 1px; }
+.chk.warn .ic, .chk .mi.warn { background: var(--signal); } .chk.err .ic, .chk .mi.err { background: var(--bad); }
+.chk .list { margin: 0; padding: 10px 12px 12px; list-style: none; display: grid; gap: 10px; max-height: 45vh; overflow: auto; border-top: 1px solid var(--line); }
+.chk .list li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 0.9rem; }
+.chk .go { padding: 2px 8px; font-size: 0.8rem; }
+.tabs button[data-chk="err"]::after, .tabs button[data-chk="warn"]::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+.tabs button[data-chk="err"]::after { background: var(--bad); } .tabs button[data-chk="warn"]::after { background: var(--signal); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg); }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
@@ -78,8 +96,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .sub { font-size: 0.82rem; color: var(--muted); }
 .note { font-size: 0.82rem; color: var(--muted); margin: 0; }
 .k { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.err { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 12px 14px; }
-.err ul { margin: 6px 0 0; padding-left: 18px; }
+.errbox { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 12px 14px; }
+.errbox ul { margin: 6px 0 0; padding-left: 18px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 .calc th { text-align: left; font: 400 0.9rem var(--sans); color: var(--muted); text-transform: none; letter-spacing: 0; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); white-space: normal; }
 .calc td { font: 500 0.95rem var(--mono); text-align: right; padding: 6px 0 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -104,6 +122,7 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 .ptshead { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
 #pts { display: grid; gap: 6px; }
+.takelbl { font-size: 0.9rem; font-weight: 600; }
 .pt .no { font: 500 0.8rem var(--mono); color: var(--muted); text-align: right; }
 .pt button { padding: 6px 0; }
 .pt .ctl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
@@ -111,6 +130,8 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
   .ptshead { display: none; }
   .pt { grid-template-columns: 26px repeat(3, minmax(0, 1fr)) 84px; row-gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
   .pt .nm { grid-column: 2 / 5; grid-row: 1; }
+  #takeoff .takelbl { grid-column: 2 / 6; }
+  #to-h { grid-column: 3; grid-row: 2; } #to-m { grid-column: 4; grid-row: 2; }
   .pt .ctl { grid-column: 5; grid-row: 1 / 3; align-self: stretch; grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
   .pt .sk { grid-column: 2; grid-row: 2; } .pt .hk { grid-column: 3; grid-row: 2; } .pt .mk { grid-column: 4; grid-row: 2; }
 }
@@ -142,6 +163,7 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
   </div>
 
   <section id="p-moc" class="stack" role="tabpanel" aria-labelledby="tab-moc">
+    <div class="chk ok" id="chk-moc"></div>
     <form class="panel" id="mf" autocomplete="off">
       <fieldset>
         <legend>Умови і поправка</legend>
@@ -215,6 +237,7 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
   </section>
 
   <section id="p-fuel" class="stack" role="tabpanel" aria-labelledby="tab-fuel" hidden>
+    <div class="chk ok" id="chk-fuel"></div>
     <form class="panel stack" id="ff" autocomplete="off">
       <div class="cols2">
         <fieldset>
@@ -242,6 +265,7 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
         <legend>Контрольні рубежі</legend>
         <p class="note">Назви і відстані взято з вашого прикладу, змініть їх на свій маршрут. Перший рубіж — аеродром вильоту, останній — посадка. Hрел — висота рельєфу (чорна лінія), HмБ — мінімально безпечна висота польоту (червона). За ними будується графік на сторінці та в PDF у сітці «Н, м».</p>
         <div class="ptshead"><span></span><span>Рубіж</span><span>S, км</span><span>Hрел, м</span><span style="color:var(--red)">HмБ, м</span><span></span></div>
+        <div class="pt" id="takeoff"><span class="no" aria-hidden="true">↑</span><span class="nm takelbl">Зліт — початкова висота</span><span class="sk"></span><input type="text" class="to" id="to-h" inputmode="decimal" placeholder="Hрел" aria-label="Зліт: Hрел, м"><input type="text" class="to" id="to-m" style="color:var(--red)" inputmode="decimal" placeholder="HмБ" aria-label="Зліт: HмБ, м"><span></span></div>
         <div id="pts"></div>
         <label class="fld"><span class="lbl">Вставити назви рубежів списком (кожна з нового рядка або через «;»)</span><textarea id="npaste" rows="3" class="txt" placeholder="Бережці&#10;Височьк&#10;Кладнів"></textarea></label>
         <div class="btns"><button type="button" id="applyn">Застосувати назви</button></div>
@@ -308,7 +332,7 @@ function calcFuel(p) {
   const kgPerL = p.fuelL > 0 ? p.fuelKg / p.fuelL : 0.8;
   const base = p.empty + p.crew + p.cargo;
   const toKg = p.qTo * p.tTo / 60;
-  const rows = [{ name: 'Зліт', start: true, remKg: p.fuelKg, remL: p.fuelKg / kgPerL, weight: base + p.fuelKg }];
+  const p0 = p.pts[0] || {}, rows = [{ name: 'Зліт', start: true, h: Number.isFinite(p.toH) ? p.toH : p0.h, m: Number.isFinite(p.toM) ? p.toM : p0.m, remKg: p.fuelKg, remL: p.fuelKg / kgPerL, weight: base + p.fuelKg }];
   let cumS = 0, cumT = 0, cumKg = toKg;
   p.pts.forEach((q, i) => {
     let s = null, t, kg;
@@ -511,13 +535,13 @@ function buildFuelPdf(fb, r, p, meta) {
   for (let i = 1; i < nR; i++) pg.line(GX, gy + i * rh, X1, gy + i * rh, 0.1);
   for (let j = 1; j < nc; j++) pg.line(GX + j * cw, gy, GX + j * cw, gy + nR * rh, 0.1);
   pg.rect(GX, gy, X1 - GX, nR * rh, { stroke: true, lw: 0.3 });
-  const hpos = h => { const c = Math.min(1800, Math.max(100, h));
-    const pos = c >= 1000 ? (1800 - c) / 100 : c >= 500 ? 8 + (1000 - c) / 500 : 9 + (500 - c) / 100;
+  const hpos = h => { const c = Math.min(1800, Math.max(0, h));
+    const pos = c >= 1000 ? (1800 - c) / 100 : c >= 500 ? 8 + (1000 - c) / 500 : c >= 100 ? 9 + (500 - c) / 100 : 13 + (100 - c) / 200;
     return gy + (pos + 0.5) * rh; };
   const RED = '0.78 0.06 0.06 rg', REDS = '0.78 0.06 0.06 RG';
   const trace = (key, stroke, fillc, up) => {
     const hp = [];
-    r.rows.forEach((rw, j) => { const h = rw.start ? (r.rows[1] && r.rows[1][key]) : rw[key]; if (Number.isFinite(h)) hp.push([GX + (j + 0.5) * cw, hpos(h), h, rw.start]); });
+    r.rows.forEach((rw, j) => { const h = rw[key]; if (Number.isFinite(h)) hp.push([GX + (j + 0.5) * cw, hpos(h), h, false]); });
     for (let k = 1; k < hp.length; k++) pg.line(hp[k - 1][0], hp[k - 1][1], hp[k][0], hp[k][1], 0.6, stroke);
     hp.forEach(q => { pg.rect(q[0] - 0.7, q[1] - 0.7, 1.4, 1.4, { fill: fillc }); if (!q[3]) pg.text(I(q[2]), q[0], q[1] + (up ? -1.2 : 2.6), 5, { align: 'c', col: stroke === '0 G' ? '0 g' : RED }); });
   };
@@ -622,9 +646,83 @@ showTab(location.hash === '#fuel' ? 'fuel' : 'moc');
 ['mf', 'af', 'nf', 'ff'].forEach(id => $(id).addEventListener('submit', e => e.preventDefault()));
 $('m-date').value = new Date().toLocaleDateString('uk-UA');
 
+/* checks: errors (block = no calculation) and warnings, shown as a badge + per-field marks */
+const plural = (n, a, b, c) => { const m = n % 100, d = n % 10; return m > 10 && m < 20 ? c : d === 1 ? a : d > 1 && d < 5 ? b : c; };
+const chkState = { moc: { open: false, cls: 'ok' }, fuel: { open: false, cls: 'ok' } };
+function mkChecker() {
+  const I = [];
+  const err = (id, msg, block = true) => I.push({ lvl: 'err', block, id, msg });
+  const warn = (id, msg) => I.push({ lvl: 'warn', id, msg });
+  const val = (id, label, o = {}) => {
+    const raw = String($(id).value).trim(), v = num(id);
+    if (raw === '') { if (!o.optional) err(id, label + ': поле порожнє — введіть число.'); return NaN; }
+    if (bad(v)) { err(id, label + ': «' + raw + '» не схоже на число. Потрібні цифри, десяткова кома або крапка.'); return NaN; }
+    if (o.min != null && v < o.min) { err(id, label + ': не може бути меншим за ' + o.min + ' (введено ' + raw + ').', o.block !== false); return v; }
+    if (o.gt0 && v <= 0) { err(id, label + ': має бути більше 0 (введено ' + raw + ').'); return v; }
+    return v;
+  };
+  return { I, err, warn, val };
+}
+function paint(scope, issues) {
+  const root = $('p-' + scope);
+  root.querySelectorAll('.fmsg').forEach(e => e.remove());
+  root.querySelectorAll('input').forEach(e => { e.setAttribute('aria-invalid', 'false'); e.removeAttribute('data-warn'); e.removeAttribute('title'); });
+  const byId = {};
+  issues.forEach(i => { (i.ids || (i.id ? [i.id] : [])).forEach(id => (byId[id] = byId[id] || []).push(i)); });
+  Object.keys(byId).forEach(id => {
+    const el = $(id); if (!el) return;
+    const list = byId[id], worst = list.some(i => i.lvl === 'err') ? 'err' : 'warn';
+    if (worst === 'err') el.setAttribute('aria-invalid', 'true'); else el.setAttribute('data-warn', 'true');
+    el.title = list.map(i => i.msg).join('\n');
+    const lab = el.closest('.fld');
+    if (lab && !el.closest('.pt')) {
+      const m = document.createElement('small'); m.className = 'fmsg ' + worst;
+      m.textContent = (list.find(i => i.lvl === worst) || list[0]).msg; lab.appendChild(m);
+    }
+  });
+  const nE = issues.filter(i => i.lvl === 'err').length, nW = issues.length - nE, cls = nE ? 'err' : nW ? 'warn' : 'ok', st = chkState[scope];
+  if (cls === 'err' && st.cls !== 'err') st.open = true;
+  st.cls = cls;
+  const head = cls === 'ok' ? 'Дані в нормі' : [nE ? nE + ' ' + plural(nE, 'помилка', 'помилки', 'помилок') : '', nW ? nW + ' ' + plural(nW, 'зауваження', 'зауваження', 'зауважень') : ''].filter(Boolean).join(' · ');
+  const ico = { ok: '✓', warn: '!', err: '×' };
+  const box = $('chk-' + scope); box.className = 'chk ' + cls;
+  const sorted = issues.slice().sort((a, b) => (a.lvl === 'err' ? 0 : 1) - (b.lvl === 'err' ? 0 : 1));
+  box.innerHTML = '<details' + (st.open && issues.length ? ' open' : '') + '><summary><span class="ic" aria-hidden="true">' + ico[cls] + '</span><span>' + head + '</span></summary>' +
+    (issues.length ? '<ul class="list">' + sorted.map(i => '<li><span class="mi ' + i.lvl + '" aria-hidden="true">' + ico[i.lvl] + '</span><span><span class="sr" style="position:absolute;left:-9999px">' + (i.lvl === 'err' ? 'Помилка: ' : 'Зауваження: ') + '</span>' + esc(i.msg) + '</span>' +
+      (i.id && $(i.id) ? '<button type="button" class="go" data-goto="' + i.id + '">До поля</button>' : '<span></span>') + '</li>').join('') + '</ul>' : '') + '</details>';
+  box.querySelector('details').addEventListener('toggle', e => { st.open = e.target.open; });
+  $('tab-' + scope).dataset.chk = cls;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-goto]'); if (!b) return;
+  const el = $(b.dataset.goto); if (!el) return;
+  el.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => el.focus({ preventScroll: true }), 250);
+});
+function checksMoc() {
+  const { I, err, warn, val } = mkChecker();
+  const moc = val('moc', 'МОС', { min: 0 }), t0 = val('t0', 't0 (температура)');
+  if (Number.isFinite(t0) && (t0 < -60 || t0 > 50)) warn('t0', 't0 = ' + t0 + ' °C виглядає нереалістично (звично від −60 до +50 °C). Перевірте знак і цифри.');
+  if (moc === 0) warn('moc', 'МОС = 0 м: запас над перешкодами відсутній.');
+  const o = $('cond').selectedOptions[0], rules = document.querySelector('input[name="rules"]:checked').value, tv = rules === 'ppp' ? o.dataset.ppp : o.dataset.pvp;
+  if (Number.isFinite(moc) && tv !== '' && tv != null && moc !== +tv) warn('moc', 'МОС ' + moc + ' м відрізняється від таблиці (' + tv + ' м) для обраних умов польоту.');
+  const ar = val('a-rel', 'МОСА · Нрел'), ap = val('a-per', 'МОСА · Нпер');
+  if (Number.isFinite(ar) && Number.isFinite(ap) && ap < ar) err('a-per', 'МОСА · Нпер (' + ap + ' м) менша за Нрел (' + ar + ' м): ΔНпер вийшла б від’ємною. Нпер має бути не меншою за Нрел.');
+  const nr = val('n-rel', 'МОСН · Нрел'), np = val('n-per', 'МОСН · Нпер'), el = val('n-elev', 'ELEV аеродрому');
+  const qfe = val('n-qfe', 'QFE', { gt0: true }), qnh = val('n-qnh', 'QNH району', { gt0: true }), st = val('n-step', 'ΔH (баричний ступінь)', { gt0: true });
+  if (Number.isFinite(nr) && Number.isFinite(np) && np < nr) err('n-per', 'МОСН · Нпер (' + np + ' м) менша за Нрел (' + nr + ' м): ΔНпер вийшла б від’ємною. Нпер має бути не меншою за Нрел.');
+  if (Number.isFinite(el) && el < 0) warn('n-elev', 'ELEV = ' + el + ' м: від’ємна висота аеродрому — перевірте знак.');
+  if (Number.isFinite(el) && Number.isFinite(nr) && nr < el) warn('n-rel', 'Нрел (' + nr + ' м) менша за ELEV (' + el + ' м): рельєф нижче за аеродром. Перевірте, чи це висоти в одній системі.');
+  [['n-qfe', 'QFE', qfe], ['n-qnh', 'QNH району', qnh]].forEach(([id, n, v]) => { if (Number.isFinite(v) && v > 0 && (v < 600 || v > 800)) warn(id, n + ' = ' + v + ' мм рт. ст. поза звичним діапазоном 600–800. Можливо, введено в гПа (тоді переведіть: гПа × 0,75) або пропущено крапку.'); });
+  if (Number.isFinite(st) && st > 0 && (st < 8 || st > 13)) warn('n-step', 'ΔH = ' + st + ' м/мм: біля землі баричний ступінь звично 8–12 м/мм.');
+  if ([el, qfe, qnh, st].every(Number.isFinite) && st > 0) {
+    const d = qfe + el / st - qnh;
+    if (Math.abs(d) > 10) warn('n-qnh', 'QNH аеродрому (QFE + ELEV/ΔH = ' + fm(qfe + el / st) + ') відрізняється від QNH району (' + qnh + ') на ' + fm(Math.abs(d)) + ' мм: поправка ΔНбар буде ' + fm(-d * st) + ' м. Перевірте QFE і QNH.');
+  }
+  return I;
+}
 /* safe altitude */
 const stepRows = rows => '<table class="calc"><tbody>' + rows.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('') + '</tbody></table>';
-const errBox = (t, list) => '<div class="err"><strong>' + t + '</strong><ul>' + list.map(e => '<li>' + e + '</li>').join('') + '</ul></div>';
+const errBox = (t, list) => '<div class="errbox"><strong>' + t + '</strong><ul>' + list.map(e => '<li>' + e + '</li>').join('') + '</ul></div>';
 const dtRow = a => ['ΔНтемп = Нвипр · (15 − t0) / 300', a.dt > 0 ? '+' + fm(a.dt) + ' м' : '0 м'];
 
 function applyTable() {
@@ -635,21 +733,22 @@ function applyTable() {
   if (v !== '') $('moc').value = v;
 }
 function renderMoc() {
-  const moc = num('moc'), t0 = num('t0'), common = [];
-  if (bad(moc) || moc < 0) common.push('МОС: число від 0 і більше.');
-  if (bad(t0)) common.push('t0: температура числом, °C.');
+  const issues = checksMoc(), blk = ids => issues.some(i => i.block && ids.includes(i.id));
+  const moc = num('moc'), t0 = num('t0');
   const pa = { moc, t0, hrel: num('a-rel'), hper: num('a-per') };
   const pn = { moc, t0, hrel: num('n-rel'), hper: num('n-per'), elev: num('n-elev'), qfe: num('n-qfe'), qnhr: num('n-qnh'), step: num('n-step') };
-  const ea = common.concat(validateMoc(pa, false)), en = common.concat(validateMoc(pn, true));
-  ['moc', 't0', 'a-rel', 'a-per', 'n-rel', 'n-per', 'n-elev', 'n-qfe', 'n-qnh', 'n-step'].forEach(id => $(id).setAttribute('aria-invalid', bad(num(id)) ? 'true' : 'false'));
+  const common = ['moc', 't0'];
+  const ea = blk(common.concat(['a-rel', 'a-per'])) ? ['Виправте поля, позначені червоним. Деталі — у списку зверху.'] : [];
+  const en = blk(common.concat(['n-rel', 'n-per', 'n-elev', 'n-qfe', 'n-qnh', 'n-step'])) ? ['Виправте поля, позначені червоним. Деталі — у списку зверху.'] : [];
+  paint('moc', issues);
   let a = null, n = null;
-  if (ea.length) $('ra').innerHTML = errBox('Перевірте дані', ea);
+  if (ea.length) $('ra').innerHTML = errBox('Розрахунок неможливий', ea);
   else {
     a = calcMoca(pa);
     $('ra').innerHTML = stepRows([['ΔНпер = Нпер − Нрел', fm(a.dper) + ' м'], ['Нвипр = Нпер + МОС', fm(a.hv) + ' м'], dtRow(a), ['Нвипр + ΔНтемп', fm(a.sum) + ' м']]) +
       '<div class="final"><span>МОСА</span><b>' + fm(a.res) + ' м</b></div><p class="note">Округлено вгору до 10 м.</p>';
   }
-  if (en.length) $('rn').innerHTML = errBox('Перевірте дані', en);
+  if (en.length) $('rn').innerHTML = errBox('Розрахунок неможливий', en);
   else {
     n = calcMocn(pn);
     $('rn').innerHTML = stepRows([['ΔНрел = Нрел − ELEV', fm(n.drel) + ' м'], ['ΔНпер = Нпер − Нрел', fm(n.dper) + ' м'],
@@ -730,15 +829,15 @@ function setHeights(list, key) { pts.forEach((q, i) => { q[key] = i < list.lengt
 const listH = () => $('hpaste').value.split(/[\s;]+/).filter(Boolean).map(parseNum);
 $('applyh').addEventListener('click', () => setHeights(listH(), 'h'));
 $('applym').addEventListener('click', () => setHeights(listH(), 'm'));
-$('autom').addEventListener('click', () => { const m = num('madd'); if (bad(m)) { $('madd').setAttribute('aria-invalid', 'true'); return; } $('madd').setAttribute('aria-invalid', 'false'); pts.forEach(q => { q.m = Number.isFinite(q.h) ? q.h + m : NaN; }); renderPts(); renderFuel(); });
-$('clearh').addEventListener('click', () => { $('hpaste').value = ''; pts.forEach(q => { q.h = NaN; q.m = NaN; }); renderPts(); renderFuel(); });
+$('autom').addEventListener('click', () => { const m = num('madd'); if (bad(m)) { $('madd').setAttribute('aria-invalid', 'true'); return; } $('madd').setAttribute('aria-invalid', 'false'); pts.forEach(q => { q.m = Number.isFinite(q.h) ? q.h + m : NaN; }); { const th = num('to-h'); $('to-m').value = Number.isFinite(th) ? String(th + m).replace('.', ',') : ''; } renderPts(); renderFuel(); });
+$('clearh').addEventListener('click', () => { $('hpaste').value = ''; $('to-h').value = ''; $('to-m').value = ''; pts.forEach(q => { q.h = NaN; q.m = NaN; }); renderPts(); renderFuel(); });
 function profileSvg(r) {
-  const PS = r.rows.filter(x => !x.start);
+  const PS = r.rows;
   const sh = PS.filter(x => Number.isFinite(x.h)), sm = PS.filter(x => Number.isFinite(x.m));
   if (sh.length < 2 && sm.length < 2) return '';
   const W = 640, H = 210, L = 44, R = 14, T = 22, B = 34;
   const all = sh.map(x => x.h).concat(sm.map(x => x.m));
-  const lo = Math.floor((Math.min(...all) - 20) / 50) * 50, hi = Math.ceil((Math.max(...all) + 30) / 50) * 50;
+  const lo = Math.min(0, Math.floor(Math.min(...all) / 50) * 50), hi = Math.ceil((Math.max(...all) + 30) / 200) * 200;
   const tot = r.tot.S || 1, X = x => L + (x.cumS || 0) / tot * (W - L - R), Y = h => T + (hi - h) / (hi - lo) * (H - T - B);
   let g = '';
   for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + I(v) + '</text>'; }
@@ -760,13 +859,69 @@ function profileSvg(r) {
 function readFuel() {
   const l = String($('f-l').value).trim();
   return { empty: num('f-empty'), crew: num('f-crew'), cargo: num('f-cargo'), fuelKg: num('f-kg'), fuelL: l === '' ? 0 : num('f-l'),
-    v: num('f-v'), q: num('f-q'), qTo: num('f-qto'), tTo: num('f-tto'), pts: pts.map(x => ({ name: x.name, s: x.s, h: x.h, m: x.m })) };
+    toH: num('to-h'), toM: num('to-m'), v: num('f-v'), q: num('f-q'), qTo: num('f-qto'), tTo: num('f-tto'), pts: pts.map(x => ({ name: x.name, s: x.s, h: x.h, m: x.m })) };
+}
+function checksFuel() {
+  const { I, err, warn, val } = mkChecker();
+  val('f-empty', 'Вага порожнього ПС', { min: 0 }); val('f-crew', 'Вага екіпажу', { min: 0 }); val('f-cargo', 'Вага вантажу', { min: 0 });
+  const kg = val('f-kg', 'Паливо, кг', { min: 0 }), l = val('f-l', 'Паливо, л', { min: 0, optional: true });
+  if (Number.isFinite(kg) && Number.isFinite(l) && l > 0) {
+    const d = kg / l;
+    if (d < 0.74 || d > 0.86) warn('f-l', 'Щільність палива ' + d.toFixed(3).replace('.', ',') + ' кг/л: для авіаційного керосину звично 0,78–0,82. Перевірте кг і літри.');
+  }
+  const v = val('f-v', 'V пр (швидкість)', { gt0: true });
+  if (Number.isFinite(v) && v > 0 && (v < 50 || v > 300)) warn('f-v', 'V пр = ' + v + ' км/год — незвично для вертольота. Перевірте, що це км/год, а не м/с чи вузли.');
+  const q = val('f-q', 'Q маршрут', { min: 0 }); val('f-qto', 'Q зліт', { min: 0 }); const tt = val('f-tto', 'Час зльоту', { min: 0 });
+  if (q === 0) warn('f-q', 'Q маршрут = 0: витрата палива на маршруті буде нульовою.');
+  if (Number.isFinite(tt) && tt > 15) warn('f-tto', 'Час зльоту ' + tt + ' хв — незвично довго.');
+  if (pts.length < 2) err(null, 'Потрібно щонайменше два рубежі (вильот і посадка).');
+  const low = [], moc = num('moc'), hasH = pts.filter(x => Number.isFinite(x.h)).length, hasM = pts.filter(x => Number.isFinite(x.m)).length;
+  {
+    const h = val('to-h', 'Зліт: Hрел', { min: 0, optional: true, block: false }), m = val('to-m', 'Зліт: HмБ', { min: 0, optional: true, block: false });
+    if (h > 1800) warn('to-h', 'Зліт: Hрел ' + h + ' м вище за шкалу бланка (1800 м).');
+    if (m > 1800) warn('to-m', 'Зліт: HмБ ' + m + ' м вище за шкалу бланка (1800 м).');
+    if (Number.isFinite(h) && Number.isFinite(m)) {
+      if (m < h) err('to-m', 'Зліт: HмБ (' + m + ' м) нижче за Hрел (' + h + ' м) — політ під рельєфом.', false);
+      else if (Number.isFinite(moc) && moc > 0 && m - h < moc) low.push({ id: 'to-m', d: m - h, nm: 'Зліт' });
+    }
+  }
+  pts.forEach((x, i) => {
+    const nm = 'Рубіж ' + (i + 1) + (x.name.trim() ? ' «' + x.name.trim() + '»' : '');
+    if (!x.name.trim()) warn('nm' + i, nm + ': порожня назва — у PDF клітинка буде порожня.');
+    if (i > 0) {
+      const s = val('sk' + i, nm + ': відстань S', { min: 0 });
+      if (s === 0) warn('sk' + i, nm + ': S = 0 км — ділянка нульової довжини.');
+      if (s > 100) warn('sk' + i, nm + ': S = ' + s + ' км на одній ділянці — перевірте.');
+    }
+    const h = val('hk' + i, nm + ': Hрел', { min: 0, optional: true, block: false }), m = val('mk' + i, nm + ': HмБ', { min: 0, optional: true, block: false });
+    if (h > 1800) warn('hk' + i, nm + ': Hрел ' + h + ' м вище за шкалу бланка (1800 м) — у PDF точка стане на верхню межу.');
+    if (m > 1800) warn('mk' + i, nm + ': HмБ ' + m + ' м вище за шкалу бланка (1800 м) — у PDF точка стане на верхню межу.');
+    if (Number.isFinite(h) && Number.isFinite(m)) {
+      if (m < h) err('mk' + i, nm + ': HмБ (' + m + ' м) нижче за Hрел (' + h + ' м) — політ під рельєфом.', false);
+      else if (Number.isFinite(moc) && moc > 0 && m - h < moc) low.push({ id: 'mk' + i, d: m - h, nm });
+    }
+  });
+  if (low.length) {
+    const mn = low.reduce((a, b) => b.d < a.d ? b : a);
+    I.push({ lvl: 'warn', id: low[0].id, ids: low.map(x => x.id), msg: 'Запас HмБ над рельєфом менший за МОС (' + moc + ' м) на ' + low.length + ' ' + plural(low.length, 'рубежі', 'рубежах', 'рубежах') + '. Найменший — ' + fm(mn.d) + ' м (' + mn.nm + '). Позначені поля HмБ.' });
+  }
+  if (hasH && hasH < pts.length) warn('hk' + pts.findIndex(x => !Number.isFinite(x.h)), 'Hрел вказана на ' + hasH + ' з ' + pts.length + ' рубежів — на графіку й у PDF рубежі без висоти пропускаються.');
+  if (hasM && hasM < pts.length) warn('mk' + pts.findIndex(x => !Number.isFinite(x.m)), 'HмБ вказана на ' + hasM + ' з ' + pts.length + ' рубежів — на графіку й у PDF рубежі без висоти пропускаються.');
+  return I;
 }
 function renderFuel() {
-  const p = readFuel(), errs = validateFuel(p);
-  ['f-empty', 'f-crew', 'f-cargo', 'f-kg', 'f-v', 'f-q', 'f-qto', 'f-tto'].forEach(id => $(id).setAttribute('aria-invalid', bad(num(id)) ? 'true' : 'false'));
-  if (errs.length) { lastFuel = null; $('rf').innerHTML = '<div class="panel">' + errBox('Перевірте дані', errs) + '</div>'; return; }
+  const p = readFuel(), issues = checksFuel();
+  if (issues.some(i => i.block)) {
+    lastFuel = null; paint('fuel', issues);
+    $('rf').innerHTML = '<div class="panel">' + errBox('Розрахунок неможливий', ['Виправте поля, позначені червоним. Деталі — у списку зверху.']) + '</div>'; return;
+  }
   const r = calcFuel(p); lastFuel = { r, p };
+  {
+    const t = r.tot;
+    if (t.remKg < 0) issues.push({ lvl: 'err', block: false, id: 'f-kg', msg: 'Палива не вистачає: потрібно ' + I(t.burnKg) + ' кг (зліт + маршрут), заправлено ' + I(p.fuelKg) + ' кг — бракує ' + I(-t.remKg) + ' кг.' });
+    else if (t.endSec < 1800) issues.push({ lvl: 'warn', id: 'f-kg', msg: 'Залишок палива на кінець маршруту — лише ~' + Math.floor(t.endSec / 60) + ' хв польоту. Перевірте, чи достатньо аварійного запасу за вашими нормами.' });
+    paint('fuel', issues);
+  }
   const t = r.tot, neg = t.remKg < 0;
   const hm = sec => Math.floor(sec / 3600) + ' год ' + pad2(Math.floor(sec % 3600 / 60)) + ' хв';
   const body = r.rows.map(rw => {
@@ -788,7 +943,7 @@ function renderFuel() {
     '<div class="panel"><div class="btns"><button type="button" class="primary" id="pdf-fuel">Зберегти PDF</button><span class="sub" id="st-fuel" aria-live="polite"></span></div></div>';
   $('pdf-fuel').addEventListener('click', () => exportPdf('fuel'));
 }
-['f-empty', 'f-crew', 'f-cargo', 'f-kg', 'f-l', 'f-v', 'f-q', 'f-qto', 'f-tto'].forEach(id => $(id).addEventListener('input', renderFuel));
+['f-empty', 'f-crew', 'f-cargo', 'f-kg', 'f-l', 'f-v', 'f-q', 'f-qto', 'f-tto', 'to-h', 'to-m'].forEach(id => $(id).addEventListener('input', renderFuel));
 
 /* PDF export */
 let fontsP = null;
