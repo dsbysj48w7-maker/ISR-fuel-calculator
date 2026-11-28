@@ -4,12 +4,12 @@
 <meta name="theme-color" content="#1d5f7d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Паливо і МОС">
+<meta name="apple-mobile-web-app-title" content="Калькулятор ІШР">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>[hidden]{display:none!important}body{margin:0}html{color-scheme:light dark}</style>
-<title>Безпечна висота і паливо</title>
+<title>Калькулятор ІШР</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -17,18 +17,18 @@
 /* Layout: tabs on top, stacked panels; two result cards side by side on wide screens. Same instrument-chart look as the circle calculator. */
 :root {
   --bg: #eef2f5; --surface: #ffffff; --soft: #e4edf3; --ink: #13232e; --muted: #58697a; --line: #d2dce4;
-  --ok: #2e7d4f; --red: #c62828; --accent: #1d5f7d; --accent-ink: #ffffff; --signal: #a85a12; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --ok: #2e7d4f; --t-circle: #1d5f7d; --t-moc: #b3541a; --t-fuel: #2c7a4b; --tc-ink: #ffffff; --hero-a: #1d5f7d; --hero-b: #123a50; --hero-ink: #ffffff; --hm1: 100%; --hm2: 55%; --hbase: #000000; --red: #c62828; --accent: #1d5f7d; --accent-ink: #ffffff; --signal: #a85a12; --bad: #b3261e; --bad-bg: #fbe9e7;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
-    --ok: #6fcf97; --red: #ff6b6b; --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
+    --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ok: #6fcf97; --red: #ff6b6b; --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
+  --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
   --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -76,7 +76,7 @@ input[data-warn="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var
 .chk .list { margin: 0; padding: 10px 12px 12px; list-style: none; display: grid; gap: 10px; max-height: 45vh; overflow: auto; border-top: 1px solid var(--line); }
 .chk .list li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 0.9rem; }
 .chk .go { padding: 2px 8px; font-size: 0.8rem; }
-.tabs button[data-chk="err"]::after, .tabs button[data-chk="warn"]::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 6px; vertical-align: middle; }
+.tabs button[data-chk="err"]::after, .tabs button[data-chk="warn"]::after { content: ""; position: absolute; top: 6px; right: 6px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--surface); }
 .tabs button[data-chk="err"]::after { background: var(--bad); } .tabs button[data-chk="warn"]::after { background: var(--signal); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg); }
@@ -84,10 +84,32 @@ input[data-warn="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var
 .seg label { text-align: center; padding: 8px 10px; cursor: pointer; font-weight: 500; }
 .seg input:checked + label { background: var(--accent); color: var(--accent-ink); }
 .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
-.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 14px; margin-bottom: -1px; font: 500 1rem var(--sans); color: var(--muted); cursor: pointer; }
-.tabs button:hover { color: var(--ink); border-color: transparent; }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tabs button { --tc: var(--accent); position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 12px; margin: 0; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: 600 1.02rem/1.2 var(--sans); text-wrap: balance; }
+@supports (background: color-mix(in srgb, red 10%, white)) {
+  .tabs button { border-color: color-mix(in srgb, var(--tc) 40%, var(--line)); background: color-mix(in srgb, var(--tc) 10%, var(--surface)); }
+}
+.tabs button svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--tc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tabs button:hover { border-color: var(--tc); }
+.tabs button[aria-selected="true"] { background: var(--tc); border-color: var(--tc); color: var(--tc-ink); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+.tabs button[aria-selected="true"] svg { stroke: var(--tc-ink); }
+#tab-circle { --tc: var(--t-circle); } #tab-moc { --tc: var(--t-moc); } #tab-fuel { --tc: var(--t-fuel); }
+@media (max-width: 700px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; gap: 8px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.12);
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+  .tabs button { flex-direction: column; gap: 3px; padding: 8px 4px; font-size: 0.74rem; border-radius: 12px; }
+  .tabs button svg { width: 22px; height: 22px; }
+}
+.hero { position: relative; overflow: hidden; border-radius: 16px; padding: 22px 20px; color: var(--hero-ink); background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero { --tc: var(--t-circle); }
+.hero[data-for="moc"] { --tc: var(--t-moc); } .hero[data-for="fuel"] { --tc: var(--t-fuel); }
+@supports (background: color-mix(in srgb, red 10%, white)) {
+  .hero { background: linear-gradient(135deg, color-mix(in srgb, var(--tc) var(--hm1), var(--hbase)), color-mix(in srgb, var(--tc) var(--hm2), var(--hbase))); }
+}
+.hero h1 { color: inherit; } .hero .eyebrow, .hero .lede { color: inherit; opacity: 0.85; }
+.hero svg { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); width: 220px; height: auto; opacity: 0.16; pointer-events: none; }
+.hero > div { position: relative; max-width: 62ch; }
 button { font: 500 0.9rem var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
 button:hover { border-color: var(--accent); }
 button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
@@ -139,13 +161,68 @@ details { font-size: 0.9rem; }
 summary { cursor: pointer; color: var(--accent); font-weight: 500; }
 details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
+/* circle tab (scoped) */
+#p-circle .clayout { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 900px) { #p-circle .clayout { grid-template-columns: 320px minmax(0, 1fr); } #p-circle .inputs { position: sticky; top: 64px; } }
+#p-circle .inputs { display: grid; gap: 18px; }
+#p-circle .results { display: grid; gap: 16px; min-width: 0; }
+#p-circle .summary > div { padding: 14px 16px; }
+#p-circle .mid { font: 500 1.05rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+#p-circle h2 { margin: 0 0 10px; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+#p-circle .scroll { overflow-x: auto; }
+#p-circle th { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#p-circle td { font: 500 0.95rem var(--mono); text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#p-circle tr:last-child td { border-bottom: 0; }
+#p-circle th:first-child, #p-circle td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); font-family: var(--sans); font-weight: 500; }
+#p-circle .mk { color: var(--accent); font-weight: 600; }
+#p-circle .kz { color: var(--signal); }
+#p-circle .note { margin: 10px 0 0; }
+#p-circle textarea { width: 100%; min-height: 150px; font: 13px/1.4 var(--mono); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+#p-circle .diagram svg { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 auto; }
+#p-circle .diagram text { font-family: var(--mono); font-size: 13px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+#p-circle .diagram .m { fill: var(--accent); font-weight: 600; }
+#p-circle .diagram .z { fill: var(--signal); }
+#p-circle .diagram .dim { fill: var(--muted); font-size: 11px; }
+#p-circle .diagram .bp { font-weight: 600; }
+#p-circle .diagram .brg { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+#p-circle .diagram .bc { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+#p-circle .diagram .track { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+#p-circle .diagram .rw { fill: var(--soft); stroke: var(--ink); stroke-width: 1.5; }
+#p-circle .diagram .pt { fill: var(--accent); }
+#p-circle .diagram .ptl { fill: var(--accent); font-weight: 600; }
+#p-circle .diagram .ah { fill: var(--ink); }
+#p-circle .diagram .wind { stroke: var(--signal); stroke-width: 2; fill: none; }
+#p-circle .diagram .wh { fill: var(--signal); }
+#p-circle details { font-size: 0.9rem; }
+#p-circle summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+#p-circle details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+#p-circle details code { font-family: var(--mono); color: var(--ink); }
 </style>
 
 <main class="wrap">
-  <header>
-    <p class="eyebrow">Інженерно-штурманський розрахунок</p>
-    <h1>Безпечна висота і паливо</h1>
-    <p class="lede">МОСА та МОСН за методикою з вашого аркуша і розрахунок палива по рубежах маршруту. Готовий результат зберігається в PDF у вигляді бланка.</p>
+  <header class="hero" data-for="circle">
+    <svg viewBox="0 0 220 120" aria-hidden="true"><rect x="12" y="14" width="196" height="92" rx="46" fill="none" stroke="currentColor" stroke-width="5"/><rect x="82" y="104" width="56" height="12" rx="3" fill="currentColor"/><path d="M110 40l10 26h-20z" fill="currentColor"/></svg>
+    <div>
+      <p class="eyebrow">Навігація · розрахунок кола</p>
+      <h1>Політ по колу</h1>
+      <p class="lede">Магнітні курси, кути зносу, шляхова швидкість, час етапів, МПР і ККР для лівого та правого кола.</p>
+    </div>
+  </header>
+  <header class="hero" data-for="moc" hidden>
+    <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M6 112l56-86 38 56 26-36 88 66z" fill="currentColor"/><circle cx="170" cy="30" r="12" fill="currentColor"/></svg>
+    <div>
+      <p class="eyebrow">Мінімально безпечна висота</p>
+      <h1>МОСА та МОСН</h1>
+      <p class="lede">Висота польоту над перешкодами за таблицею МОС із температурною поправкою. Результат зберігається в PDF у вигляді бланка.</p>
+    </div>
+  </header>
+  <header class="hero" data-for="fuel" hidden>
+    <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M110 8c26 32 52 56 52 88a52 52 0 0 1-104 0c0-32 26-56 52-88z" fill="none" stroke="currentColor" stroke-width="6"/><path d="M84 92a26 26 0 0 0 26 26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+    <div>
+      <p class="eyebrow">Інженерно-штурманський розрахунок</p>
+      <h1>Паливо по маршруту</h1>
+      <p class="lede">Витрата й залишок палива по рубежах, висоти рельєфу та безпечна висота на графіку. Результат зберігається в PDF у вигляді бланка.</p>
+    </div>
   </header>
 
   <details class="panel" id="meta">
@@ -158,11 +235,62 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
   </details>
 
   <div class="tabs" role="tablist" aria-label="Розрахунок">
-    <button type="button" role="tab" id="tab-moc" aria-controls="p-moc" aria-selected="true">Безпечна висота</button>
-    <button type="button" role="tab" id="tab-fuel" aria-controls="p-fuel" aria-selected="false" tabindex="-1">Паливо</button>
+    <button type="button" role="tab" id="tab-circle" aria-controls="p-circle" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="6"/><path d="M12 9.5l1.6 3.5h-3.2z"/></svg><span>Коло</span></button>
+    <button type="button" role="tab" id="tab-moc" aria-controls="p-moc" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l6.5-11 4 6.5 3-4.5 5.5 9z"/></svg><span>Безпечна висота</span></button>
+    <button type="button" role="tab" id="tab-fuel" aria-controls="p-fuel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.2 4 6 7 6 11a6 6 0 0 1-12 0c0-4 2.8-7 6-11z"/></svg><span>Паливо</span></button>
   </div>
 
-  <section id="p-moc" class="stack" role="tabpanel" aria-labelledby="tab-moc">
+  <section id="p-circle" class="stack" role="tabpanel" aria-labelledby="tab-circle">
+    <div class="chk ok" id="chk-circle"></div>
+    <div class="clayout">
+      <form id="c-f" class="panel inputs" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend>Курс і коло</legend>
+          <label class="fld"><span class="lbl"><b>МКпос</b>, град</span><input type="text" id="c-mk" inputmode="decimal" value="131"></label>
+          <div class="seg" role="radiogroup" aria-label="Напрямок кола">
+            <input type="radio" name="cdir" id="c-dir-left" value="left"><label for="c-dir-left">Ліве</label>
+            <input type="radio" name="cdir" id="c-dir-right" value="right" checked><label for="c-dir-right">Праве</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Швидкість, км/год</legend>
+          <div class="row">
+            <label class="fld"><span class="lbl"><b>V</b> гор. політ</span><input type="text" id="c-vg" inputmode="decimal" value="200"></label>
+            <label class="fld"><span class="lbl"><b>V</b> набір/зниж.</span><input type="text" id="c-vz" inputmode="decimal" value="120"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Вітер (метеорологічний)</legend>
+          <div class="row">
+            <label class="fld"><span class="lbl"><b>δм</b>, град</span><input type="text" id="c-dm" inputmode="decimal" value="90"></label>
+            <label class="fld"><span class="lbl"><b>U</b>, м/с</span><input type="text" id="c-u" inputmode="decimal" value="8"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Довжини ділянок, км</legend>
+          <div class="row">
+            <label class="fld"><span class="lbl">Зліт → 1р</span><input type="text" id="c-s1" inputmode="decimal" value="2"></label>
+            <label class="fld"><span class="lbl">1р → 2р</span><input type="text" id="c-s2" inputmode="decimal" value="2.5"></label>
+            <label class="fld"><span class="lbl">2р → 3р</span><input type="text" id="c-s3" inputmode="decimal" value="5"></label>
+            <label class="fld"><span class="lbl">3р → 4р</span><input type="text" id="c-s4" inputmode="decimal" value="2.5"></label>
+            <label class="fld"><span class="lbl">4р → посадка</span><input type="text" id="c-s5" inputmode="decimal" value="2"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Метод</legend>
+          <label class="fld"><span class="lbl">Розрахунок W і КЗ</span>
+            <select id="c-method">
+              <option value="simple" selected>Спрощений (як на НЛ-10м)</option>
+              <option value="exact">Точний (тригонометрія)</option>
+            </select>
+          </label>
+        </fieldset>
+      </form>
+      <section class="results" id="c-out" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <section id="p-moc" class="stack" role="tabpanel" aria-labelledby="tab-moc" hidden>
     <div class="chk ok" id="chk-moc"></div>
     <form class="panel" id="mf" autocomplete="off">
       <fieldset>
@@ -631,24 +759,36 @@ const parseNum = v => parseFloat(String(v).replace(',', '.').trim());
 let lastMoc = null, lastFuel = null;
 
 /* tabs */
+const TABS = ['circle', 'moc', 'fuel'];
 function showTab(name) {
-  ['moc', 'fuel'].forEach(k => {
+  if (!TABS.includes(name)) name = 'circle';
+  TABS.forEach(k => {
     const on = k === name;
     $('p-' + k).hidden = !on;
     const t = $('tab-' + k);
     t.setAttribute('aria-selected', on ? 'true' : 'false');
     t.tabIndex = on ? 0 : -1;
   });
+  $('meta').hidden = name === 'circle';
+  document.querySelectorAll('.hero').forEach(h => { h.hidden = h.dataset.for !== name; });
+  try { localStorage.setItem('ishr-tab', name); } catch (e) {}
 }
-['moc', 'fuel'].forEach(k => $('tab-' + k).addEventListener('click', () => { showTab(k); try { location.hash = k; } catch (e) {} }));
-window.addEventListener('hashchange', () => showTab(location.hash === '#fuel' ? 'fuel' : 'moc'));
-showTab(location.hash === '#fuel' ? 'fuel' : 'moc');
+const HASH = { circle: 'circle', moc: 'altitude', fuel: 'fuel' };
+function startTab() {
+  const h = location.hash.slice(1), k = Object.keys(HASH).find(x => HASH[x] === h || x === h);
+  if (k) return k;
+  try { const t = localStorage.getItem('ishr-tab'); if (TABS.includes(t)) return t; } catch (e) {}
+  return 'circle';
+}
+TABS.forEach(k => $('tab-' + k).addEventListener('click', () => { showTab(k); try { location.hash = HASH[k]; } catch (e) {} window.scrollTo(0, 0); }));
+window.addEventListener('hashchange', () => showTab(startTab()));
+showTab(startTab());
 ['mf', 'af', 'nf', 'ff'].forEach(id => $(id).addEventListener('submit', e => e.preventDefault()));
 $('m-date').value = new Date().toLocaleDateString('uk-UA');
 
 /* checks: errors (block = no calculation) and warnings, shown as a badge + per-field marks */
 const plural = (n, a, b, c) => { const m = n % 100, d = n % 10; return m > 10 && m < 20 ? c : d === 1 ? a : d > 1 && d < 5 ? b : c; };
-const chkState = { moc: { open: false, cls: 'ok' }, fuel: { open: false, cls: 'ok' } };
+const chkState = { circle: { open: false, cls: 'ok' }, moc: { open: false, cls: 'ok' }, fuel: { open: false, cls: 'ok' } };
 function mkChecker() {
   const I = [];
   const err = (id, msg, block = true) => I.push({ lvl: 'err', block, id, msg });
@@ -983,7 +1123,251 @@ async function exportPdf(kind) {
 $('pdf-moc').addEventListener('click', () => exportPdf('moc'));
 
 renderPts(); applyTable(); renderMoc(); renderFuel();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+
+/* ---------- Політ по колу ---------- */
+(function () {
+const norm = a => ((a % 360) + 360) % 360;
+/*CIRCLE*/
+const rad = d => d * Math.PI / 180;
+const deg = r => r * 180 / Math.PI;
+const wrap180 = a => norm(a + 180) - 180;
+
+function validate(p) {
+  const e = [];
+  const bad = (v) => !Number.isFinite(v);
+  if (bad(p.mk) || p.mk < 0 || p.mk > 360) e.push('МКпос: число від 0 до 360°.');
+  if (bad(p.vg) || p.vg <= 0) e.push('V горизонтального польоту: число більше 0.');
+  if (bad(p.vz) || p.vz <= 0) e.push('V набору/зниження: число більше 0.');
+  if (bad(p.dm) || p.dm < 0 || p.dm > 360) e.push('Напрямок вітру δм: число від 0 до 360°.');
+  if (bad(p.u) || p.u < 0) e.push('Швидкість вітру U: число від 0 і більше.');
+  ['s1', 's2', 's3', 's4', 's5'].forEach((k, i) => {
+    if (bad(p[k]) || p[k] < 0) e.push('Довжина ділянки ' + (i + 1) + ': число від 0 і більше.');
+  });
+  return e;
+}
+
+function calcCircle(p) {
+  const dir = p.dir === 'left' ? -1 : 1;
+  const dn = norm(p.dm + 180);
+  const uk = p.u * 3.6;
+  const errors = [];
+  const defs = [
+    ['Зліт → 1р', 0, p.vg, p.s1],
+    ['1р → 2р', 90, p.vz, p.s2],
+    ['2р → 3р', 180, p.vg, p.s3],
+    ['3р → 4р', 270, p.vz, p.s4],
+    ['4р → посадка', 0, p.vg, p.s5]
+  ];
+  const stages = defs.map(([name, off, v, s]) => {
+    const zm = norm(p.mk + dir * off);
+    const uv = wrap180(dn - zm);
+    const cross = uk * Math.sin(rad(uv));
+    if (Math.abs(cross) >= v) {
+      errors.push('Етап «' + name + '»: складова вітру впоперек траси не менша за V, кут зносу не визначений.');
+      return { name, zm, uv, v, s, kz: NaN, mk: NaN, w: NaN, t: NaN };
+    }
+    const kzRaw = p.method === 'exact' ? deg(Math.asin(cross / v)) : 60 * cross / v;
+    const kz = Math.round(kzRaw) || 0;
+    const w = p.method === 'exact' ? Math.sqrt(v * v - cross * cross) + uk * Math.cos(rad(uv)) : v + uk * Math.cos(rad(uv));
+    if (w <= 0) {
+      errors.push('Етап «' + name + '»: зустрічний вітер не менший за швидкість, шляхова швидкість не додатна.');
+      return { name, zm, uv, v, s, kz, mk: norm(zm - kz), w, t: NaN };
+    }
+    return { name, zm, uv, v, s, kz, mk: norm(zm - kz), w, t: Math.round(s / w * 3600) };
+  });
+  let points = [];
+  if (!errors.length) {
+    const offs = [150, 90, 60, 15];
+    const bases = dir === 1 ? [120, 90, 120, 75] : [240, 270, 240, 285];
+    const legs = [stages[1], stages[2], stages[2], stages[3]];
+    const names = ['2-й розворот', 'Траверз БПРМ', '3-й розворот', '4-й розворот'];
+    points = names.map((name, i) => ({
+      name,
+      mpr: norm(p.mk - dir * offs[i]),
+      kkr: norm(bases[i] + legs[i].kz),
+      mk: legs[i].mk,
+      kz: legs[i].kz
+    }));
+  }
+  const totalT = stages.reduce((a, s) => a + s.t, 0);
+  const totalS = stages.reduce((a, s) => a + s.s, 0);
+  return { dir, dn, uk, stages, points, errors, totalT, totalS };
+}
+/*END CIRCLE*/
+
+const pad3 = n => String(Math.round(n)).padStart(3, '0');
+const sgn = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + '°';
+const fmtT = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+const num = id => parseFloat(String($(id).value).replace(',', '.').trim());
+const f1 = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
+let last = null;
+
+function read() {
+  return {
+    mk: num('c-mk'), dir: document.querySelector('input[name="cdir"]:checked').value,
+    vg: num('c-vg'), vz: num('c-vz'), dm: num('c-dm'), u: num('c-u'),
+    s1: num('c-s1'), s2: num('c-s2'), s3: num('c-s3'), s4: num('c-s4'), s5: num('c-s5'),
+    method: $('c-method').value
+  };
+}
+
+function drawCircle(r, p) {
+  const dir = r.dir, L = 140, R = 330, T = 76, B = 206, rr = 22, H = T + B, mid = H / 2, cx0 = 235;
+  const fy = y => (dir === 1 ? y : H - y);
+  const rx0 = cx0 - 38, rx1 = cx0 + 38;
+  const sideOf = y => (y > mid ? 'below' : 'above');
+  const inner = y => (y > mid ? 'above' : 'below');
+  const y0For = (n, lineY, where) => (where === 'below' ? lineY + 18 : lineY - 12 - 13 * (n - 1));
+  const tb = (lines, x, anchor, y0) => lines.map((l, i) => '<text class="' + l[0] + '" x="' + x + '" y="' + (y0 + i * 13) + '" text-anchor="' + anchor + '">' + l[1] + '</text>').join('');
+  const arrow = (x1, y1, x2, y2) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="var(--ink)" stroke-width="2" marker-end="url(#c-ah)"/>';
+  const d = [
+    'M ' + rx0 + ' ' + fy(B), 'H ' + (L + rr),
+    'Q ' + L + ' ' + fy(B) + ' ' + L + ' ' + fy(B - rr), 'V ' + fy(T + rr),
+    'Q ' + L + ' ' + fy(T) + ' ' + (L + rr) + ' ' + fy(T), 'H ' + (R - rr),
+    'Q ' + R + ' ' + fy(T) + ' ' + R + ' ' + fy(T + rr), 'V ' + fy(B - rr),
+    'Q ' + R + ' ' + fy(B) + ' ' + (R - rr) + ' ' + fy(B), 'H ' + rx1
+  ].join(' ');
+  const c = rr * (1 - Math.SQRT1_2);
+  const up = fy(B) > mid;
+  const bBase = fy(B) + (up ? -9 : 9), bApex = bBase + (up ? -11 : 11), bCen = bBase + (up ? -5 : 5);
+  const pts = r.points;
+  const cps = [
+    { n: '1р', x: L + c, y: B - c, ly: B, ax: 'end', ox: L - 6, q: null },
+    { n: '2р', x: L + c, y: T + c, ly: T, ax: 'end', ox: L - 6, q: pts[0] },
+    { n: '3р', x: R - c, y: T + c, ly: T, ax: 'start', ox: R + 6, q: pts[2] },
+    { n: '4р', x: R - c, y: B - c, ly: B, ax: 'start', ox: R + 6, q: pts[3] }
+  ];
+  let s = '<svg viewBox="0 0 470 ' + H + '" role="img" aria-label="Схема кола: ' + (dir === 1 ? 'праве' : 'ліве') + ' коло, МКпос ' + pad3(p.mk) + '°">';
+  s += '<defs><marker id="c-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 1 L9 5 L0 9z"/></marker>';
+  s += '<marker id="c-wh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="wh" d="M0 1 L9 5 L0 9z"/></marker></defs>';
+  [[cps[1].x, fy(cps[1].y)], [cx0, fy(T)], [cps[2].x, fy(cps[2].y)], [cps[3].x, fy(cps[3].y)]].forEach(t => {
+    s += '<line class="brg" x1="' + cx0 + '" y1="' + bCen + '" x2="' + t[0] + '" y2="' + t[1] + '"/>';
+  });
+  s += '<path class="track" d="' + d + '"/>';
+  s += '<rect class="rw" x="' + rx0 + '" y="' + (fy(B) - 8) + '" width="' + (rx1 - rx0) + '" height="16" rx="2"/>';
+  s += '<text class="dim" x="' + cx0 + '" y="' + (fy(B) + 4) + '" text-anchor="middle">ЗПС ' + pad3(p.mk) + '°</text>';
+  s += '<polygon class="pt" points="' + (cx0 - 6) + ',' + bBase + ' ' + (cx0 + 6) + ',' + bBase + ' ' + cx0 + ',' + bApex + '"/>';
+  s += arrow(181, fy(B), 180, fy(B)) + arrow(291, fy(B), 290, fy(B)) + arrow(191, fy(T), 192, fy(T));
+  s += arrow(L, fy((T + B) / 2 + 1), L, fy((T + B) / 2)) + arrow(R, fy((T + B) / 2 - 1), R, fy((T + B) / 2));
+  cps.forEach(k => {
+    s += '<circle class="pt" cx="' + k.x + '" cy="' + fy(k.y) + '" r="4"/>';
+    const lines = [['ptl', k.n]];
+    if (k.q) { lines.push(['bp', 'МПР ' + pad3(k.q.mpr) + '°']); lines.push(['bp', 'ККР ' + pad3(k.q.kkr) + '°']); }
+    s += tb(lines, k.ox, k.ax, y0For(lines.length, fy(k.ly), sideOf(fy(k.ly))));
+  });
+  const tq = pts[1];
+  s += '<circle class="bc" cx="' + cx0 + '" cy="' + fy(T) + '" r="4"/>';
+  s += tb([['dim', 'Траверз'], ['bp', 'МПР ' + pad3(tq.mpr) + '°'], ['bp', 'ККР ' + pad3(tq.kkr) + '°']], cx0, 'middle', y0For(3, fy(T), inner(fy(T))));
+  const stl = st => [['m', 'МК ' + pad3(st.mk) + '°'], ['z', 'КЗ ' + sgn(st.kz)], ['', fmtT(st.t)]];
+  const st = r.stages;
+  s += tb(stl(st[0]), 180, 'middle', y0For(3, fy(B), sideOf(fy(B))));
+  s += tb(stl(st[1]), L - 14, 'end', mid - 9);
+  s += tb(stl(st[2]), cx0, 'middle', y0For(3, fy(T), sideOf(fy(T))));
+  s += tb(stl(st[3]), R + 14, 'start', mid - 9);
+  s += tb(stl(st[4]), 290, 'middle', y0For(3, fy(B), sideOf(fy(B))));
+  const rel = rad(r.dn - p.mk), vx = -Math.cos(rel), vy = -Math.sin(rel), wx = 440, wy = 34;
+  s += '<line class="wind" x1="' + (wx - vx * 14) + '" y1="' + (wy - vy * 14) + '" x2="' + (wx + vx * 14) + '" y2="' + (wy + vy * 14) + '" marker-end="url(#c-wh)"/>';
+  s += '<text class="dim" x="' + wx + '" y="62" text-anchor="middle">δн ' + pad3(r.dn) + '°</text>';
+  s += '</svg>';
+  return s;
+}
+
+function render() {
+  const out = $('c-out');
+  const p = read();
+  const issues = checksCircle();
+  if (issues.some(i => i.block)) {
+    last = null; paint('circle', issues);
+    out.innerHTML = '<div class="errbox"><strong>Розрахунок неможливий</strong><ul><li>Виправте поля, позначені червоним. Деталі — у списку зверху.</li></ul></div>';
+    return;
+  }
+  const r = calcCircle(p);
+  if (r.errors.length) {
+    last = null; r.errors.forEach(m => issues.push({ lvl: 'err', block: true, id: null, msg: m }));
+    paint('circle', issues);
+    out.innerHTML = '<div class="errbox"><strong>Розрахунок неможливий</strong><ul>' + r.errors.map(e => '<li>' + e + '</li>').join('') + '</ul></div>';
+    return;
+  }
+  paint('circle', issues);
+  last = { r, p };
+  const rows = r.stages.map(s =>
+    '<tr><td>' + s.name + '</td><td>' + pad3(s.zm) + '°</td><td class="kz">' + sgn(s.kz) + '</td><td class="mk">' + pad3(s.mk) + '°</td><td>' + f1(s.v) + '</td><td>' + f1(s.w) + '</td><td>' + f1(s.s) + '</td><td>' + fmtT(s.t) + '</td></tr>').join('');
+  const prow = r.points.map(q =>
+    '<tr><td>' + q.name + '</td><td class="mk">' + pad3(q.mpr) + '°</td><td>' + pad3(q.kkr) + '°</td><td>' + pad3(q.mk) + '°</td></tr>').join('');
+  out.innerHTML =
+    '<div class="panel summary">' +
+      '<div><div class="k">Час кола</div><div class="big">' + fmtT(r.totalT) + '</div><div class="sub">хвилини : секунди</div></div>' +
+      '<div><div class="k">Довжина кола</div><div class="mid">' + f1(r.totalS) + ' км</div><div class="sub">сума п’яти ділянок</div></div>' +
+      '<div><div class="k">Навігаційний вітер</div><div class="mid">' + pad3(r.dn) + '° · ' + f1(r.uk) + ' км/год</div><div class="sub">δн = δм ± 180°</div></div>' +
+    '</div>' +
+    '<div class="panel diagram"><h2>Схема кола</h2>' + drawCircle(r, p) + '<p class="note">Штрихові лінії показують пеленги з БПРМ. МПР і ККР підписані біля розворотів і траверза.</p></div>' +
+    '<div class="panel"><h2>Етапи польоту</h2><div class="scroll"><table><thead><tr><th>Етап</th><th>ЗМШК</th><th>КЗ</th><th>МК</th><th>V</th><th>W</th><th>S, км</th><th>t, хв:с</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="note">V і W у км/год. МК = ЗМШК − КЗ. t = S / W.</p></div>' +
+    '<div class="panel"><h2>Радіопеленги на БПРМ</h2><div class="scroll"><table><thead><tr><th>Точка</th><th>МПР</th><th>ККР</th><th>МК на ділянці</th></tr></thead><tbody>' + prow + '</tbody></table></div>' +
+    '<p class="note">Перевірка: МПР = МК + ККР (за модулем 360°). МПР за табл. 3, ККР за табл. 4 методики.</p></div>' +
+    '<div class="panel"><div class="btns"><button type="button" id="c-copy">Копіювати результат</button><span class="sub" id="c-copied" hidden>Скопійовано</span></div><textarea id="c-txt" hidden readonly aria-label="Текст результату"></textarea></div>' +
+    '<div class="panel"><details><summary>Формули</summary><ul>' +
+      '<li><code>δн = δм + 180°</code>, швидкість вітру U × 3,6 км/год</li>' +
+      '<li><code>ЗМШК</code> = МКпос ± 90°, 180°, 270° (праве коло: плюс, ліве: мінус)</li>' +
+      '<li><code>УВ = δн − ЗМШК</code></li>' +
+      '<li>Спрощено: <code>КЗ = 60·U·sin(УВ) / V</code>, <code>W = V + U·cos(УВ)</code></li>' +
+      '<li>Точно: <code>КЗ = arcsin(U·sin(УВ) / V)</code>, <code>W = √(V² − (U·sin УВ)²) + U·cos УВ</code></li>' +
+      '<li><code>МК = ЗМШК − КЗ</code>, КЗ округлюється до цілого градуса</li>' +
+      '<li>МПР праве коло: МКпос − 150°, 90°, 60°, 15°; ліве: плюс</li>' +
+      '<li>ККР праве коло: 120°, 90°, 120°, 75° + КЗ; ліве: 240°, 270°, 240°, 285° + КЗ</li>' +
+    '</ul></details></div>';
+  $('c-copy').addEventListener('click', copyResult);
+}
+
+
+function checksCircle() {
+  const { I, err, warn, val } = mkChecker();
+  const rng = (id, label, v) => { if (Number.isFinite(v) && (v < 0 || v > 360)) err(id, label + ': має бути від 0 до 360° (введено ' + v + ').'); };
+  rng('c-mk', 'МКпос', val('c-mk', 'МКпос'));
+  [['c-vg', 'V горизонтального польоту'], ['c-vz', 'V набору/зниження']].forEach(([id, n]) => {
+    const v = val(id, n, { gt0: true });
+    if (v > 0 && (v < 40 || v > 350)) warn(id, n + ' = ' + v + ' км/год — незвично. Перевірте, що це км/год.');
+  });
+  rng('c-dm', 'Напрямок вітру δм', val('c-dm', 'Напрямок вітру δм'));
+  const u = val('c-u', 'Швидкість вітру U', { min: 0 });
+  if (u > 25) warn('c-u', 'U = ' + u + ' м/с — дуже сильний вітер. Перевірте, що це м/с, а не км/год.');
+  ['Зліт → 1р', '1р → 2р', '2р → 3р', '3р → 4р', '4р → посадка'].forEach((n, i) => {
+    const id = 'c-s' + (i + 1), v = val(id, 'Ділянка «' + n + '»', { min: 0 });
+    if (v === 0) warn(id, 'Ділянка «' + n + '»: 0 км — нульова довжина, час буде 0.');
+    if (v > 30) warn(id, 'Ділянка «' + n + '»: ' + v + ' км — для кола незвично довго. Перевірте одиниці (км).');
+  });
+  return I;
+}
+
+function resultText() {
+  const { r, p } = last;
+  const L = [];
+  L.push((r.dir === 1 ? 'Праве' : 'Ліве') + ' коло, МКпос ' + pad3(p.mk) + '°, вітер δм ' + pad3(p.dm) + '° / ' + p.u + ' м/с (δн ' + pad3(r.dn) + '°)');
+  r.stages.forEach(s => L.push(s.name + ': ЗМШК ' + pad3(s.zm) + '°, КЗ ' + sgn(s.kz) + ', МК ' + pad3(s.mk) + '°, W ' + f1(s.w) + ' км/год, t ' + fmtT(s.t)));
+  r.points.forEach(q => L.push(q.name + ': МПР ' + pad3(q.mpr) + '°, ККР ' + pad3(q.kkr) + '°'));
+  L.push('Загальний час кола: ' + fmtT(r.totalT) + ', довжина ' + f1(r.totalS) + ' км');
+  return L.join('\n');
+}
+
+function copyResult() {
+  if (!last) return;
+  const text = resultText();
+  const showText = () => { const t = $('c-txt'); t.hidden = false; t.value = text; t.focus(); t.select(); };
+  try {
+    navigator.clipboard.writeText(text).then(() => {
+      $('c-copied').hidden = false;
+      setTimeout(() => { const c = $('c-copied'); if (c) c.hidden = true; }, 1800);
+    }, showText);
+  } catch (e) { showText(); }
+}
+
+$('c-f').addEventListener('input', render);
+$('c-f').addEventListener('change', render);
+$('c-f').addEventListener('submit', e => e.preventDefault());
+render();
+
+})();
 </script>
 
 </body></html>
