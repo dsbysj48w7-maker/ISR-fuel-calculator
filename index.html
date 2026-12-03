@@ -778,7 +778,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
   </section>
   <section id="p-log" class="stack" role="tabpanel" aria-labelledby="tab-log" hidden>
     <div class="panel help"><details><summary>Як користуватися</summary><ol>
-      <li>Внесіть політ: дата зльоту, час доби (Д/Н), тип ПС, вид польту, вправа, час зльоту й посадки (наліт рахується сам, у тому числі через північ), за потреби — місце в кабіні (Л/П), висоту польоту й примітки. Натисніть «Додати».</li>
+      <li>Внесіть політ: дата зльоту, час доби (Д/Н), тип ПС, вид польту, вправа, час зльоту й посадки (наліт рахується сам, у тому числі через північ; можна й ввести наліт вручну без зльоту та посадки), за потреби — місце в кабіні (Л/П), висоту польоту й примітки. Натисніть «Додати».</li>
       <li>Польоти групуються за місяцем дати зльоту. Перемикайте місяць стрілками або списком. Торкніться запису в списку, щоб виправити або видалити його.</li>
       <li>Унизу — підсумок місяця: день / ніч, у складі екіпажу, ОНБ, контрольні, кількість польотів і наліт. Можна обрати один тип ПС або «Усі типи».</li>
       <li>«Підсумок за рік» збирає всі місяці в одну таблицю й зберігається в PDF. Для загального нальоту введіть попередній наліт за типами.</li>
@@ -804,6 +804,10 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
           <label class="fld"><span class="lbl">Посадка (год:хв)</span><input type="text" id="lg-arr" inputmode="numeric" placeholder="напр. 0003"></label>
           <div class="fld"><span class="lbl">Наліт</span><span class="lgdur" id="lg-dur" aria-live="polite">—</span></div>
         </div>
+        <div class="row3">
+          <label class="fld"><span class="lbl">Наліт вручну, год:хв (необов’язково)</span><input type="text" id="lg-man" inputmode="numeric" placeholder="напр. 149 або 1:49"></label>
+        </div>
+        <p class="note">Зліт і посадку можна не вказувати: тоді введіть наліт вручну. Якщо вказано і час, і наліт вручну, записується наліт вручну.</p>
         <div class="row3">
           <label class="fld"><span class="lbl">Місце в кабіні</span><select id="lg-place"><option value="Л">Л — ліве сидіння</option><option value="П">П — праве сидіння</option></select></label>
           <label class="fld"><span class="lbl">Висота польоту Нп (необов’язково)</span><span class="inrow"><input type="text" id="lg-np" inputmode="numeric" placeholder="напр. 300"><select id="lg-npu" aria-label="Одиниці висоти"><option value="м">м</option><option value="фт">фт</option></select></span></label>
@@ -874,7 +878,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
 </main>
 
 <script>
-const APP_VERSION = '3.7 · 03.12.2026';
+const APP_VERSION = '3.8 · 03.12.2026';
 document.addEventListener('input', e => { const t = e.target; if (t && t.tagName === 'INPUT') t.dataset.touched = '1'; }, true);
 /*CALC*/
 const fm = n => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−');
@@ -2216,9 +2220,9 @@ const pHM = s => {
 /* storage */
 function norm(o) {
   o = o && typeof o === 'object' ? o : {};
-  const flights = (Array.isArray(o.flights) ? o.flights : []).filter(f => f && /^\d{4}-\d{2}-\d{2}$/.test(f.date) && Number.isFinite(f.dep) && Number.isFinite(f.arr))
+  const flights = (Array.isArray(o.flights) ? o.flights : []).filter(f => f && /^\d{4}-\d{2}-\d{2}$/.test(f.date) && ((Number.isFinite(f.dep) && Number.isFinite(f.arr)) || +f.m > 0))
     .map(f => ({ id: String(f.id || uid()), date: f.date, tod: f.tod === 'Н' ? 'Н' : 'Д', ac: String(f.ac || ''), kind: KINDS[f.kind] ? f.kind : 'crew', ex: String(f.ex || ''),
-      n: Math.max(1, parseInt(f.n) || 1), dep: f.dep, arr: f.arr, place: String(f.place || ''), np: String(f.np || ''), npu: f.npu === 'фт' ? 'фт' : 'м', note: String(f.note || '') }));
+      n: Math.max(1, parseInt(f.n) || 1), dep: Number.isFinite(f.dep) ? f.dep : null, arr: Number.isFinite(f.arr) ? f.arr : null, m: +f.m > 0 ? Math.round(+f.m) : dur(f.dep, f.arr), place: String(f.place || ''), np: String(f.np || ''), npu: f.npu === 'фт' ? 'фт' : 'м', note: String(f.note || '') }));
   const list = (a, d) => Array.isArray(a) ? a.map(String) : d.slice();
   const prev = (Array.isArray(o.prev) ? o.prev : []).filter(r => r && Number.isFinite(+r.m) && +r.m > 0).map(r => ({ id: String(r.id || uid()), label: String(r.label || ''), ac: String(r.ac || ''), m: Math.round(+r.m) }));
   if (!Array.isArray(o.prev) && o.prior && typeof o.prior === 'object') Object.keys(o.prior).forEach(k => { const v = +o.prior[k]; if (Number.isFinite(v) && v > 0) prev.push({ id: 'prior-' + k, label: 'До початку обліку', ac: k, m: Math.round(v) }); });
@@ -2241,14 +2245,14 @@ let editId = null, sumAc = '', delTimer = null;
 
 const types = () => { const t = S.ac.slice(); S.flights.concat(S.prev).forEach(f => { if (f.ac && !t.includes(f.ac)) t.push(f.ac); }); return t; };
 const inView = f => +f.date.slice(0, 4) === view.y && +f.date.slice(5, 7) - 1 === view.m && (!sumAc || f.ac === sumAc);
-const sorter = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.dep - b.dep);
+const sorter = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (a.dep == null ? -1 : a.dep) - (b.dep == null ? -1 : b.dep));
 
 /* aggregation */
 function agg(list) {
   const z = () => ({ n: 0, m: 0 });
   const a = { d: { crew: z(), onb: z(), ctrl: z(), tot: z() }, n: { crew: z(), onb: z(), ctrl: z(), tot: z() }, all: z() };
   list.forEach(f => {
-    const side = f.tod === 'Н' ? a.n : a.d, m = dur(f.dep, f.arr);
+    const side = f.tod === 'Н' ? a.n : a.d, m = f.m;
     [side[f.kind], side.tot, a.all].forEach(x => { x.n += f.n; x.m += m; });
   });
   return a;
@@ -2263,58 +2267,56 @@ function sumRows(a) {
 }
 const byPlace = list => {
   const o = { 'Л': { n: 0, m: 0 }, 'П': { n: 0, m: 0 }, 'не вказано': { n: 0, m: 0 } };
-  list.forEach(f => { const k = f.place === 'Л' || f.place === 'П' ? f.place : 'не вказано'; o[k].n += f.n; o[k].m += dur(f.dep, f.arr); });
+  list.forEach(f => { const k = f.place === 'Л' || f.place === 'П' ? f.place : 'не вказано'; o[k].n += f.n; o[k].m += f.m; });
   return Object.keys(o).filter(k => k !== 'не вказано' || o[k].n).map(k => [k, o[k]]);
 };
 const seatHtml = list => '<tr><th>Місце</th><th>Кіл. пол.</th><th>Наліт</th></tr>' + byPlace(list).map(r => '<tr><td class="l">' + (r[0] === 'Л' ? 'Л — ліве' : r[0] === 'П' ? 'П — праве' : r[0]) + '</td><td>' + r[1].n + '</td><td>' + fT(r[1].m) + '</td></tr>').join('');
 const byType = list => {
   const o = {};
-  list.forEach(f => { const k = f.ac || '—'; (o[k] = o[k] || { n: 0, m: 0 }); o[k].n += f.n; o[k].m += dur(f.dep, f.arr); });
+  list.forEach(f => { const k = f.ac || '—'; (o[k] = o[k] || { n: 0, m: 0 }); o[k].n += f.n; o[k].m += f.m; });
   return Object.keys(o).sort().map(k => [k, o[k]]);
 };
 
 /* form */
 const F = id => $('lg-' + id);
 function readForm() {
-  const dateS = F('date').value.trim(), depS = F('dep').value.trim(), arrS = F('arr').value.trim(), nS = F('n').value.trim();
+  const dateS = F('date').value.trim(), depS = F('dep').value.trim(), arrS = F('arr').value.trim(), nS = F('n').value.trim(), mS = F('man').value.trim();
   return { dateS, date: /^\d{4}-\d{2}-\d{2}$/.test(dateS) ? dateS : '', tod: F('tod').value, ac: F('ac').value, kind: F('kind').value, ex: F('ex').value.trim(),
-    nS, n: /^\d+$/.test(nS) ? +nS : NaN, depS, dep: pT(depS), arrS, arr: pT(arrS), place: F('place').value.trim(), np: F('np').value.trim(), npu: F('npu').value, note: F('note').value.trim() };
+    nS, n: /^\d+$/.test(nS) ? +nS : NaN, depS, dep: pT(depS), arrS, arr: pT(arrS), mS, m: pT(mS), place: F('place').value.trim(), np: F('np').value.trim(), npu: F('npu').value, note: F('note').value.trim() };
 }
 function check() {
-  const f = readForm(), c = mkChecker(), pristine = !editId && !F('dep').dataset.touched && !F('arr').dataset.touched && !F('date').dataset.touched;
+  const f = readForm(), c = mkChecker(), pristine = !editId && !F('dep').dataset.touched && !F('arr').dataset.touched && !F('man').dataset.touched && !F('date').dataset.touched;
   const silentErr = (id, msg) => c.I.push({ lvl: 'err', block: true, silent: pristine, id, msg });
   if (f.dateS === '') silentErr('lg-date', 'Дата зльоту: поле порожнє.');
   else if (!f.date) c.err('lg-date', 'Дата зльоту: оберіть дату в календарі.');
   if (!f.ac) c.err('lg-ac', 'Тип ПС: список порожній — додайте типи внизу сторінки.');
   if (f.nS === '' || !(f.n >= 1)) c.err('lg-n', 'Кількість польотів: потрібне ціле число від 1.');
   else if (f.n > 30) c.warn('lg-n', 'Кількість польотів ' + f.n + ' — перевірте, чи це не помилка.');
-  if (f.depS === '') silentErr('lg-dep', 'Зліт: поле порожнє — введіть час, наприклад 22:14.');
-  else if (Number.isNaN(f.dep)) c.err('lg-dep', 'Зліт: «' + f.depS + '» не схоже на час. Формат год:хв, наприклад 22:14 або 2214.');
-  if (f.arrS === '') silentErr('lg-arr', 'Посадка: поле порожнє — введіть час, наприклад 0:03.');
-  else if (Number.isNaN(f.arr)) c.err('lg-arr', 'Посадка: «' + f.arrS + '» не схоже на час. Формат год:хв, наприклад 0:03 або 0003.');
-  if (f.np !== '') {
-    const hv = parseFloat(f.np.replace(',', '.'));
-    if (!/^\d+([.,]\d+)?$/.test(f.np)) c.err('lg-np', 'Висота польоту: «' + f.np + '» не схоже на число. Введіть цифри або залиште поле порожнім.');
-    else if ((f.npu === 'фт' ? hv * 0.3048 : hv) > 6000) c.warn('lg-np', 'Висота польоту ' + f.np + ' ' + f.npu + ' — дуже велика для вертольота. Перевірте одиниці (м / фт).');
-  }
-  const timesOk = Number.isFinite(f.dep) && Number.isFinite(f.arr);
-  const d = timesOk ? dur(f.dep, f.arr) : NaN;
+  const hasD = f.depS !== '', hasA = f.arrS !== '', hasM = f.mS !== '';
+  if (hasM && !(f.m > 0)) c.err('lg-man', Number.isNaN(f.m) ? 'Наліт вручну: «' + f.mS + '» не схоже на час. Формат год:хв, наприклад 1:49 або 149.' : 'Наліт вручну: має бути більше 0:00.');
+  if (!hasD && !hasA && !hasM) { silentErr('lg-dep', 'Вкажіть зліт і посадку або наліт вручну.'); c.I[c.I.length - 1].ids = ['lg-dep', 'lg-arr', 'lg-man']; }
+  if (hasD && Number.isNaN(f.dep)) c.err('lg-dep', 'Зліт: «' + f.depS + '» не схоже на час. Формат год:хв, наприклад 22:14 або 2214.');
+  if (hasA && Number.isNaN(f.arr)) c.err('lg-arr', 'Посадка: «' + f.arrS + '» не схоже на час. Формат год:хв, наприклад 0:03 або 0003.');
+  if (hasD !== hasA) c.err(hasD ? 'lg-arr' : 'lg-dep', (hasD ? 'Посадка' : 'Зліт') + ': вкажіть і зліт, і посадку або залиште обидва поля порожніми (тоді введіть наліт вручну).');
+  const timesOk = Number.isFinite(f.dep) && Number.isFinite(f.arr), manOk = hasM && f.m > 0;
+  const calc = timesOk ? dur(f.dep, f.arr) : NaN, d = manOk ? f.m : calc;
   if (timesOk) {
-    if (d === 0) { c.err('lg-dep', 'Зліт і посадка однакові — наліт 0:00. Перевірте час.'); c.I[c.I.length - 1].ids = ['lg-dep', 'lg-arr']; }
-    else if (d > 360) { c.warn('lg-arr', 'Наліт ' + fT(d) + ' — понад 6 год. Перевірте час зльоту й посадки (політ через північ рахується автоматично).'); }
+    if (calc === 0 && !manOk) { c.err('lg-dep', 'Зліт і посадка однакові — наліт 0:00. Перевірте час.'); c.I[c.I.length - 1].ids = ['lg-dep', 'lg-arr']; }
+    else if (manOk && calc !== f.m) c.warn('lg-man', 'Наліт вручну ' + fT(f.m) + ' відрізняється від розрахованого за часом ' + fT(calc) + '. Буде записано значення, введене вручну.');
     const h = Math.floor(f.dep / 60);
     if (f.tod === 'Д' && (h >= 22 || h < 3)) c.warn('lg-tod', 'Позначено «День», але зліт о ' + fT(f.dep) + '. Перевірте час доби.');
     if (f.tod === 'Н' && h >= 9 && h < 15) c.warn('lg-tod', 'Позначено «Ніч», але зліт о ' + fT(f.dep) + '. Перевірте час доби.');
   }
+  if (d > 360) c.warn(manOk ? 'lg-man' : 'lg-arr', 'Наліт ' + fT(d) + ' — понад 6 год. Перевірте значення' + (manOk ? '.' : ' (політ через північ рахується автоматично).'));
   if (f.kind === 'onb' && f.tod === 'Д') { c.err('lg-kind', 'ОНБ можливий лише вночі: змініть час доби на «Н» або вид польоту.'); c.I[c.I.length - 1].ids = ['lg-kind', 'lg-tod']; }
-  if (timesOk && f.date && d > 0) {
-    const s0 = dayNo(f.date) * 1440 + f.dep, e0 = s0 + d;
-    const hit = S.flights.find(o => o.id !== editId && (() => { const s1 = dayNo(o.date) * 1440 + o.dep, e1 = s1 + dur(o.dep, o.arr); return s0 < e1 && s1 < e0; })());
+  if (timesOk && f.date && calc > 0) {
+    const s0 = dayNo(f.date) * 1440 + f.dep, e0 = s0 + calc;
+    const hit = S.flights.find(o => o.id !== editId && o.dep != null && (() => { const s1 = dayNo(o.date) * 1440 + o.dep, e1 = s1 + o.m; return s0 < e1 && s1 < e0; })());
     if (hit) { c.warn('lg-dep', 'Перетинається з польотом ' + fD(hit.date) + ' ' + fT(hit.dep) + '–' + fT(hit.arr) + (hit.ac ? ' (' + hit.ac + ')' : '') + '. Можливо, дубль.'); c.I[c.I.length - 1].ids = ['lg-dep', 'lg-arr']; }
   }
-  F('dur').textContent = timesOk ? fT(d) : '—';
+  F('dur').textContent = d > 0 ? fT(d) : '—';
   paint('log', c.I);
-  return { f, issues: c.I };
+  return { f, issues: c.I, d };
 }
 
 function fillTypes() {
@@ -2335,20 +2337,20 @@ function setEdit(f) {
   if (f) {
     if (f.ac && !Array.from(F('ac').options).some(o => o.value === f.ac)) F('ac').insertAdjacentHTML('beforeend', '<option>' + esc(f.ac) + '</option>');
     F('date').value = f.date; F('tod').value = f.tod; F('ac').value = f.ac; F('kind').value = f.kind; F('ex').value = f.ex; F('n').value = String(f.n);
-    F('dep').value = fT(f.dep); F('arr').value = fT(f.arr); F('place').value = f.place; F('np').value = f.np; F('npu').value = f.npu || 'м'; F('note').value = f.note;
+    F('dep').value = f.dep != null ? fT(f.dep) : ''; F('arr').value = f.arr != null ? fT(f.arr) : ''; F('man').value = f.dep == null || f.m !== dur(f.dep, f.arr) ? fT(f.m) : ''; F('place').value = f.place; F('np').value = f.np; F('npu').value = f.npu || 'м'; F('note').value = f.note;
   }
   render(); check();
 }
 function submit() {
   const r = check();
   if (r.issues.some(i => i.block)) {
-    ['date', 'dep', 'arr'].forEach(k => { F(k).dataset.touched = '1'; });
+    ['date', 'dep', 'arr', 'man'].forEach(k => { F(k).dataset.touched = '1'; });
     chkState.log.open = true; chkState.log.cls = 'ok';
     check();
     $('chk-log').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     return;
   }
-  const f = r.f, rec = { id: editId || uid(), date: f.date, tod: f.tod, ac: f.ac, kind: f.kind, ex: f.ex, n: f.n, dep: f.dep, arr: f.arr, place: f.place, np: f.np, npu: f.npu, note: f.note };
+  const f = r.f, rec = { id: editId || uid(), date: f.date, tod: f.tod, ac: f.ac, kind: f.kind, ex: f.ex, n: f.n, dep: Number.isFinite(f.dep) ? f.dep : null, arr: Number.isFinite(f.arr) ? f.arr : null, m: r.d, place: f.place, np: f.np, npu: f.npu, note: f.note };
   const i = S.flights.findIndex(o => o.id === rec.id);
   if (i >= 0) S.flights[i] = rec; else S.flights.push(rec);
   if (rec.ex && !S.ex.includes(rec.ex)) S.ex.push(rec.ex);
@@ -2356,10 +2358,10 @@ function submit() {
   view.y = +rec.date.slice(0, 4); view.m = +rec.date.slice(5, 7) - 1;
   const wasEdit = !!editId;
   fillTypes(); F('exlist').value = S.ex.join('; ');
-  F('dep').value = F('arr').value = F('note').value = '';
-  ['date', 'dep', 'arr'].forEach(k => { delete F(k).dataset.touched; });
+  F('dep').value = F('arr').value = F('man').value = F('note').value = '';
+  ['date', 'dep', 'arr', 'man'].forEach(k => { delete F(k).dataset.touched; });
   setEdit(null);
-  F('st').textContent = (wasEdit ? 'Збережено: ' : 'Додано: ') + fD(rec.date) + ' · ' + fT(dur(rec.dep, rec.arr)) + (ok ? '' : ' (не вдалося зберегти в браузері — зробіть копію у файл)');
+  F('st').textContent = (wasEdit ? 'Збережено: ' : 'Додано: ') + fD(rec.date) + ' · ' + fT(rec.m) + (ok ? '' : ' (не вдалося зберегти в браузері — зробіть копію у файл)');
 }
 
 /* rendering */
@@ -2376,7 +2378,7 @@ function yearData(y, ac) {
 }
 function allTime() {
   const rows = types().map(t => {
-    const m = S.flights.filter(f => f.ac === t).reduce((s, f) => s + dur(f.dep, f.arr), 0), n = S.flights.filter(f => f.ac === t).reduce((s, f) => s + f.n, 0), p = S.prev.filter(r => r.ac === t).reduce((q, r) => q + r.m, 0);
+    const m = S.flights.filter(f => f.ac === t).reduce((s, f) => s + f.m, 0), n = S.flights.filter(f => f.ac === t).reduce((s, f) => s + f.n, 0), p = S.prev.filter(r => r.ac === t).reduce((q, r) => q + r.m, 0);
     return { t, p, m, n, tot: p + m };
   });
   return rows;
@@ -2386,8 +2388,8 @@ function render() {
   const L = S.flights.filter(inView).sort(sorter);
   F('mtitle').textContent = MONTHS[view.m] + ' ' + view.y + (sumAc ? ' · ' + sumAc : '');
   F('list').innerHTML = L.length ? L.map((f, i) => {
-    const bits = [KINDS[f.kind], f.ex ? 'вправа ' + f.ex : '', fT(f.dep) + '–' + fT(f.arr), f.n > 1 ? '×' + f.n : '', f.place ? 'місце ' + f.place : '', f.np ? 'Нп ' + f.np + ' ' + (f.npu || 'м') : '', f.note].filter(Boolean);
-    return '<button type="button" class="lgrow ' + (f.tod === 'Н' ? 'n' : '') + (f.id === editId ? ' ed' : '') + '" data-id="' + esc(f.id) + '"><span class="t"><b>' + (i + 1) + '. ' + fD(f.date).slice(0, 5) + ' · ' + f.tod + ' · ' + esc(f.ac) + '</b><i>' + fT(dur(f.dep, f.arr)) + '</i></span><small>' + esc(bits.join(' · ')) + '</small></button>';
+    const bits = [KINDS[f.kind], f.ex ? 'вправа ' + f.ex : '', f.dep != null ? fT(f.dep) + '–' + fT(f.arr) : 'наліт вручну', f.n > 1 ? '×' + f.n : '', f.place ? 'місце ' + f.place : '', f.np ? 'Нп ' + f.np + ' ' + (f.npu || 'м') : '', f.note].filter(Boolean);
+    return '<button type="button" class="lgrow ' + (f.tod === 'Н' ? 'n' : '') + (f.id === editId ? ' ed' : '') + '" data-id="' + esc(f.id) + '"><span class="t"><b>' + (i + 1) + '. ' + fD(f.date).slice(0, 5) + ' · ' + f.tod + ' · ' + esc(f.ac) + '</b><i>' + fT(f.m) + '</i></span><small>' + esc(bits.join(' · ')) + '</small></button>';
   }).join('') : '<p class="note">У цьому місяці записів немає.</p>';
   F('msum').innerHTML = tableSummary(agg(L));
   const bt = byType(sumAc ? [] : L);
@@ -2469,7 +2471,7 @@ function buildMonthPdf(fb, y, m, ac) {
   head(true);
   L.forEach((f, i) => {
     if (yy + 6 > 203) { pg = pdf.addPage(297, 210); head(false); }
-    const v = [String(i + 1), fD(f.date), f.tod, f.ac, KINDS[f.kind], String(f.n), f.ex, fT(f.dep), fT(f.arr), fT(dur(f.dep, f.arr)), f.place, f.np ? f.np + ' ' + (f.npu || 'м') : '', f.note];
+    const v = [String(i + 1), fD(f.date), f.tod, f.ac, KINDS[f.kind], String(f.n), f.ex, f.dep != null ? fT(f.dep) : '', f.arr != null ? fT(f.arr) : '', fT(f.m), f.place, f.np ? f.np + ' ' + (f.npu || 'м') : '', f.note];
     let x = 8; v.forEach((s, k) => { cell(pg, x, yy, cols[k][1], 6, s, { size: 7.5, align: k === 12 || k === 4 ? 'l' : 'c', fill: f.tod === 'Н' ? PDFCOL.n : null }); x += cols[k][1]; }); yy += 6;
   });
   if (!L.length) { cell(pg, 8, yy, 281, 6, 'Записів немає', { size: 7.5 }); yy += 6; }
@@ -2521,7 +2523,7 @@ function updBk() {
 }
 /* events */
 const form = $('lgf');
-['dep', 'arr'].forEach(k => F(k).addEventListener('change', () => { const m = pT(F(k).value); if (Number.isFinite(m)) F(k).value = fT(m); }));
+['dep', 'arr', 'man'].forEach(k => F(k).addEventListener('change', () => { const m = pT(F(k).value); if (Number.isFinite(m)) F(k).value = fT(m); }));
 form.addEventListener('input', check); form.addEventListener('change', check);
 form.addEventListener('submit', e => { e.preventDefault(); submit(); });
 F('add').addEventListener('click', submit);
