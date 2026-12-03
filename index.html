@@ -229,11 +229,16 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
 #p-circle details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 #p-circle details code { font-family: var(--mono); color: var(--ink); }
 
-.apsvg { display: block; width: 100%; height: auto; max-width: 560px; margin: 8px auto 0; color: var(--ink); }
+.apsvg { display: block; width: 100%; height: auto; max-width: 640px; margin: 8px auto 0; color: var(--ink); }
 .apsvg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
 .apsvg .ap-path { fill: none; stroke: var(--t-app); stroke-width: 3; stroke-linejoin: round; }
 .apsvg .ap-ax { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .apsvg .ap-vpp { fill: var(--soft); stroke: var(--ink); stroke-width: 1.5; }
+.apsvg .ap-seg circle { fill: var(--t-app); stroke: var(--surface); stroke-width: 2; }
+.apsvg text.ap-num { fill: var(--tc-ink); font-size: 10px; font-weight: 700; }
+.apsvg text.ap-val { fill: var(--ink); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.apsvg .ap-ang { fill: none; stroke: var(--signal); stroke-width: 2.5; }
+.apsvg text.ap-angt { fill: var(--signal); font-weight: 700; font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .ap-pad { fill: var(--ink); }
 .apsvg .ap-wind line { stroke: var(--signal); stroke-width: 3; color: var(--signal); }
 .apsvg .ap-wind text { fill: var(--signal); }
@@ -371,9 +376,9 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
           </div>
         </fieldset>
         <fieldset>
-          <legend>Швидкість, км/год</legend>
+          <legend>Швидкість, км/год (1 вуз = 1,852 км/год)</legend>
           <div class="row">
-            <label class="fld"><span class="lbl"><b>V</b> гор. політ</span><input type="text" id="c-vg" inputmode="decimal" value="200"></label>
+            <label class="fld"><span class="lbl"><b>V</b> гор. політ</span><input type="text" id="c-vg" inputmode="decimal" value="148"></label>
             <label class="fld"><span class="lbl"><b>V</b> набір/зниж.</span><input type="text" id="c-vz" inputmode="decimal" value="120"></label>
           </div>
         </fieldset>
@@ -400,12 +405,16 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
             <select id="c-rm"><option value="yes" selected>Так: відстані — між точками розворотів</option><option value="no">Ні: відстані — прямі ділянки</option></select>
           </label>
           <div class="row">
-            <label class="fld"><span class="lbl"><b>R</b> розв. 1 і 4, м</span><input type="text" id="c-r14" inputmode="decimal" value="660"></label>
-            <label class="fld"><span class="lbl"><b>R</b> розв. 2 і 3, м</span><input type="text" id="c-r23" inputmode="decimal" value="750"></label>
-            <label class="fld"><span class="lbl"><b>V</b> розв. 1 і 4, км/год</span><input type="text" id="c-w14" inputmode="decimal" value="150"></label>
-            <label class="fld"><span class="lbl"><b>V</b> розв. 2 і 3, км/год</span><input type="text" id="c-w23" inputmode="decimal" value="160"></label>
+            <label class="fld"><span class="lbl">Радіус розворотів</span><select id="c-rmode"><option value="auto" selected>Авто: за швидкістю й креном</option><option value="manual">Вручну</option></select></label>
+            <label class="fld"><span class="lbl"><b>γ</b> крен на розворотах, °</span><input type="text" id="c-g" inputmode="decimal" value="20"></label>
           </div>
-          <p class="note">Розвороти 1 і 4 виконуються на меншій швидкості (R = 660 м), 2 і 3 — на більшій (R = 750 м). Швидкість на ділянках 1→2 та 3→4 менша (набір/зниження, ≈ 120 км/год = 65 вуз). Кожен розворот 90°: дуга πR/2, час πR/(2V).</p>
+          <div class="row">
+            <label class="fld"><span class="lbl"><b>R</b> розв. 1 і 4, м</span><input type="text" id="c-r14" inputmode="decimal" value="311"></label>
+            <label class="fld"><span class="lbl"><b>R</b> розв. 2 і 3, м</span><input type="text" id="c-r23" inputmode="decimal" value="473"></label>
+            <label class="fld"><span class="lbl"><b>V</b> розв. 1 і 4, км/год</span><input type="text" id="c-w14" inputmode="decimal" value="120"></label>
+            <label class="fld"><span class="lbl"><b>V</b> розв. 2 і 3, км/год</span><input type="text" id="c-w23" inputmode="decimal" value="148"></label>
+          </div>
+          <p class="note">За схемою (H125, вправи 3, 6, 8, 9, 203, 401): горизонтальний політ і розвороти 2, 3 — 80 вуз ≈ 148 км/год; розвороти 1, 4 і ділянки 1→2, 3→4 (набір, зниження) — 65 вуз ≈ 120 км/год; крен 20°. У режимі «Авто» радіус рахується з крену: <code>R = V² / (g·tg γ)</code> (при 20°: ≈ 311 м для 120 км/год і ≈ 473 м для 148 км/год). Режим «Вручну» дозволяє ввести R самостійно. Кожен розворот 90°: дуга πR/2, час πR/(2V).</p>
         </fieldset>
         <fieldset>
           <legend>Метод</legend>
@@ -520,7 +529,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
   </section>
 
   <section id="p-fuel" class="stack" role="tabpanel" aria-labelledby="tab-fuel" hidden>
-    <div class="panel help"><details><summary>Як користуватися</summary><ol><li>Введіть масу порожнього ПС, екіпажу, вантажу та заправлене паливо (кг і/або літри).</li><li>Вкажіть швидкість, витрату на маршруті та на зльоті, час зльоту і за потреби <b>мінімальний залишок</b> для вашого типу ПС (кг, л або хв).</li><li>У «Контрольних рубежах» додайте рубежі: назва, відстань ділянки, Нрел і HмБ. Рубежі можна вставити списком (кожен з нового рядка). HмБ можна порахувати кнопкою як Нрел + запас.</li><li>Дивіться підсумок, таблицю по рубежах і графік висот; «Зберегти PDF» формує бланк з вашою шапкою.</li></ol><p class="note">Кнопки зверху: «Зберегти…» запам’ятовує розрахунок під назвою на цьому пристрої (потім «Збережені» — відкрити, дублювати, перейменувати, видалити); «Приклад» повертає вихідні значення; «Очистити» стирає поля. Збережене можна вивантажити в файл і завантажити на іншому пристрої. Червоний індикатор вгорі — помилка введення, жовтий — зауваження.</p></details></div>
+    <div class="panel help"><details><summary>Як користуватися</summary><ol><li>Введіть вагу оснащеного ПС (з маслом та додатковим обладнанням), екіпажу, вантажу та заправлене паливо (кг і/або літри).</li><li>Вкажіть швидкість, витрату на маршруті та на зльоті, час зльоту і за потреби <b>мінімальний залишок</b> для вашого типу ПС (кг, л або хв).</li><li>У «Контрольних рубежах» додайте рубежі: назва, відстань ділянки, Нрел і HмБ. Рубежі можна вставити списком (кожен з нового рядка). HмБ можна порахувати кнопкою як Нрел + запас.</li><li>Дивіться підсумок, таблицю по рубежах і графік висот; «Зберегти PDF» формує бланк з вашою шапкою.</li></ol><p class="note">Кнопки зверху: «Зберегти…» запам’ятовує розрахунок під назвою на цьому пристрої (потім «Збережені» — відкрити, дублювати, перейменувати, видалити); «Приклад» повертає вихідні значення; «Очистити» стирає поля. Збережене можна вивантажити в файл і завантажити на іншому пристрої. Червоний індикатор вгорі — помилка введення, жовтий — зауваження.</p></details></div>
     <div class="chk ok" id="chk-fuel"></div>
     <div class="tools" data-scope="fuel">
       <button type="button" data-act="saved">Збережені (<span class="cnt">0</span>)</button>
@@ -550,7 +559,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
         <fieldset>
           <legend>Польотна вага, кг</legend>
           <div class="row">
-            <label class="fld"><span class="lbl">Порожнього ПС</span><input type="text" id="f-empty" inputmode="decimal" value="1300"></label>
+            <label class="fld"><span class="lbl">Оснащеного ПС (масло та додаткове обладнання)</span><input type="text" id="f-empty" inputmode="decimal" value="1300"></label>
             <label class="fld"><span class="lbl">Екіпажу</span><input type="text" id="f-crew" inputmode="decimal" value="300"></label>
             <label class="fld"><span class="lbl">Вантажу</span><input type="text" id="f-cargo" inputmode="decimal" value="0"></label>
             <label class="fld"><span class="lbl">Палива, кг</span><input type="text" id="f-kg" inputmode="decimal" value="427"></label>
@@ -594,7 +603,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
       <li>Зліт: <code>Qзліт · tзліт</code> (витрата на зліт, кг/год × час зльоту).</li>
       <li>Залишок після рубежу: <code>заправка − наростаюча витрата</code>.</li>
       <li>Літри: <code>кг / щільність</code>, щільність = кг ÷ л із ваших даних (за відсутності літрів 0,8 кг/л).</li>
-      <li>Польотна вага: <code>порожнього + екіпаж + вантаж + залишок палива</code>.</li>
+      <li>Польотна вага: <code>оснащеного ПС + екіпаж + вантаж + залишок палива</code>.</li>
       <li>Графік висот: чорна лінія — Hрел, червона — HмБ; HмБ = Hрел + запас, якщо задати кнопкою.</li>
     </ul></details></div>
   </section>
@@ -781,7 +790,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
       <fieldset>
         <legend id="lg-legend">Новий політ</legend>
         <div class="row3">
-          <label class="fld"><span class="lbl">Дата зльоту</span><input type="text" id="lg-date" inputmode="numeric" placeholder="дд.мм.рррр"></label>
+          <label class="fld"><span class="lbl">Дата зльоту</span><input type="date" id="lg-date"></label>
           <label class="fld"><span class="lbl">Час доби</span><select id="lg-tod"><option value="Д">Д — день</option><option value="Н">Н — ніч</option></select></label>
           <label class="fld"><span class="lbl">Тип ПС</span><select id="lg-ac"></select></label>
         </div>
@@ -791,8 +800,8 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
           <label class="fld"><span class="lbl">Кількість польотів</span><input type="text" id="lg-n" inputmode="numeric" value="1"></label>
         </div>
         <div class="row3">
-          <label class="fld"><span class="lbl">Зліт (год:хв)</span><input type="text" id="lg-dep" inputmode="numeric" placeholder="22:14"></label>
-          <label class="fld"><span class="lbl">Посадка (год:хв)</span><input type="text" id="lg-arr" inputmode="numeric" placeholder="0:03"></label>
+          <label class="fld"><span class="lbl">Зліт (год:хв)</span><input type="text" id="lg-dep" inputmode="numeric" placeholder="напр. 2214"></label>
+          <label class="fld"><span class="lbl">Посадка (год:хв)</span><input type="text" id="lg-arr" inputmode="numeric" placeholder="напр. 0003"></label>
           <div class="fld"><span class="lbl">Наліт</span><span class="lgdur" id="lg-dur" aria-live="polite">—</span></div>
         </div>
         <div class="row3">
@@ -835,7 +844,14 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
 
     <div class="panel stack">
       <h2 style="margin:0">Загальний наліт за типами</h2>
-      <p class="note">Попередній наліт — той, що був до початку обліку в цьому додатку (формат 46:37 або 46). Загальний = попередній + увесь наліт за обліком.</p>
+      <p class="note">Попередні роки й періоди вносяться одним рядком: період, тип ПС і сумарний наліт (формат 46:37 або 46). Окремі польоти вносити не потрібно. Загальний наліт = сума попередніх рядків + увесь наліт за обліком.</p>
+      <div class="row3">
+        <label class="fld"><span class="lbl">Період</span><input type="text" id="lg-plabel" placeholder="напр. 2024 або до серпня 2026"></label>
+        <label class="fld"><span class="lbl">Тип ПС</span><select id="lg-pac"></select></label>
+        <label class="fld"><span class="lbl">Наліт, год:хв</span><input type="text" id="lg-ptime" inputmode="numeric" placeholder="напр. 46:37"></label>
+      </div>
+      <div class="btns"><button type="button" class="primary" id="lg-padd">Додати рядок</button><span class="note" id="lg-st-p" aria-live="polite"></span></div>
+      <div class="lgwrap"><table class="lgt" id="lg-prevlist"></table></div>
       <div class="lgwrap"><table class="lgt" id="lg-tot"></table></div>
     </div>
 
@@ -858,7 +874,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
 </main>
 
 <script>
-const APP_VERSION = '3.4 · 03.12.2026';
+const APP_VERSION = '3.7 · 03.12.2026';
 document.addEventListener('input', e => { const t = e.target; if (t && t.tagName === 'INPUT') t.dataset.touched = '1'; }, true);
 /*CALC*/
 const fm = n => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−');
@@ -900,7 +916,7 @@ function calcMocn(p) {
 function validateFuel(p) {
   const e = [];
   const nn = (v, name) => { if (bad(v) || v < 0) e.push(name + ': число від 0 і більше.'); };
-  nn(p.empty, 'Вага порожнього ПС'); nn(p.crew, 'Вага екіпажу'); nn(p.cargo, 'Вага вантажу');
+  nn(p.empty, 'Вага оснащеного ПС'); nn(p.crew, 'Вага екіпажу'); nn(p.cargo, 'Вага вантажу');
   nn(p.fuelKg, 'Паливо, кг'); nn(p.fuelL, 'Паливо, л'); nn(p.qTo, 'Q зліт'); nn(p.tTo, 'Час зльоту'); nn(p.q, 'Q маршрут');
   if (bad(p.v) || p.v <= 0) e.push('V пр: число більше 0.');
   if (p.pts.length < 2) e.push('Потрібно щонайменше два рубежі.');
@@ -1101,7 +1117,7 @@ function buildFuelPdf(fb, r, p, meta) {
   cell(pg, 56, y0, 10, 6, 'Н, м', { bold: true });
   cell(pg, GX, y0, X1 - GX, 6, 'Маршрут польоту: ' + (meta.route || ''), { bold: true, align: 'l', size: 7.5 });
   const fuelL = p.fuelL > 0 ? p.fuelL : p.fuelKg / r.kgPerL;
-  const wrows = [['Вага порожнього ПС', p.empty], ['Вага екіпажу', p.crew], ['Вага палива, кг', p.fuelKg],
+  const wrows = [['Вага оснащеного ПС (масло та додаткове обладнання)', p.empty], ['Вага екіпажу', p.crew], ['Вага палива, кг', p.fuelKg],
     ['Вага палива, л', fuelL], ['Вага вантажу', p.cargo], ['РАЗОМ', r.rows[0].weight]];
   wrows.forEach((w, i) => {
     const b = i === wrows.length - 1;
@@ -1456,7 +1472,7 @@ function readFuel() {
 }
 function checksFuel() {
   const { I, err, warn, val } = mkChecker();
-  val('f-empty', 'Вага порожнього ПС', { min: 0 }); val('f-crew', 'Вага екіпажу', { min: 0 }); val('f-cargo', 'Вага вантажу', { min: 0 });
+  val('f-empty', 'Вага оснащеного ПС', { min: 0 }); val('f-crew', 'Вага екіпажу', { min: 0 }); val('f-cargo', 'Вага вантажу', { min: 0 });
   const kg = val('f-kg', 'Паливо, кг', { min: 0 }), l = val('f-l', 'Паливо, л', { min: 0, optional: true });
   if (Number.isFinite(kg) && Number.isFinite(l) && l > 0) {
     const d = kg / l;
@@ -1911,35 +1927,48 @@ function apCalc(p) {
   return out;
 }
 function apPath(o, p) {
-  const R = o.R, S = p.S, s = o.s, pts = [];
+  const R = o.R, S = p.S, s = o.s, pts = [], segs = [];
   let x = 0, y = 0, th = 0;
-  const line = (len) => { x += len * Math.cos(th); y += len * Math.sin(th); pts.push([x, y]); };
-  const turn = (ang) => { const dir = s > 0 ? 1 : -1, cx = x + R * Math.cos(th + dir * Math.PI / 2), cy = y + R * Math.sin(th + dir * Math.PI / 2), n = Math.max(6, Math.ceil(ang / 8)); const a0 = Math.atan2(y - cy, x - cx);
-    for (let i = 1; i <= n; i++) { const a = a0 + dir * apRad(ang) * i / n; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); } x = pts[pts.length - 1][0]; y = pts[pts.length - 1][1]; th += dir * apRad(ang); };
+  const line = (len, row) => { const i0 = pts.length - 1; x += len * Math.cos(th); y += len * Math.sin(th); pts.push([x, y]); segs.push({ a: i0, b: pts.length - 1, row }); };
+  const turn = (ang, row) => { const i0 = pts.length - 1, dir = s > 0 ? 1 : -1, cx = x + R * Math.cos(th + dir * Math.PI / 2), cy = y + R * Math.sin(th + dir * Math.PI / 2), n = Math.max(6, Math.ceil(ang / 8)); const a0 = Math.atan2(y - cy, x - cx);
+    for (let i = 1; i <= n; i++) { const a = a0 + dir * apRad(ang) * i / n; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); } x = pts[pts.length - 1][0]; y = pts[pts.length - 1][1]; th += dir * apRad(ang); segs.push({ a: i0, b: pts.length - 1, row }); };
   pts.push([0, 0]);
-  if (o.m === 't180') { turn(180); line(S); turn(180); }
-  else if (o.m === 'box') { th = s * Math.PI / 2; line(R); turn(90); line(Math.max(S - R, 0)); turn(180); }
-  else { const ru = apRad(o.ru); th = Math.PI - s * ru; line(R * (1 + Math.cos(ru)) / Math.sin(ru)); turn(180 + o.ru); }
-  return pts;
+  if (o.m === 't180') { turn(180, 0); line(S, 1); turn(180, 2); line(S, 3); }
+  else if (o.m === 'box') { th = s * Math.PI / 2; line(R, 0); turn(90, 1); line(Math.max(S - R, 0), 2); turn(180, 3); line(S, 4); }
+  else { const ru = apRad(o.ru); th = Math.PI - s * ru; line(R * (1 + Math.cos(ru)) / Math.sin(ru), 0); turn(180 + o.ru, 1); line(o.Ssn != null ? o.Ssn : S, 2); }
+  return { pts, segs };
 }
 function apSchema(o, p) {
-  const pts = apPath(o, p), W = 520, H = 280, pad = 34;
+  const pa = apPath(o, p), pts = pa.pts, W = 640, H = 320, padL = 118, padR = 120, padY = 46;
   const all = pts.concat([[0, 0], [-p.S * 0.1, 0]]);
-  let x0 = Math.min(...all.map(q => q[0])), x1 = Math.max(...all.map(q => q[0]) , 0) + 80, y0 = Math.min(...all.map(q => q[1])), y1 = Math.max(...all.map(q => q[1]));
-  const sc = Math.min((W - 2 * pad) / Math.max(x1 - x0, 1), (H - 2 * pad) / Math.max(y1 - y0, 1)), tx = q => pad + (q[0] - x0) * sc, ty = q => pad + (q[1] - y0) * sc;
+  let x0 = Math.min(...all.map(q => q[0])), x1 = Math.max(...all.map(q => q[0]), 0), y0 = Math.min(...all.map(q => q[1])), y1 = Math.max(...all.map(q => q[1]));
+  const sc = Math.min((W - padL - padR) / Math.max(x1 - x0, 1), (H - 2 * padY) / Math.max(y1 - y0, 1)), tx = q => padL + (q[0] - x0) * sc, ty = q => padY + (q[1] - y0) * sc;
   const d = pts.map((q, i) => (i ? 'L' : 'M') + tx(q).toFixed(1) + ' ' + ty(q).toFixed(1)).join(' ');
   const h = [tx([0, 0]), ty([0, 0])];
-  let wind = '';
-  if (p.u > 0) { // wind blows FROM p.wd: arrow shows direction of travel = wd+180 relative to landing course (screen: course → right)
-    const rel = apRad(p.wd - p.P + 180), dx = Math.cos(rel), dy = Math.sin(rel), cx = W - 46, cy = 34;
-    wind = '<g class="ap-wind"><line x1="' + (cx - dx * 18) + '" y1="' + (cy - dy * 18) + '" x2="' + (cx + dx * 18) + '" y2="' + (cy + dy * 18) + '" marker-end="url(#apa)"/><text x="' + cx + '" y="' + (cy + 34) + '" text-anchor="middle">вітер ' + Math.round(p.wd) + '°/' + String(p.u).replace('.', ',') + '</text></g>';
+  const ccx = pts.reduce((t, q) => t + tx(q), 0) / pts.length, ccy = pts.reduce((t, q) => t + ty(q), 0) / pts.length;
+  let wind = '', marks = '', ang = '';
+  if (p.u > 0) {
+    const rel = apRad(p.wd - p.P + 180), dx = Math.cos(rel), dy = Math.sin(rel), cx = 76, cy = 30;
+    wind = '<g class="ap-wind"><line x1="' + (cx - dx * 18) + '" y1="' + (cy - dy * 18) + '" x2="' + (cx + dx * 18) + '" y2="' + (cy + dy * 18) + '" marker-end="url(#apa)"/><text x="' + cx + '" y="' + (cy + 34) + '" text-anchor="middle">вітер ' + Math.round(p.wd) + '° · ' + String(p.u).replace('.', ',') + ' м/с</text></g>';
+  }
+  pa.segs.forEach(sg => {
+    const row = o.rows[sg.row]; if (!row) return;
+    const mid = sg.b - sg.a === 1 ? [(pts[sg.a][0] + pts[sg.b][0]) / 2, (pts[sg.a][1] + pts[sg.b][1]) / 2] : pts[Math.round((sg.a + sg.b) / 2)], mx = tx(mid), my = ty(mid);
+    let vx = mx - ccx, vy = my - ccy; const n = Math.hypot(vx, vy) || 1; vx /= n; vy /= n;
+    const lx = mx + vx * 20, ly = my + vy * 20, an = vx > 0.35 ? 'start' : vx < -0.35 ? 'end' : 'middle', dyy = vy > 0.35 ? 8 : vy < -0.35 ? -2 : 4;
+    marks += '<g class="ap-seg"><circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="8"/><text class="ap-num" x="' + mx.toFixed(1) + '" y="' + (my + 3.5).toFixed(1) + '" text-anchor="middle">' + row[0] + '</text>' +
+      '<text class="ap-val" x="' + lx.toFixed(1) + '" y="' + (ly + dyy).toFixed(1) + '" text-anchor="' + an + '">' + row[2] + ' · ' + row[3] + '</text></g>';
+  });
+  if (o.m === 'ru' && o.ru != null) {
+    const r0 = 30, th2 = Math.PI - o.s * apRad(o.ru), ex = h[0] + r0 * Math.cos(th2), ey = h[1] + r0 * Math.sin(th2);
+    ang = '<path class="ap-ang" d="M' + (h[0] - r0) + ' ' + h[1] + 'A' + r0 + ' ' + r0 + ' 0 0 ' + (o.s > 0 ? 0 : 1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '"/><text class="ap-angt" x="' + (h[0] + 12) + '" y="' + (h[1] + (o.s > 0 ? 22 : -14)) + '" text-anchor="start">РУ = ' + Math.round(o.ru) + '°</text>';
   }
   return '<svg class="apsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Схема заходу: ' + AP_NAME[o.m] + '"><defs><marker id="apa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>' +
-    '<line class="ap-ax" x1="' + (pad - 10) + '" y1="' + h[1] + '" x2="' + (h[0] + 60) + '" y2="' + h[1] + '"/>' +
+    '<line class="ap-ax" x1="' + (padL - 40) + '" y1="' + h[1] + '" x2="' + (h[0] + 60) + '" y2="' + h[1] + '"/>' +
     '<path class="ap-path" d="' + d + '" marker-end="url(#apa)"/>' +
     '<g transform="translate(' + (h[0] + 22) + ' ' + h[1] + ')"><rect class="ap-vpp" x="0" y="-7" width="36" height="14" rx="3"/><text x="18" y="4" text-anchor="middle">ВПП</text></g>' +
-    '<path class="ap-pad" d="M' + h[0] + ' ' + (h[1] - 9) + 'l8 16h-16z"/>' + wind +
-    '<text class="ap-lbl" x="' + (pad - 10) + '" y="' + (h[1] - 8) + '">посадковий курс →</text></svg>';
+    '<path class="ap-pad" d="M' + h[0] + ' ' + (h[1] - 9) + 'l8 16h-16z"/>' + ang + marks + wind +
+    '<text class="ap-lbl" x="' + (padL - 40) + '" y="' + (h[1] - 8) + '">посадковий курс →</text></svg>';
 }
 function apRose(o, p) {
   const C = 130, r = 104, pt = (a, rr) => [C + rr * Math.sin(apRad(a)), C - rr * Math.cos(apRad(a))];
@@ -1972,7 +2001,7 @@ function renderAp() {
   if (o.t1 != null) kv.push(['Перший етап після траверза t1 = R/V', apT(o.t1) + ' (за слайдом: 9 с при γ = 15°, 4 с при γ = 10° для V = 80 км/год)']);
   $('rap').innerHTML =
     '<div class="vd"><b>Спосіб заходу: ' + AP_NAME[o.m] + '</b><span>tгп = ' + apT(o.tgp) + ' · ' + (o.m === 'ru' && o.ru != null ? 'РУ = ' + Math.round(o.ru) + '° · ' : '') + 'МК виходу від площадки ' + (o.rows[0][2]) + '</span>' + (o.extra.length ? '<span class="sub">' + esc(o.extra.join(' ')) + '</span>' : '') + '</div>' +
-    '<div class="panel aplay"><div><div class="k">Коло секторів</div>' + apRose(o, p) + '<p class="note">Підсвічено сектор вашого курсу виходу. Натисніть на колі, щоб задати курс. Жовта стрілка — вхід у точку з курсом виходу, пунктир — напрям ПМПУ.</p></div><div><div class="k">Схема заходу (орієнтовна, без масштабу між способами)</div>' + apSchema(o, p) + '</div></div>' +
+    '<div class="panel aplay"><div><div class="k">Коло секторів</div>' + apRose(o, p) + '<p class="note">Підсвічено сектор вашого курсу виходу. Натисніть на колі, щоб задати курс. Жовта стрілка — вхід у точку з курсом виходу, пунктир — напрям ПМПУ.</p></div><div><div class="k">Схема заходу (орієнтовна, без масштабу між способами)</div>' + apSchema(o, p) + '<p class="note">На схемі: номер у кружку — етап із таблиці, поруч магнітний курс (з урахуванням зносу) і час етапу' + (o.m === 'ru' ? '; РУ — розрахунковий кут між зворотним курсом і курсом від площадки' : '') + '.</p></div></div>' +
     '<div class="panel"><div class="scroll"><table class="ft"><thead><tr><th>№</th><th>Етап</th><th>МК</th><th>Час</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
     '<div class="panel"><table class="calc apkv"><tbody>' + kv.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table></div>';
 }
@@ -2150,7 +2179,7 @@ $('ver').textContent = 'Калькулятор ІШР · версія ' + APP_VE
 const KEY = 'ishr-log-v1';
 const MONTHS = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
 const KINDS = { crew: 'У складі екіпажу', onb: 'У складі екіпажу ОНБ', ctrl: 'Контрольні' };
-const DEF_AC = ['H125', 'Мі-8', 'Мі-2', 'R44', 'Мі-24'], DEF_EX = ['1', '51', '251'];
+const DEF_AC = ['H125', 'Мі-8', 'Мі-2', 'R44', 'Мі-24'], DEF_EX = '1;201;2;3;203;5;11;11в;211;211в;16;216;25;26;27;28;227;228;51;251;29;229;30;230;34;35;234;235;53;253'.split(';'), OLD_EX = ['1', '51', '251'];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const p2 = n => String(n).padStart(2, '0');
 let memLog = null;
@@ -2191,9 +2220,9 @@ function norm(o) {
     .map(f => ({ id: String(f.id || uid()), date: f.date, tod: f.tod === 'Н' ? 'Н' : 'Д', ac: String(f.ac || ''), kind: KINDS[f.kind] ? f.kind : 'crew', ex: String(f.ex || ''),
       n: Math.max(1, parseInt(f.n) || 1), dep: f.dep, arr: f.arr, place: String(f.place || ''), np: String(f.np || ''), npu: f.npu === 'фт' ? 'фт' : 'м', note: String(f.note || '') }));
   const list = (a, d) => Array.isArray(a) ? a.map(String) : d.slice();
-  const prior = {};
-  if (o.prior && typeof o.prior === 'object') Object.keys(o.prior).forEach(k => { const v = +o.prior[k]; if (Number.isFinite(v) && v > 0) prior[k] = Math.round(v); });
-  return { v: 1, flights, ac: list(o.ac, DEF_AC), ex: list(o.ex, DEF_EX), prior };
+  const prev = (Array.isArray(o.prev) ? o.prev : []).filter(r => r && Number.isFinite(+r.m) && +r.m > 0).map(r => ({ id: String(r.id || uid()), label: String(r.label || ''), ac: String(r.ac || ''), m: Math.round(+r.m) }));
+  if (!Array.isArray(o.prev) && o.prior && typeof o.prior === 'object') Object.keys(o.prior).forEach(k => { const v = +o.prior[k]; if (Number.isFinite(v) && v > 0) prev.push({ id: 'prior-' + k, label: 'До початку обліку', ac: k, m: Math.round(v) }); });
+  return { v: 1, flights, ac: list(o.ac, DEF_AC), ex: (Array.isArray(o.ex) && o.ex.length === OLD_EX.length && o.ex.every((x, i) => x === OLD_EX[i])) ? DEF_EX.slice() : list(o.ex, DEF_EX), prev };
 }
 function load() {
   try { const t = localStorage.getItem(KEY); if (t) return norm(JSON.parse(t)); } catch (e) {}
@@ -2210,7 +2239,7 @@ const now = new Date();
 const view = { y: now.getFullYear(), m: now.getMonth() };
 let editId = null, sumAc = '', delTimer = null;
 
-const types = () => { const t = S.ac.slice(); S.flights.forEach(f => { if (f.ac && !t.includes(f.ac)) t.push(f.ac); }); return t; };
+const types = () => { const t = S.ac.slice(); S.flights.concat(S.prev).forEach(f => { if (f.ac && !t.includes(f.ac)) t.push(f.ac); }); return t; };
 const inView = f => +f.date.slice(0, 4) === view.y && +f.date.slice(5, 7) - 1 === view.m && (!sumAc || f.ac === sumAc);
 const sorter = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.dep - b.dep);
 
@@ -2248,14 +2277,14 @@ const byType = list => {
 const F = id => $('lg-' + id);
 function readForm() {
   const dateS = F('date').value.trim(), depS = F('dep').value.trim(), arrS = F('arr').value.trim(), nS = F('n').value.trim();
-  return { dateS, date: pD(dateS), tod: F('tod').value, ac: F('ac').value, kind: F('kind').value, ex: F('ex').value.trim(),
+  return { dateS, date: /^\d{4}-\d{2}-\d{2}$/.test(dateS) ? dateS : '', tod: F('tod').value, ac: F('ac').value, kind: F('kind').value, ex: F('ex').value.trim(),
     nS, n: /^\d+$/.test(nS) ? +nS : NaN, depS, dep: pT(depS), arrS, arr: pT(arrS), place: F('place').value.trim(), np: F('np').value.trim(), npu: F('npu').value, note: F('note').value.trim() };
 }
 function check() {
   const f = readForm(), c = mkChecker(), pristine = !editId && !F('dep').dataset.touched && !F('arr').dataset.touched && !F('date').dataset.touched;
   const silentErr = (id, msg) => c.I.push({ lvl: 'err', block: true, silent: pristine, id, msg });
   if (f.dateS === '') silentErr('lg-date', 'Дата зльоту: поле порожнє.');
-  else if (!f.date) c.err('lg-date', 'Дата зльоту: «' + f.dateS + '» не схоже на дату. Формат дд.мм.рррр, наприклад 04.09.2026.');
+  else if (!f.date) c.err('lg-date', 'Дата зльоту: оберіть дату в календарі.');
   if (!f.ac) c.err('lg-ac', 'Тип ПС: список порожній — додайте типи внизу сторінки.');
   if (f.nS === '' || !(f.n >= 1)) c.err('lg-n', 'Кількість польотів: потрібне ціле число від 1.');
   else if (f.n > 30) c.warn('lg-n', 'Кількість польотів ' + f.n + ' — перевірте, чи це не помилка.');
@@ -2294,6 +2323,7 @@ function fillTypes() {
   if (t.includes(cur)) F('ac').value = cur;
   const sel = F('sumac'); sel.innerHTML = '<option value="">Усі типи</option>' + t.map(x => '<option>' + esc(x) + '</option>').join('');
   sel.value = t.includes(sumAc) ? sumAc : ''; sumAc = sel.value;
+  F('pac').innerHTML = t.map(x => '<option>' + esc(x) + '</option>').join('');
   F('exdl').innerHTML = S.ex.map(x => '<option value="' + esc(x) + '"></option>').join('');
 }
 function setEdit(f) {
@@ -2304,7 +2334,7 @@ function setEdit(f) {
   clearTimeout(delTimer); F('del').textContent = 'Видалити запис';
   if (f) {
     if (f.ac && !Array.from(F('ac').options).some(o => o.value === f.ac)) F('ac').insertAdjacentHTML('beforeend', '<option>' + esc(f.ac) + '</option>');
-    F('date').value = fD(f.date); F('tod').value = f.tod; F('ac').value = f.ac; F('kind').value = f.kind; F('ex').value = f.ex; F('n').value = String(f.n);
+    F('date').value = f.date; F('tod').value = f.tod; F('ac').value = f.ac; F('kind').value = f.kind; F('ex').value = f.ex; F('n').value = String(f.n);
     F('dep').value = fT(f.dep); F('arr').value = fT(f.arr); F('place').value = f.place; F('np').value = f.np; F('npu').value = f.npu || 'м'; F('note').value = f.note;
   }
   render(); check();
@@ -2346,7 +2376,7 @@ function yearData(y, ac) {
 }
 function allTime() {
   const rows = types().map(t => {
-    const m = S.flights.filter(f => f.ac === t).reduce((s, f) => s + dur(f.dep, f.arr), 0), n = S.flights.filter(f => f.ac === t).reduce((s, f) => s + f.n, 0), p = S.prior[t] || 0;
+    const m = S.flights.filter(f => f.ac === t).reduce((s, f) => s + dur(f.dep, f.arr), 0), n = S.flights.filter(f => f.ac === t).reduce((s, f) => s + f.n, 0), p = S.prev.filter(r => r.ac === t).reduce((q, r) => q + r.m, 0);
     return { t, p, m, n, tot: p + m };
   });
   return rows;
@@ -2372,8 +2402,9 @@ function render() {
     '<tr class="all"><td class="l">Усього за рік</td>' + colsOf(Y.year).map(x => '<td>' + x.n + '</td><td>' + fT(x.m) + '</td>').join('') + '</tr>';
   const T = allTime();
   F('tot').innerHTML = '<tr><th>Тип ПС</th><th>Попередній наліт</th><th>За обліком</th><th>Загальний</th></tr>' +
-    T.map(r => '<tr><td class="l">' + esc(r.t) + '</td><td><input type="text" class="lgprior nosave" data-ac="' + esc(r.t) + '" value="' + (r.p ? fT(r.p) : '') + '" placeholder="0:00" inputmode="numeric"></td><td>' + fT(r.m) + '</td><td>' + fT(r.tot) + '</td></tr>').join('') +
+    T.map(r => '<tr><td class="l">' + esc(r.t) + '</td><td>' + fT(r.p) + '</td><td>' + fT(r.m) + '</td><td>' + fT(r.tot) + '</td></tr>').join('') +
     '<tr class="all"><td class="l">Разом</td><td>' + fT(T.reduce((s, r) => s + r.p, 0)) + '</td><td>' + fT(T.reduce((s, r) => s + r.m, 0)) + '</td><td>' + fT(T.reduce((s, r) => s + r.tot, 0)) + '</td></tr>';
+  F('prevlist').innerHTML = S.prev.length ? '<tr><th>Період</th><th>Тип ПС</th><th>Наліт</th><th></th></tr>' + S.prev.map(r => '<tr><td class="l">' + esc(r.label || '—') + '</td><td class="l">' + esc(r.ac) + '</td><td>' + fT(r.m) + '</td><td><button type="button" data-pdel="' + esc(r.id) + '" aria-label="Видалити рядок">×</button></td></tr>').join('') : '';
   updBk();
 }
 
@@ -2490,6 +2521,7 @@ function updBk() {
 }
 /* events */
 const form = $('lgf');
+['dep', 'arr'].forEach(k => F(k).addEventListener('change', () => { const m = pT(F(k).value); if (Number.isFinite(m)) F(k).value = fT(m); }));
 form.addEventListener('input', check); form.addEventListener('change', check);
 form.addEventListener('submit', e => { e.preventDefault(); submit(); });
 F('add').addEventListener('click', submit);
@@ -2515,14 +2547,18 @@ F('mon').addEventListener('change', () => { view.m = +F('mon').value; render(); 
 F('year').addEventListener('change', () => { const v = parseInt(F('year').value); if (v >= 2000 && v <= 2100) view.y = v; render(); });
 F('sumac').addEventListener('change', () => { sumAc = F('sumac').value; render(); });
 F('pdf-m').addEventListener('click', () => doPdf('m')); F('pdf-y').addEventListener('click', () => doPdf('y'));
-F('tot').addEventListener('input', e => {
-  const el = e.target; if (!el.dataset.ac) return;
-  const v = pHM(el.value); el.setAttribute('aria-invalid', Number.isNaN(v) ? 'true' : 'false');
-  if (Number.isNaN(v)) return;
-  if (v > 0) S.prior[el.dataset.ac] = v; else delete S.prior[el.dataset.ac];
-  save();
+F('padd').addEventListener('click', () => {
+  const st = F('st-p'), m = pHM(F('ptime').value), label = F('plabel').value.trim(), ac = F('pac').value;
+  if (!(m > 0)) { st.textContent = 'Наліт: введіть години й хвилини, наприклад 46:37 або 46.'; return; }
+  if (!ac) { st.textContent = 'Оберіть тип ПС.'; return; }
+  S.prev.push({ id: uid(), label, ac, m }); save();
+  F('plabel').value = F('ptime').value = ''; st.textContent = 'Додано: ' + (label || '—') + ' · ' + ac + ' · ' + fT(m); render();
 });
-F('tot').addEventListener('change', e => { if (e.target.dataset.ac && !Number.isNaN(pHM(e.target.value))) render(); });
+F('prevlist').addEventListener('click', e => {
+  const b = e.target.closest('[data-pdel]'); if (!b) return;
+  if (b.textContent === '×') { b.textContent = 'Видалити?'; setTimeout(() => { if (b.isConnected) b.textContent = '×'; }, 3000); return; }
+  S.prev = S.prev.filter(r => r.id !== b.dataset.pdel); save(); F('st-p').textContent = 'Рядок видалено.'; render();
+});
 const splitList = s => Array.from(new Set(String(s).split(/[;\n]/).map(x => x.trim()).filter(Boolean)));
 F('aclist').addEventListener('change', () => { const l = splitList(F('aclist').value); if (l.length) { S.ac = l; save(); } F('aclist').value = S.ac.join('; '); fillTypes(); render(); check(); });
 F('exlist').addEventListener('change', () => { S.ex = splitList(F('exlist').value); save(); F('exlist').value = S.ex.join('; '); fillTypes(); });
@@ -2545,7 +2581,7 @@ F('file').addEventListener('change', async e => {
     const add = o.flights.filter(f => !have.has(f.id));
     S.flights = S.flights.concat(add);
     o.ac.forEach(x => { if (!S.ac.includes(x)) S.ac.push(x); }); o.ex.forEach(x => { if (!S.ex.includes(x)) S.ex.push(x); });
-    Object.keys(o.prior).forEach(k => { S.prior[k] = o.prior[k]; });
+    const hp = new Set(S.prev.map(r => r.id)); o.prev.forEach(r => { if (!hp.has(r.id)) S.prev.push(r); });
     save(); fillTypes(); F('aclist').value = S.ac.join('; '); F('exlist').value = S.ex.join('; ');
     if (add.length) { const last = add.slice().sort(sorter).pop(); view.y = +last.date.slice(0, 4); view.m = +last.date.slice(5, 7) - 1; }
     render();
@@ -2553,7 +2589,7 @@ F('file').addEventListener('change', async e => {
   } catch (err) { st.textContent = 'Не вдалося завантажити: ' + (err && err.message ? err.message : err); }
 });
 
-F('date').value = p2(now.getDate()) + '.' + p2(now.getMonth() + 1) + '.' + now.getFullYear();
+F('date').value = now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate());
 fillTypes(); F('aclist').value = S.ac.join('; '); F('exlist').value = S.ex.join('; ');
 render(); check(); updBk();
 })();
@@ -2641,6 +2677,15 @@ const num = id => parseFloat(String($(id).value).replace(',', '.').trim());
 const f1 = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
 let last = null;
 
+function syncR() {
+  const auto = $('c-rmode').value === 'auto', g = num('c-g');
+  [['c-r14', 'c-w14'], ['c-r23', 'c-w23']].forEach(([id, vid]) => {
+    const el = $(id), v = num(vid); el.readOnly = auto;
+    if (auto) el.value = v > 0 && g > 0 && g < 85 ? String(Math.round(Math.pow(v / 3.6, 2) / (9.81 * Math.tan(g * Math.PI / 180)))) : '';
+  });
+}
+$('c-f').addEventListener('input', syncR, true); $('c-f').addEventListener('change', syncR, true);
+syncR();
 function read() {
   return {
     mk: num('c-mk'), dir: document.querySelector('input[name="cdir"]:checked').value,
@@ -2754,7 +2799,7 @@ function render() {
       '<li>Спрощено: <code>КЗ = 60·U·sin(УВ) / V</code>, <code>W = V + U·cos(УВ)</code></li>' +
       '<li>Точно: <code>КЗ = arcsin(U·sin(УВ) / V)</code>, <code>W = √(V² − (U·sin УВ)²) + U·cos УВ</code></li>' +
       '<li><code>МК = ЗМШК − КЗ</code>, КЗ округлюється до цілого градуса</li>' +
-      '<li>Розвороти: пряма частина ділянки = S − Rа − Rб (S між точками розворотів), дуга 90° = πR/2, <code>t = πR / (2V)</code>; R = 660 м (розв. 1, 4) і 750 м (розв. 2, 3)</li>' +
+      '<li>Розвороти: пряма частина ділянки = S − Rа − Rб (S між точками розворотів), дуга 90° = πR/2, <code>t = πR / (2V)</code>; R = V² / (g·tg γ): ≈ 311 м (розв. 1, 4; 120 км/год) і ≈ 473 м (розв. 2, 3; 148 км/год) при крені 20°</li>' +
       '<li>МПР праве коло: МКпос − 150°, 90°, 60°, 15°; ліве: плюс</li>' +
       '<li>ККР праве коло: 120°, 90°, 120°, 75° + КЗ; ліве: 240°, 270°, 240°, 285° + КЗ</li>' +
     '</ul></details></div>';
@@ -2766,6 +2811,7 @@ function checksCircle() {
   const { I, err, warn, val } = mkChecker();
   const rng = (id, label, v) => { if (Number.isFinite(v) && (v < 0 || v > 360)) err(id, label + ': має бути від 0 до 360° (введено ' + v + ').'); };
   rng('c-mk', 'МКпос', val('c-mk', 'МКпос'));
+  { const g = val('c-g', 'Крен на розворотах', { gt0: true }); if (g > 0 && (g < 5 || g > 30)) warn('c-g', 'Крен ' + g + '° незвичний для кола (за схемою 20°, не більше 30°). Перевірте значення.'); }
   [['c-vg', 'V горизонтального польоту'], ['c-vz', 'V набору/зниження']].forEach(([id, n]) => {
     const v = val(id, n, { gt0: true });
     if (v > 0 && (v < 40 || v > 350)) warn(id, n + ' = ' + v + ' км/год — незвично. Перевірте, що це км/год.');
@@ -2773,9 +2819,9 @@ function checksCircle() {
   rng('c-dm', 'Напрямок вітру δм', val('c-dm', 'Напрямок вітру δм'));
   const u = val('c-u', 'Швидкість вітру U', { min: 0 });
   if (u > 25) warn('c-u', 'U = ' + u + ' м/с — дуже сильний вітер. Перевірте, що це м/с, а не км/год.');
-  [['c-r14', 'R розворотів 1 і 4', 300, 1500], ['c-r23', 'R розворотів 2 і 3', 300, 1500]].forEach(([id, n, lo, hi]) => {
+  [['c-r14', 'R розворотів 1 і 4', 200, 1500], ['c-r23', 'R розворотів 2 і 3', 200, 1500]].forEach(([id, n, lo, hi]) => {
     const v = val(id, n, { gt0: true });
-    if (v > 0 && (v < lo || v > hi)) warn(id, n + ' = ' + v + ' м — незвично (у схемі 660 і 750 м). Перевірте, що це метри.');
+    if (v > 0 && (v < lo || v > hi)) warn(id, n + ' = ' + v + ' м — незвично (за схемою при крені 20° ≈ 311 і 473 м). Перевірте, що це метри.');
   });
   [['c-w14', 'V на розворотах 1 і 4'], ['c-w23', 'V на розворотах 2 і 3']].forEach(([id, n]) => {
     const v = val(id, n, { gt0: true });
