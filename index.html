@@ -17,18 +17,18 @@
 /* Layout: tabs on top, stacked panels; two result cards side by side on wide screens. Same instrument-chart look as the circle calculator. */
 :root {
   --bg: #eef2f5; --surface: #ffffff; --soft: #e4edf3; --ink: #13232e; --muted: #58697a; --line: #d2dce4;
-  --ok: #2e7d4f; --t-circle: #1d5f7d; --t-moc: #b3541a; --t-fuel: #2c7a4b; --tc-ink: #ffffff; --hero-a: #1d5f7d; --hero-b: #123a50; --hero-ink: #ffffff; --hm1: 100%; --hm2: 55%; --hbase: #000000; --red: #c62828; --accent: #1d5f7d; --accent-ink: #ffffff; --signal: #a85a12; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --ok: #2e7d4f; --t-circle: #1d5f7d; --t-moc: #b3541a; --t-fuel: #2c7a4b; --t-cg: #6a4c93; --t-app: #b8325a; --t-log: #8a6a00; --tc-ink: #ffffff; --hero-a: #1d5f7d; --hero-b: #123a50; --hero-ink: #ffffff; --hm1: 100%; --hm2: 55%; --hbase: #000000; --red: #c62828; --accent: #1d5f7d; --accent-ink: #ffffff; --signal: #a85a12; --bad: #b3261e; --bad-bg: #fbe9e7;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
-    --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
+    --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --t-cg: #b8a2e8; --t-app: #f08aa8; --t-log: #e6c75c; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
+  --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --t-cg: #b8a2e8; --t-app: #f08aa8; --t-log: #e6c75c; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
   --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -84,7 +84,7 @@ input[data-warn="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var
 .seg label { text-align: center; padding: 8px 10px; cursor: pointer; font-weight: 500; }
 .seg input:checked + label { background: var(--accent); color: var(--accent-ink); }
 .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .tabs button { --tc: var(--accent); position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 12px; margin: 0; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: 600 1.02rem/1.2 var(--sans); text-wrap: balance; }
 @supports (background: color-mix(in srgb, red 10%, white)) {
   .tabs button { border-color: color-mix(in srgb, var(--tc) 40%, var(--line)); background: color-mix(in srgb, var(--tc) 10%, var(--surface)); }
@@ -93,20 +93,51 @@ input[data-warn="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var
 .tabs button:hover { border-color: var(--tc); }
 .tabs button[aria-selected="true"] { background: var(--tc); border-color: var(--tc); color: var(--tc-ink); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
 .tabs button[aria-selected="true"] svg { stroke: var(--tc-ink); }
-#tab-circle { --tc: var(--t-circle); } #tab-moc { --tc: var(--t-moc); } #tab-fuel { --tc: var(--t-fuel); }
+#tab-circle { --tc: var(--t-circle); } #tab-moc { --tc: var(--t-moc); } #tab-fuel { --tc: var(--t-fuel); } #tab-cg { --tc: var(--t-cg); } #tab-app { --tc: var(--t-app); }
 @media (max-width: 700px) {
   body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; gap: 8px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.12);
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; gap: 5px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.12);
     padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
-  .tabs button { flex-direction: column; gap: 3px; padding: 8px 4px; font-size: 0.74rem; border-radius: 12px; }
+  .tabs button { flex-direction: column; gap: 3px; padding: 8px 2px; font-size: 0.68rem; border-radius: 12px; overflow-wrap: anywhere; hyphens: auto; }
   .tabs button svg { width: 22px; height: 22px; }
 }
 .hero { position: relative; overflow: hidden; border-radius: 16px; padding: 22px 20px; color: var(--hero-ink); background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
 .hero { --tc: var(--t-circle); }
-.hero[data-for="moc"] { --tc: var(--t-moc); } .hero[data-for="fuel"] { --tc: var(--t-fuel); }
+.hero[data-for="moc"] { --tc: var(--t-moc); } .hero[data-for="fuel"] { --tc: var(--t-fuel); } .hero[data-for="cg"] { --tc: var(--t-cg); } .hero[data-for="app"] { --tc: var(--t-app); }
 @supports (background: color-mix(in srgb, red 10%, white)) {
   .hero { background: linear-gradient(135deg, color-mix(in srgb, var(--tc) var(--hm1), var(--hbase)), color-mix(in srgb, var(--tc) var(--hm2), var(--hbase))); }
 }
+.vd { border-radius: 10px; border: 1px solid var(--line); border-left: 6px solid var(--ok); padding: 12px 14px; background: var(--surface); display: grid; gap: 4px; }
+.vd.bad { border-left-color: var(--bad); background: var(--bad-bg); }
+.vd b { font-size: 1.02rem; } .vd.bad b { color: var(--bad); }
+.vd ul { margin: 4px 0 0; padding-left: 18px; font-size: 0.9rem; }
+.cgsvg { display: block; width: 100%; height: auto; max-width: 640px; margin: 8px auto 0; }
+.cgsvg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.cgsvg .env { fill: var(--soft); stroke: var(--ink); stroke-width: 2; }
+.cgsvg .gl { stroke: var(--line); stroke-width: 1; }
+.cgsvg .p1 { fill: var(--accent); stroke: var(--surface); stroke-width: 2; } .cgsvg .p2 { fill: var(--signal); stroke: var(--surface); stroke-width: 2; }
+.cgsvg .pb { fill: var(--bad); }
+.cgsvg text.l1 { fill: var(--accent); font-weight: 600; } .cgsvg text.l2 { fill: var(--signal); font-weight: 600; }
+.cgsvg .band { fill: var(--soft); stroke: var(--ink); stroke-width: 2; }
+.help ol { margin: 10px 0; padding-left: 20px; display: grid; gap: 6px; font-size: 0.92rem; }
+.help summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.row4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tools .grow { flex: 1; }
+.tools button { padding: 7px 12px; }
+.inrow { display: flex; gap: 8px; align-items: stretch; } .inrow input { flex: 1; min-width: 0; }
+.inrow button.pm { padding: 6px 14px; font-size: 1.15rem; }
+.saved .sitem { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.saved .sname b { display: block; overflow-wrap: anywhere; }
+.saved .sbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+.saved .sbtns button { padding: 5px 10px; font-size: 0.82rem; }
+.saved .sitem input { width: 100%; }
+@media (max-width: 560px) { .saved .sitem { grid-template-columns: 1fr; } }
+button.confirm { border-color: var(--bad); color: var(--bad); }
+.filebtn { display: inline-block; font: 500 0.9rem var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.filebtn:hover { border-color: var(--accent); }
+.filebtn input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ver { text-align: center; color: var(--muted); font-size: 0.78rem; margin: 4px 0 0; }
 .hero h1 { color: inherit; } .hero .eyebrow, .hero .lede { color: inherit; opacity: 0.85; }
 .hero svg { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); width: 220px; height: auto; opacity: 0.16; pointer-events: none; }
 .hero > div { position: relative; max-width: 62ch; }
@@ -197,6 +228,56 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
 #p-circle summary { cursor: pointer; color: var(--accent); font-weight: 500; }
 #p-circle details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 #p-circle details code { font-family: var(--mono); color: var(--ink); }
+
+.apsvg { display: block; width: 100%; height: auto; max-width: 560px; margin: 8px auto 0; color: var(--ink); }
+.apsvg text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.apsvg .ap-path { fill: none; stroke: var(--t-app); stroke-width: 3; stroke-linejoin: round; }
+.apsvg .ap-ax { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.apsvg .ap-vpp { fill: var(--soft); stroke: var(--ink); stroke-width: 1.5; }
+.ap-pad { fill: var(--ink); }
+.apsvg .ap-wind line { stroke: var(--signal); stroke-width: 3; color: var(--signal); }
+.apsvg .ap-wind text { fill: var(--signal); }
+.rose { display: block; width: 100%; max-width: 300px; margin: 6px auto 0; cursor: crosshair; touch-action: manipulation; }
+.rose .rim { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.rose .s-t180 { fill: var(--t-fuel); opacity: .22; } .rose .s-box { fill: var(--t-moc); opacity: .22; } .rose .s-ru { fill: var(--t-cg); opacity: .22; }
+.rose .on { opacity: .62; stroke: var(--ink); stroke-width: 2; }
+.rose text { font-family: var(--sans); fill: var(--ink); }
+.rose .rl { font-size: 10.5px; font-weight: 600; } .rose .rc { font-size: 12px; font-weight: 700; fill: var(--muted); }
+.rose .rp { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; } .rose .ri { stroke: var(--signal); stroke-width: 3; }
+.aplay { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .aplay { grid-template-columns: 1fr; } }
+.mono { font-family: var(--mono); white-space: nowrap; }
+#rap .ft td:nth-child(2) { white-space: normal; font-family: var(--sans); min-width: 190px; }
+.apkv td { font-family: var(--sans); text-align: left; white-space: normal; }
+.m24g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 10px; }
+#tab-log { --tc: var(--t-log); }
+.hero[data-for="log"] { --tc: var(--t-log); }
+#p-log .lgnav { display: grid; grid-template-columns: auto minmax(0, 1fr) 84px auto; gap: 8px; align-items: end; }
+#p-log .lgnav button { min-width: 44px; }
+.lgrow { display: grid; gap: 2px; width: 100%; text-align: left; padding: 10px 12px; margin: 0; border: 1px solid var(--line); border-left: 6px solid var(--tc, var(--accent)); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.lgrow.n { border-left-color: var(--muted); }
+.lgrow.ed { outline: 2px solid var(--accent); }
+.lgrow b { font-weight: 600; } .lgrow small { color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
+.lgrow .t { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.lgrow .t i { font: 600 1rem var(--mono); font-style: normal; white-space: nowrap; }
+.lglist { display: grid; gap: 8px; }
+.lgwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.lgt { font-size: 0.9rem; }
+table.lgt th, table.lgt td { padding: 6px 8px; border: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.lgt th { text-align: center; font-weight: 600; background: var(--soft); }
+table.lgt td:first-child, table.lgt td.l { text-align: left; }
+table.lgt td { font-family: var(--mono); }
+table.lgt td.l { font-family: var(--sans); }
+table.lgt tr.d td { background: rgba(46, 125, 79, 0.13); }
+table.lgt tr.nt td { background: rgba(128, 128, 128, 0.15); }
+table.lgt tr.tot td { font-weight: 700; background: rgba(179, 50, 90, 0.16); }
+table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--accent-ink); }
+.lgdur { font: 600 1.3rem var(--mono); color: var(--accent); }
+.lgprior { width: 92px; text-align: right; }
+@media (max-width: 700px) {
+  .tabs { gap: 3px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  .tabs button { font-size: 0.6rem; padding: 8px 0; }
+}
 </style>
 
 <main class="wrap">
@@ -225,23 +306,60 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
     </div>
   </header>
 
-  <details class="panel" id="meta">
-    <summary>Дані для шапки PDF</summary>
-    <div class="row3">
-      <label class="fld"><span class="lbl">Дата</span><input type="text" class="txt" id="m-date"></label>
-      <label class="fld"><span class="lbl">Тип ПС</span><input type="text" class="txt" id="m-type" placeholder="наприклад, Мі-2"></label>
-      <label class="fld"><span class="lbl">Маршрут польоту</span><input type="text" class="txt" id="m-route" placeholder="наприклад, Бережці — ЗПМ"></label>
+  <header class="hero" data-for="cg" hidden>
+    <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M110 10v100M40 34h140M40 34l-24 54a28 28 0 0 0 48 0zM180 34l-24 54a28 28 0 0 0 48 0z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div>
+      <p class="eyebrow">Вага і центрування</p>
+      <h1>Центрування ПС</h1>
+      <p class="lede">Злітна й посадкова маса, поздовжнє та бічне положення центра ваги, перевірка за обмеженнями РЛЕ.</p>
     </div>
-  </details>
+  </header>
+
+  <header class="hero" data-for="app" hidden>
+    <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M12 22c78 0 128 28 138 70" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M128 66l24 28 24-34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(-6 -8)"/><circle cx="178" cy="100" r="16" fill="none" stroke="currentColor" stroke-width="6"/><path d="M172 93v14M184 93v14M172 100h12" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+    <div>
+      <p class="eyebrow">Навігація · посадка</p>
+      <h1>Захід на посадку</h1>
+      <p class="lede">Спосіб заходу за сектором курсу виходу: на розрахунковий кут, по малій коробочці, двома розворотами на 180°. Магнітні курси й час польоту з урахуванням вітру.</p>
+    </div>
+  </header>
+
+  <header class="hero" data-for="log" hidden>
+    <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M50 14h110a14 14 0 0 1 14 14v84H64a14 14 0 0 1-14-14z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 98a14 14 0 0 1 14-14h110M80 40h60M80 60h60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+    <div>
+      <p class="eyebrow">Журнал польотів</p>
+      <h1>Облік нальоту</h1>
+      <p class="lede">Польоти за місяцями: день / ніч, екіпаж, ОНБ, контрольні. Підсумок місяця й року, PDF.</p>
+    </div>
+  </header>
 
   <div class="tabs" role="tablist" aria-label="Розрахунок">
     <button type="button" role="tab" id="tab-circle" aria-controls="p-circle" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="6"/><path d="M12 9.5l1.6 3.5h-3.2z"/></svg><span>Коло</span></button>
     <button type="button" role="tab" id="tab-moc" aria-controls="p-moc" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l6.5-11 4 6.5 3-4.5 5.5 9z"/></svg><span>Безпечна висота</span></button>
     <button type="button" role="tab" id="tab-fuel" aria-controls="p-fuel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.2 4 6 7 6 11a6 6 0 0 1-12 0c0-4 2.8-7 6-11z"/></svg><span>Паливо</span></button>
+    <button type="button" role="tab" id="tab-cg" aria-controls="p-cg" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg><span>Центрування</span></button>
+    <button type="button" role="tab" id="tab-app" aria-controls="p-app" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5c8 0 13 3.5 14 10"/><path d="M13 12.5l3.5 3.5 3-4"/><path d="M3 21h18"/></svg><span>Захід</span></button>
+    <button type="button" role="tab" id="tab-log" aria-controls="p-log" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M5 19a2 2 0 0 1 2-2h12"/><path d="M9 8h6M9 12h6"/></svg><span>Наліт</span></button>
   </div>
 
   <section id="p-circle" class="stack" role="tabpanel" aria-labelledby="tab-circle">
+    <div class="panel help"><details><summary>Як користуватися</summary><ol><li>Введіть посадковий магнітний курс <b>МКпос</b>, швидкості, вітер (напрям, звідки дме, і швидкість) та довжини ділянок кола.</li><li>Оберіть напрямок кола (ліве чи праве) у блоці «Курс і коло» та метод розрахунку W і КЗ.</li><li>Результат (МК по етапах, КЗ, W, час, МПР і ККР, схема) оновлюється одразу, кнопки «розрахувати» немає.</li><li>PDF для цього розділу не передбачений — схему кола ви креслите вручну.</li></ol><p class="note">Кнопки зверху: «Зберегти…» запам’ятовує розрахунок під назвою на цьому пристрої (потім «Збережені» — відкрити, дублювати, перейменувати, видалити); «Приклад» повертає вихідні значення; «Очистити» стирає поля. Збережене можна вивантажити в файл і завантажити на іншому пристрої. Червоний індикатор вгорі — помилка введення, жовтий — зауваження.</p></details></div>
     <div class="chk ok" id="chk-circle"></div>
+    <div class="tools" data-scope="circle">
+      <button type="button" data-act="saved">Збережені (<span class="cnt">0</span>)</button>
+      <button type="button" data-act="save">Зберегти…</button>
+      <span class="grow"></span>
+      <button type="button" data-act="reset">Приклад</button>
+      <button type="button" data-act="clear">Очистити</button>
+    </div>
+    <div class="panel saved stack" data-scope="circle" hidden>
+      <label class="fld"><span class="lbl">Назва для збереження</span>
+        <span class="inrow"><input type="text" class="txt nosave" data-role="name" placeholder="напр. Бережці — ЗПМ"><button type="button" class="primary" data-act="dosave">Зберегти</button></span></label>
+      <input type="text" class="txt nosave" data-role="search" placeholder="Пошук за назвою" hidden>
+      <div class="slist"></div>
+      <div class="btns"><button type="button" data-act="export">Зберегти всі в файл</button><label class="filebtn">Завантажити з файлу<input type="file" accept=".json,application/json" data-role="file"></label></div>
+      <p class="note status" aria-live="polite"></p>
+    </div>
     <div class="clayout">
       <form id="c-f" class="panel inputs" autocomplete="off" onsubmit="return false">
         <fieldset>
@@ -277,6 +395,19 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
           </div>
         </fieldset>
         <fieldset>
+          <legend>Розвороти</legend>
+          <label class="fld"><span class="lbl">Враховувати радіуси розворотів</span>
+            <select id="c-rm"><option value="yes" selected>Так: відстані — між точками розворотів</option><option value="no">Ні: відстані — прямі ділянки</option></select>
+          </label>
+          <div class="row">
+            <label class="fld"><span class="lbl"><b>R</b> розв. 1 і 4, м</span><input type="text" id="c-r14" inputmode="decimal" value="660"></label>
+            <label class="fld"><span class="lbl"><b>R</b> розв. 2 і 3, м</span><input type="text" id="c-r23" inputmode="decimal" value="750"></label>
+            <label class="fld"><span class="lbl"><b>V</b> розв. 1 і 4, км/год</span><input type="text" id="c-w14" inputmode="decimal" value="150"></label>
+            <label class="fld"><span class="lbl"><b>V</b> розв. 2 і 3, км/год</span><input type="text" id="c-w23" inputmode="decimal" value="160"></label>
+          </div>
+          <p class="note">Розвороти 1 і 4 виконуються на меншій швидкості (R = 660 м), 2 і 3 — на більшій (R = 750 м). Швидкість на ділянках 1→2 та 3→4 менша (набір/зниження, ≈ 120 км/год = 65 вуз). Кожен розворот 90°: дуга πR/2, час πR/(2V).</p>
+        </fieldset>
+        <fieldset>
           <legend>Метод</legend>
           <label class="fld"><span class="lbl">Розрахунок W і КЗ</span>
             <select id="c-method">
@@ -291,7 +422,31 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
   </section>
 
   <section id="p-moc" class="stack" role="tabpanel" aria-labelledby="tab-moc" hidden>
+    <div class="panel help"><details><summary>Як користуватися</summary><ol><li>Оберіть умови польоту й правила — з таблиці підставиться <b>МОС</b>; за потреби змініть вручну.</li><li>Введіть температуру <b>t0</b> біля землі. Кнопка «±» змінює її знак — зручно на телефоні.</li><li><b>МОСА</b>: введіть Нрел (висота рельєфу) та Нпер (висота перешкоди). <b>МОСН</b>: додатково ELEV аеродрому, QFE, QNH і ΔH.</li><li>У шапці PDF вкажіть дату, тип ПС і маршрут, потім «Зберегти PDF». Дата підставляється сама, її можна змінити.</li></ol><p class="note">Кнопки зверху: «Зберегти…» запам’ятовує розрахунок під назвою на цьому пристрої (потім «Збережені» — відкрити, дублювати, перейменувати, видалити); «Приклад» повертає вихідні значення; «Очистити» стирає поля. Збережене можна вивантажити в файл і завантажити на іншому пристрої. Червоний індикатор вгорі — помилка введення, жовтий — зауваження.</p></details></div>
     <div class="chk ok" id="chk-moc"></div>
+    <div class="tools" data-scope="moc">
+      <button type="button" data-act="saved">Збережені (<span class="cnt">0</span>)</button>
+      <button type="button" data-act="save">Зберегти…</button>
+      <span class="grow"></span>
+      <button type="button" data-act="reset">Приклад</button>
+      <button type="button" data-act="clear">Очистити</button>
+    </div>
+    <div class="panel saved stack" data-scope="moc" hidden>
+      <label class="fld"><span class="lbl">Назва для збереження</span>
+        <span class="inrow"><input type="text" class="txt nosave" data-role="name" placeholder="напр. Бережці — ЗПМ"><button type="button" class="primary" data-act="dosave">Зберегти</button></span></label>
+      <input type="text" class="txt nosave" data-role="search" placeholder="Пошук за назвою" hidden>
+      <div class="slist"></div>
+      <div class="btns"><button type="button" data-act="export">Зберегти всі в файл</button><label class="filebtn">Завантажити з файлу<input type="file" accept=".json,application/json" data-role="file"></label></div>
+      <p class="note status" aria-live="polite"></p>
+    </div>
+    <form class="panel" autocomplete="off" onsubmit="return false"><fieldset>
+      <legend>Дані для шапки PDF</legend>
+      <div class="row3">
+        <label class="fld"><span class="lbl">Дата</span><input type="text" class="txt meta" id="mo-date"></label>
+        <label class="fld"><span class="lbl">Тип ПС</span><input type="text" class="txt meta" id="mo-type" placeholder="наприклад, Мі-8МСБ"></label>
+        <label class="fld"><span class="lbl">Маршрут польоту</span><input type="text" class="txt meta" id="mo-route" placeholder="наприклад, Бережці — ЗПМ"></label>
+      </div>
+    </fieldset></form>
     <form class="panel" id="mf" autocomplete="off">
       <fieldset>
         <legend>Умови і поправка</legend>
@@ -323,7 +478,7 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
         </label>
         <div class="row">
           <label class="fld"><span class="lbl"><b>МОС</b>, м</span><input type="text" id="moc" inputmode="decimal" value="300"></label>
-          <label class="fld"><span class="lbl"><b>t0</b>, °C</span><input type="text" id="t0" inputmode="decimal" value="-42"></label>
+          <label class="fld"><span class="lbl"><b>t0</b>, °C</span><span class="inrow"><input type="text" id="t0" inputmode="decimal" value="-42"><button type="button" class="pm" data-pm="t0" aria-label="Змінити знак температури">±</button></span></label>
         </div>
         <p class="note" id="mocnote"></p>
       </fieldset>
@@ -365,7 +520,31 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
   </section>
 
   <section id="p-fuel" class="stack" role="tabpanel" aria-labelledby="tab-fuel" hidden>
+    <div class="panel help"><details><summary>Як користуватися</summary><ol><li>Введіть масу порожнього ПС, екіпажу, вантажу та заправлене паливо (кг і/або літри).</li><li>Вкажіть швидкість, витрату на маршруті та на зльоті, час зльоту і за потреби <b>мінімальний залишок</b> для вашого типу ПС (кг, л або хв).</li><li>У «Контрольних рубежах» додайте рубежі: назва, відстань ділянки, Нрел і HмБ. Рубежі можна вставити списком (кожен з нового рядка). HмБ можна порахувати кнопкою як Нрел + запас.</li><li>Дивіться підсумок, таблицю по рубежах і графік висот; «Зберегти PDF» формує бланк з вашою шапкою.</li></ol><p class="note">Кнопки зверху: «Зберегти…» запам’ятовує розрахунок під назвою на цьому пристрої (потім «Збережені» — відкрити, дублювати, перейменувати, видалити); «Приклад» повертає вихідні значення; «Очистити» стирає поля. Збережене можна вивантажити в файл і завантажити на іншому пристрої. Червоний індикатор вгорі — помилка введення, жовтий — зауваження.</p></details></div>
     <div class="chk ok" id="chk-fuel"></div>
+    <div class="tools" data-scope="fuel">
+      <button type="button" data-act="saved">Збережені (<span class="cnt">0</span>)</button>
+      <button type="button" data-act="save">Зберегти…</button>
+      <span class="grow"></span>
+      <button type="button" data-act="reset">Приклад</button>
+      <button type="button" data-act="clear">Очистити</button>
+    </div>
+    <div class="panel saved stack" data-scope="fuel" hidden>
+      <label class="fld"><span class="lbl">Назва для збереження</span>
+        <span class="inrow"><input type="text" class="txt nosave" data-role="name" placeholder="напр. Бережці — ЗПМ"><button type="button" class="primary" data-act="dosave">Зберегти</button></span></label>
+      <input type="text" class="txt nosave" data-role="search" placeholder="Пошук за назвою" hidden>
+      <div class="slist"></div>
+      <div class="btns"><button type="button" data-act="export">Зберегти всі в файл</button><label class="filebtn">Завантажити з файлу<input type="file" accept=".json,application/json" data-role="file"></label></div>
+      <p class="note status" aria-live="polite"></p>
+    </div>
+    <form class="panel" autocomplete="off" onsubmit="return false"><fieldset>
+      <legend>Дані для шапки PDF</legend>
+      <div class="row3">
+        <label class="fld"><span class="lbl">Дата</span><input type="text" class="txt meta" id="fu-date"></label>
+        <label class="fld"><span class="lbl">Тип ПС</span><input type="text" class="txt meta" id="fu-type" placeholder="наприклад, Мі-8МСБ"></label>
+        <label class="fld"><span class="lbl">Маршрут польоту</span><input type="text" class="txt meta" id="fu-route" placeholder="наприклад, Бережці — ЗПМ"></label>
+      </div>
+    </fieldset></form>
     <form class="panel stack" id="ff" autocomplete="off">
       <div class="cols2">
         <fieldset>
@@ -387,6 +566,11 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
             <label class="fld"><span class="lbl"><b>Q</b> зліт, кг/год</span><input type="text" id="f-qto" inputmode="decimal" value="120"></label>
             <label class="fld"><span class="lbl">Час зльоту, хв</span><input type="text" id="f-tto" inputmode="decimal" value="2"></label>
           </div>
+          <div class="row" style="margin-top:10px">
+            <label class="fld"><span class="lbl"><b>Мін. залишок</b> на кінець</span><input type="text" id="f-min" inputmode="decimal" placeholder="напр. 48"></label>
+            <label class="fld"><span class="lbl">Одиниця</span><select id="f-minu"><option value="kg">кг</option><option value="l">л</option><option value="min">хв польоту</option></select></label>
+          </div>
+          <p class="note">Мінімальний залишок палива для вашого типу ПС. Необов’язково: якщо вказати, калькулятор попередить, коли залишок менший.</p>
         </fieldset>
       </div>
       <fieldset>
@@ -405,10 +589,277 @@ details code { font-family: var(--mono); color: var(--ink); font-size: 0.85em; }
       </fieldset>
     </form>
     <div id="rf" class="stack"></div>
+    <div class="panel"><details><summary>Формули</summary><ul>
+      <li>Час ділянки: <code>t = S / Vпр</code> (S в км, Vпр в км/год); витрата на ділянці: <code>Q · t</code>, де Q — витрата маршруту, кг/год.</li>
+      <li>Зліт: <code>Qзліт · tзліт</code> (витрата на зліт, кг/год × час зльоту).</li>
+      <li>Залишок після рубежу: <code>заправка − наростаюча витрата</code>.</li>
+      <li>Літри: <code>кг / щільність</code>, щільність = кг ÷ л із ваших даних (за відсутності літрів 0,8 кг/л).</li>
+      <li>Польотна вага: <code>порожнього + екіпаж + вантаж + залишок палива</code>.</li>
+      <li>Графік висот: чорна лінія — Hрел, червона — HмБ; HмБ = Hрел + запас, якщо задати кнопкою.</li>
+    </ul></details></div>
   </section>
+  <section id="p-cg" class="stack" role="tabpanel" aria-labelledby="tab-cg" hidden>
+    <div class="panel help"><details><summary>Як користуватися</summary><ol><li>Оберіть тип ПС (H125 B3e або Мі-24 П/ПУ1). Для Мі-24 оберіть варіант завантаження за таблицею 2.1 КЛЕ, потім відредагуйте маси, паливо й порожній вертоліт за формуляром.</li><li>Введіть масу порожнього ПС і його центр ваги з акта зважування: поздовжнє X в метрах від базової площини, бічне Y в метрах (праворуч «+», ліворуч «−»; якщо не знаєте — залиште 0).</li><li>Заповніть екіпаж і пасажирів по місцях, вантаж у кабіні та відсіках; порожні місця — 0. Додаткове обладнання вводиться з масою і плечами X та Y.</li><li>Вкажіть паливо на зльоті й на посадці (кг або літри; щільність 0,79 кг/л можна змінити).</li><li>Результат: маса й центр ваги на зльоті та посадці, діаграма та таблиця. Якщо значення виходять за обмеження РЛЕ, з’явиться червона картка з причиною. Завжди звіряйте з РЛЕ вашого борту.</li></ol><p class="note">Кнопки зверху: «Зберегти…» запам’ятовує розрахунок під назвою на цьому пристрої (потім «Збережені» — відкрити, дублювати, перейменувати, видалити); «Приклад» повертає вихідні значення; «Очистити» стирає поля. Збережене можна вивантажити в файл і завантажити на іншому пристрої. Червоний індикатор вгорі — помилка введення, жовтий — зауваження.</p></details></div>
+    <div class="chk ok" id="chk-cg"></div>
+    <div class="tools" data-scope="cg">
+      <button type="button" data-act="saved">Збережені (<span class="cnt">0</span>)</button>
+      <button type="button" data-act="save">Зберегти…</button>
+      <span class="grow"></span>
+      <button type="button" data-act="reset">Приклад</button>
+      <button type="button" data-act="clear">Очистити</button>
+    </div>
+    <div class="panel saved stack" data-scope="cg" hidden>
+      <label class="fld"><span class="lbl">Назва для збереження</span>
+        <span class="inrow"><input type="text" class="txt nosave" data-role="name" placeholder="напр. Борт 12, 2 пасажири"><button type="button" class="primary" data-act="dosave">Зберегти</button></span></label>
+      <input type="text" class="txt nosave" data-role="search" placeholder="Пошук за назвою" hidden>
+      <div class="slist"></div>
+      <div class="btns"><button type="button" data-act="export">Зберегти всі в файл</button><label class="filebtn">Завантажити з файлу<input type="file" accept=".json,application/json" data-role="file"></label></div>
+      <p class="note status" aria-live="polite"></p>
+    </div>
+    <form class="panel stack" id="cgf" autocomplete="off">
+      <fieldset>
+        <legend>Тип повітряного судна</legend>
+        <label class="fld"><span class="lbl">Тип</span><select id="cg-ac"><option value="h125" selected>H125 (AS350) B3e</option><option value="mi24">Мі-24 П / ПУ1</option></select></label>
+        <p class="note">Ліміти й плечі — з РЛЕ H125 B3e: розділ 2.2 (обмеження), розділ 6 (центрування). Перевіряйте за чинною редакцією РЛЕ вашого борту. Для Мі-24 П/ПУ1 — КЛЕ, розділ 2 (табл. 2.1). Мі-8 буде додано окремо.</p>
+      </fieldset>
+      <div id="cg-h125" class="stack">
+      <fieldset>
+        <legend>Порожнє ПС (за актом зважування)</legend>
+        <div class="row3">
+          <label class="fld"><span class="lbl">Маса порожнього, кг</span><input type="text" id="cg-ew" inputmode="decimal" value="1200"></label><label class="fld"><span class="lbl">Поздовжнє ЦТ, м</span><input type="text" id="cg-ex" inputmode="decimal" value="3.56"></label><label class="fld"><span class="lbl">Бічне ЦТ, м (+ праворуч)</span><input type="text" id="cg-ey" inputmode="decimal" value="0.008"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Екіпаж і пасажири, кг</legend>
+        <div class="row4">
+          <label class="fld"><span class="lbl">Переднє ліве</span><input type="text" id="cg-fl" inputmode="decimal" value="88"></label><label class="fld"><span class="lbl">Переднє праве</span><input type="text" id="cg-fr" inputmode="decimal" value="87"></label>
+        </div>
+        <div class="row4" style="margin-top:10px">
+          <label class="fld"><span class="lbl">Заднє ліве, край</span><input type="text" id="cg-rl2" inputmode="decimal" value="0"></label><label class="fld"><span class="lbl">Заднє ліве, середнє</span><input type="text" id="cg-rl1" inputmode="decimal" value="0"></label><label class="fld"><span class="lbl">Заднє праве, середнє</span><input type="text" id="cg-rr1" inputmode="decimal" value="75"></label><label class="fld"><span class="lbl">Заднє праве, край</span><input type="text" id="cg-rr2" inputmode="decimal" value="75"></label>
+        </div>
+        <p class="note">Заднього ряду 4 місця: ±0,207 м та ±0,62 м від осі. Порожнє місце — 0.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Вантаж, кг</legend>
+        <div class="row4">
+          <label class="fld"><span class="lbl">У кабіні (на задніх сидіннях)</span><input type="text" id="cg-fc" inputmode="decimal" value="50"></label><label class="fld"><span class="lbl">Положення вантажу в кабіні</span><select id="cg-fcs"><option value="-0.41" selected>Ліворуч (−0,41 м)</option><option value="0">По осі (0)</option><option value="0.41">Праворуч (+0,41 м)</option></select></label>
+        </div>
+        <div class="row4" style="margin-top:10px">
+          <label class="fld"><span class="lbl">Лівий бічний відсік</span><input type="text" id="cg-hl" inputmode="decimal" value="80"></label><label class="fld"><span class="lbl">Правий бічний відсік</span><input type="text" id="cg-hr" inputmode="decimal" value="20"></label><label class="fld"><span class="lbl">Задній відсік</span><input type="text" id="cg-hb" inputmode="decimal" value="50"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Додаткове обладнання (за потреби)</legend>
+        <div class="row4">
+          <label class="fld"><span class="lbl">1 · маса, кг</span><input type="text" id="cg-x1m" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">1 · плече X, м</span><input type="text" id="cg-x1x" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">1 · плече Y, м</span><input type="text" id="cg-x1y" inputmode="decimal" value=""></label>
+        </div>
+        <div class="row4" style="margin-top:10px">
+          <label class="fld"><span class="lbl">2 · маса, кг</span><input type="text" id="cg-x2m" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">2 · плече X, м</span><input type="text" id="cg-x2x" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">2 · плече Y, м</span><input type="text" id="cg-x2y" inputmode="decimal" value=""></label>
+        </div>
+        <p class="note">Плече X — від базової площини (РЛЕ 6.4), Y — від осі симетрії, праворуч «+», ліворуч «−». Порожнє Y = 0.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Паливо</legend>
+        <div class="row4">
+          <label class="fld"><span class="lbl">Одиниці</span><select id="cg-fu"><option value="kg" selected>кг</option><option value="l">літри</option></select></label>
+          <label class="fld"><span class="lbl">На зльоті</span><input type="text" id="cg-fq" inputmode="decimal" value="427"></label><label class="fld"><span class="lbl">На посадці</span><input type="text" id="cg-fq2" inputmode="decimal" value="127"></label><label class="fld"><span class="lbl">Щільність, кг/л</span><input type="text" id="cg-rho" inputmode="decimal" value="0.79"></label>
+        </div>
+        <p class="note">Плече палива 3,475 м. Щільність 0,79 кг/л — за РЛЕ; змініть, якщо знаєте фактичну.</p>
+      </fieldset>
+      </div>
+      <div id="cg-mi24" class="stack" hidden>
+      <fieldset>
+        <legend>Варіант завантаження (табл. 2.1 КЛЕ)</legend>
+        <label class="fld"><span class="lbl">Варіант</span><select id="m24-var"><option value="v1">2×УБ-32А-24 + 250 патронів</option><option value="v2">2×УБ-32А-24 + 250 патронів (з рамами на балочних)</option><option value="v3">2×УБ-32А-24 + 2×АБ-250 + 250 патронів</option><option value="v4">2×АБ-500 + 250 патронів</option><option value="v5">ГУВ з гранатометами + 250 патронів</option><option value="v6" selected>8 десантників + 126 патронів</option><option value="v7">4 поранених + 1 медпрацівник</option><option value="v8">Вантаж 1500 кгс у кабіні + 126 патронів</option><option value="v9">Перегонний (з підвісними баками)</option><option value="custom">Свій варіант</option></select></label>
+        <p class="note">Вибір варіанта підставляє маси й паливо з таблиці. Далі їх можна змінювати: варіант переключиться на «Свій». Плече кожної статті — мм від осі валу НГ, «+» уперед. Порожній вертоліт, його центрування й екіпаж беріть з формуляра.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Порожній вертоліт</legend>
+        <div class="m24g"><label class="fld"><span class="lbl">Маса порожнього, кгс</span><input type="text" id="m24-ew" inputmode="decimal" value="8680"></label><label class="fld"><span class="lbl">ЦТ порожнього, мм від осі валу НГ (+ уперед)</span><input type="text" id="m24-ex" inputmode="decimal" value="100"></label></div>
+      </fieldset>
+      <fieldset><legend>Екіпаж і масло</legend><div class="m24g"><label class="fld"><span class="lbl">Льотчик з парашутом, кгс · +3400 мм</span><input type="text" id="m24-pil" inputmode="decimal" value="97"></label><label class="fld"><span class="lbl">Оператор з парашутом, кгс · +4750 мм</span><input type="text" id="m24-op" inputmode="decimal" value="97"></label><label class="fld"><span class="lbl">Мастило в баках двигунів, кгс · +2650 мм</span><input type="text" id="m24-oE" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Мастило в радіаторах і трубопроводах, кгс · +1065 мм</span><input type="text" id="m24-oR" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Мастило в головному редукторі, кгс · +128 мм</span><input type="text" id="m24-oG" inputmode="decimal" value=""></label></div></fieldset>
+      <fieldset><legend>Озброєння і підвіски</legend><div class="m24g"><label class="fld"><span class="lbl">Дві рами на пілонах крила, кгс · −940 мм</span><input type="text" id="m24-fp" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Ракети 9М114 на пілонах, кгс · −940 мм</span><input type="text" id="m24-ptp" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Дві рами на балочних тримачах, кгс · −890 мм</span><input type="text" id="m24-fb" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Ракети 9М114 на балочних тримачах, кгс · −890 мм</span><input type="text" id="m24-ptb" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Ухвати, кгс · −890 мм</span><input type="text" id="m24-uh" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Блоки УБ-32А-24, кгс · −920 мм</span><input type="text" id="m24-ub" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Бомби, кгс · −920 мм</span><input type="text" id="m24-bm" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">ГУВ із гранатометами, кгс · −750 мм</span><input type="text" id="m24-guv" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Ракети С-5МО, кгс · −855 мм</span><input type="text" id="m24-s5" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Патрони для гармати 9-А-623К, кгс · +3300 мм</span><input type="text" id="m24-pt" inputmode="decimal" value="122"></label><label class="fld"><span class="lbl">Боєкомплект ГУВ, кгс · −1440 мм</span><input type="text" id="m24-bk" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Підвісні баки (порожні, залишок), кгс · −920 мм</span><input type="text" id="m24-pdt" inputmode="decimal" value=""></label></div></fieldset>
+      <fieldset><legend>Десант, поранені, вантаж</legend><div class="m24g"><label class="fld"><span class="lbl">Десантне обладнання, кгс · +620 мм</span><input type="text" id="m24-dsn" inputmode="decimal" value="24"></label><label class="fld"><span class="lbl">Броня центральної частини фюзеляжу (знімна), кгс · +816 мм</span><input type="text" id="m24-brn" inputmode="decimal" value="46"></label><label class="fld"><span class="lbl">Десантники, кгс · +690 мм</span><input type="text" id="m24-troop" inputmode="decimal" value="800"></label><label class="fld"><span class="lbl">Санітарне обладнання, кгс · +126 мм</span><input type="text" id="m24-san" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Медпрацівник, кгс · +600 мм</span><input type="text" id="m24-med" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Поранені (двоє сидячих і двоє носилкових), кгс · +1000 мм</span><input type="text" id="m24-wnd" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Вантаж у вантажній кабіні, кгс · +21 мм</span><input type="text" id="m24-cab" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Шкартовочне обладнання, кгс · +21 мм</span><input type="text" id="m24-shk" inputmode="decimal" value=""></label></div></fieldset>
+      <fieldset>
+        <legend>Інший вантаж (за потреби)</legend>
+        <div class="m24g"><label class="fld"><span class="lbl">Маса, кгс</span><input type="text" id="m24-ox" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Плече, мм від осі валу НГ (+ уперед)</span><input type="text" id="m24-oa" inputmode="decimal" value=""></label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Паливо, кгс (1 л = 0,775 кгс)</legend>
+        <div class="m24g"><label class="fld"><span class="lbl">Баки № 1 і 2 · на зльоті, кгс</span><input type="text" id="m24-to-f12" inputmode="decimal" value="496"></label><label class="fld"><span class="lbl">Баки № 1 і 2 · на посадці, кгс</span><input type="text" id="m24-ld-f12" inputmode="decimal" value="100"></label><label class="fld"><span class="lbl">Бак № 3 · на зльоті, кгс</span><input type="text" id="m24-to-f3" inputmode="decimal" value="119"></label><label class="fld"><span class="lbl">Бак № 3 · на посадці, кгс</span><input type="text" id="m24-ld-f3" inputmode="decimal" value="25"></label><label class="fld"><span class="lbl">Баки № 4 і 5 · на зльоті, кгс</span><input type="text" id="m24-to-f45" inputmode="decimal" value="722"></label><label class="fld"><span class="lbl">Баки № 4 і 5 · на посадці, кгс</span><input type="text" id="m24-ld-f45" inputmode="decimal" value="145"></label><label class="fld"><span class="lbl">Підвісні баки · на зльоті, кгс</span><input type="text" id="m24-to-fx" inputmode="decimal" value=""></label><label class="fld"><span class="lbl">Підвісні баки · на посадці, кгс</span><input type="text" id="m24-ld-fx" inputmode="decimal" value=""></label></div>
+        <p class="note">«На посадці» підставляється орієнтовно 20 % від заправки — вкажіть фактичний залишок по групах баків. Плечі: баки № 1–2 −1340 мм, № 3 −810 мм, № 4–5 +754 мм, підвісні −920 мм.</p>
+      </fieldset>
+      <details class="panel"><summary>Допущення та розбіжності в таблиці 2.1</summary><ul>
+        <li>Плече оператора в таблиці надруковано «+47500»; прийнято <b>+4750 мм</b> (перевірено: варіант із 8 десантниками тоді дає ЦТ ≈ +224 мм при межі +230…+200 мм).</li>
+        <li>Сума «порожній 8680 + льотчик 97 + оператор 97» = 8874 кгс майже збігається з «постійною частиною» таблиці (8871 кгс), а разом з маслом (77 кгс) було б 8951. Тому рядки масла за замовчуванням порожні (масло вважається включеним у масу порожнього). Якщо ваша маса порожнього подана без масла — внесіть його в рядки «Мастило».</li>
+        <li>Маса ракет 9М114 (183 кгс на комплект) у таблиці окремим рядком не наведена; її виведено зі суми до нормальної злітної маси 11200 кгс. Плече прийнято як у відповідних рам.</li>
+        <li>У перегонному варіанті сума палива по групах (2907 кгс) відрізняється від підсумку таблиці (2953 кгс).</li>
+        <li>Межі: передня +290 мм до 10600 кгс, лінійно до +200 мм при 11500 кгс, +120 мм у перегонному (11500–12000 кгс); задня −100 мм (−90 мм у перегонному). Для варіантів із зовнішньою підвіскою передня межа інша — не врахована. Бічне центрування для Мі-24 у наданих даних не нормується.</li>
+        <li>Прибирання шасі зміщує ЦТ назад на 15–20 мм; калькулятор попереджає, якщо запас до задньої межі менший за 20 мм.</li>
+      </ul></details>
+      </div>
+    </form>
+    <div id="rcg" class="stack"></div>
+    <div class="panel"><details><summary>Формули й ліміти</summary><ul id="cg-f-m24" hidden>
+      <li>Центр ваги: <code>X = Σ(m·x) / Σm</code>, x — мм від осі валу несучого гвинта, «+» уперед.</li>
+      <li>Мі-24 П/ПУ1: нормальна злітна маса 11200 кгс, максимальна 11500 кгс, перегонна 12000 кгс; вантаж у кабіні до 1500 кгс.</li>
+      <li>Передня межа ЦТ: +290 мм до 10600 кгс, далі лінійно до +200 мм при 11500 кгс; +120 мм при 11500–12000 кгс (перегонний). Задня: −100 мм (−90 мм у перегонному).</li>
+      <li>Прибирання шасі зміщує ЦТ назад на 15–20 мм. Паливо — за густиною 0,775 кгс/л.</li>
+    </ul><ul id="cg-f-h125">
+      <li>Момент: <code>M = m · x</code> (поздовжній) і <code>m · y</code> (бічний), x — від базової площини (3,40 м попереду осі НВ), y — від осі симетрії.</li>
+      <li>Центр ваги: <code>X = Σ(m·x) / Σm</code>, <code>Y = Σ(m·y) / Σm</code>.</li>
+      <li>Ліміти H125 B3e (РЛЕ 2.2): маса 1310–2250 кг; передня межа ЦТ 3,17 м до 2000 кг, далі до 3,21 м при 2250 кг; задня межа 3,425 м при 2250 кг, 3,49 м при 1750 кг, 3,498 м при 1310 кг; бічне ЦТ — не далі 0,18 м ліворуч і 0,14 м праворуч.</li>
+      <li>ЦТ перевіряється на зльоті та на посадці: у польоті він зміщується через вироблення палива.</li>
+    </ul></details></div>
+  </section>
+  <section id="p-app" class="stack" role="tabpanel" aria-labelledby="tab-app" hidden>
+    <div class="panel help"><details><summary>Як користуватися</summary><ol>
+      <li>Введіть ПМПУ (посадковий магнітний шляховий кут) і курс виходу на площадку (МК у момент проходу ОПРС/площадки). Курс можна задати й натиском на колі секторів.</li>
+      <li>Сектор курсу виходу сам обирає спосіб: відхилення від ПМПУ до 60° — двома розворотами на 180°; 60–120° — по малій коробочці; понад 120° (курс близький до зворотного) — на розрахунковий кут (РУ). Спосіб можна вибрати вручну.</li>
+      <li>Вкажіть вітер (звідки, швидкість), швидкість польоту (80 або 100 км/год у схемі), крен і відстань S до площадки (1000 м у схемі). Сторона розворотів — автоматично за курсом виходу або вручну.</li>
+      <li>Результат: етапи заходу з магнітними курсами й часом, розрахунковий кут, кут зносу, схема та положення курсу на колі секторів. Для РУ можна вибрати режим «за приладами від ОПРС» (формули 14.1–14.3 підручника) з висотою початку зниження.</li>
+    </ol><p class="note">Час розраховується за формулами зі слайда й підручника; порівняно з таблицею слайда можливе розходження до 1 с через заокруглення, а при сильному вітрі для РУ — більше. Кнопки зверху: «Зберегти…», «Збережені», «Приклад», «Очистити» — як в інших вкладках.</p></details></div>
+    <div class="chk ok" id="chk-app"></div>
+    <div class="tools" data-scope="app">
+      <button type="button" data-act="saved">Збережені (<span class="cnt">0</span>)</button>
+      <button type="button" data-act="save">Зберегти…</button>
+      <span class="grow"></span>
+      <button type="button" data-act="reset">Приклад</button>
+      <button type="button" data-act="clear">Очистити</button>
+    </div>
+    <div class="panel saved stack" data-scope="app" hidden>
+      <label class="fld"><span class="lbl">Назва для збереження</span>
+        <span class="inrow"><input type="text" class="txt nosave" data-role="name" placeholder="напр. Площадка Х, ПМПУ 90"><button type="button" class="primary" data-act="dosave">Зберегти</button></span></label>
+      <input type="text" class="txt nosave" data-role="search" placeholder="Пошук за назвою" hidden>
+      <div class="slist"></div>
+      <div class="btns"><button type="button" data-act="export">Зберегти всі в файл</button><label class="filebtn">Завантажити з файлу<input type="file" accept=".json,application/json" data-role="file"></label></div>
+      <p class="note status" aria-live="polite"></p>
+    </div>
+    <form class="panel stack" id="apf" autocomplete="off">
+      <fieldset>
+        <legend>Площадка і вихід</legend>
+        <div class="row3"><label class="fld"><span class="lbl">ПМПУ, °</span><input type="text" id="ap-pmpu" inputmode="decimal" value="90"></label><label class="fld"><span class="lbl">Курс виходу (МК), °</span><input type="text" id="ap-in" inputmode="decimal" value="270"></label><label class="fld"><span class="lbl">Спосіб заходу</span><select id="ap-method"><option value="auto" selected>За сектором (авто)</option><option value="ru">На розрахунковий кут (РУ)</option><option value="box">По малій коробочці</option><option value="t180">Двома розворотами на 180°</option></select></label></div>
+        <div class="row3"><label class="fld"><span class="lbl">Сторона розворотів</span><select id="ap-side"><option value="auto" selected>Авто (за курсом виходу)</option><option value="R">Праворуч</option><option value="L">Ліворуч</option></select></label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Вітер (звідки, у градусах МК)</legend>
+        <div class="row3"><label class="fld"><span class="lbl">Напрям вітру, °</span><input type="text" id="ap-wd" inputmode="decimal" value="30"></label><label class="fld"><span class="lbl">Швидкість, м/с</span><input type="text" id="ap-wu" inputmode="decimal" value="5"></label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Параметри польоту</legend>
+        <div class="row3"><label class="fld"><span class="lbl">Швидкість польоту, км/год</span><input type="text" id="ap-v" inputmode="decimal" value="80"></label><label class="fld"><span class="lbl">Крен на розвороті, °</span><input type="text" id="ap-g" inputmode="decimal" value="15"></label><label class="fld"><span class="lbl">Відстань S до площадки, м</span><input type="text" id="ap-s" inputmode="decimal" value="1000"></label></div>
+      </fieldset>
+      <fieldset>
+        <legend>РУ: режим розрахунку</legend>
+        <label class="fld"><span class="lbl">Режим</span><select id="ap-mode"><option value="vis" selected>Візуально на площадку (слайд: S = 1000 м)</option><option value="ins">За приладами від ОПРС (підручник, ф. 14.1–14.3)</option></select></label>
+        <div id="ap-ins" hidden><div class="row3"><label class="fld"><span class="lbl">Висота початку зниження ТНС, м</span><input type="text" id="ap-h" inputmode="decimal" value="300"></label><label class="fld"><span class="lbl">Вертикальна швидкість Vв, м/с</span><input type="text" id="ap-vv" inputmode="decimal" value="2.5"></label><label class="fld"><span class="lbl">Швидкість на посадковому курсі, км/год</span><input type="text" id="ap-vsn" inputmode="decimal" value="100"></label></div>
+        <p class="note">Режим діє лише для способу РУ. tg РУ = 2R / Sсн; tгп = (H − 100)·Wсн / (Wгп·Vв) + 30 с; прохід ОПРС на висоті 100 м.</p></div>
+      </fieldset>
+    </form>
+    <div id="rap" class="stack"></div>
+    <div class="panel"><details><summary>Формули й правила</summary><ul>
+      <li>Сектор: відхилення курсу виходу від ПМПУ Δ — Δ &lt; 60°: двома розворотами на 180°; 60° ≤ Δ &lt; 120°: мала коробочка; Δ ≥ 120°: розрахунковий кут (курс виходу відрізняється від зворотного не більше ніж на 60°).</li>
+      <li>Радіус і час розвороту: <code>R = V² / (g·tg γ)</code>, <code>t360 = 2πR / V</code>. Зустрічна складова вітру на посадці <code>u = U·cos(НВ − ПМПУ)</code>.</li>
+      <li>Два розвороти на 180°: <code>tгп = (S − u·t360) / (V + u) + 5 с</code>.</li>
+      <li>Мала коробочка: <code>tгп = (S − u·t270 − R) / (V + u) + 5 с</code>, t270 = 0,75·t360; перший етап після траверза t1 = R/V; МК першого етапу = ПМПУ ± 90° − УС.</li>
+      <li>РУ (візуально): <code>tg РУ = 2R / (S − u·t(180+РУ))</code> (ітерація), <code>tгп = (S − t(180+РУ)·u) / (V + u·cos РУ) + 5 с</code>; МК = ПМПУ ± 180° ∓ РУ − УС.</li>
+      <li>Кут зносу на курсі Z: <code>УС = arcsin(U·sin(Z − НВ) / V)</code>, МК = Z − УС (УС «+» — знос праворуч).</li>
+      <li>Схема й час — розрахункові, для планування; фактичний вихід контролюється за приладами та візуально. Велика коробочка — окремо у вкладці «Коло».</li>
+    </ul></details></div>
+  </section>
+  <section id="p-log" class="stack" role="tabpanel" aria-labelledby="tab-log" hidden>
+    <div class="panel help"><details><summary>Як користуватися</summary><ol>
+      <li>Внесіть політ: дата зльоту, час доби (Д/Н), тип ПС, вид польту, вправа, час зльоту й посадки (наліт рахується сам, у тому числі через північ), за потреби — місце в кабіні (Л/П), висоту польоту й примітки. Натисніть «Додати».</li>
+      <li>Польоти групуються за місяцем дати зльоту. Перемикайте місяць стрілками або списком. Торкніться запису в списку, щоб виправити або видалити його.</li>
+      <li>Унизу — підсумок місяця: день / ніч, у складі екіпажу, ОНБ, контрольні, кількість польотів і наліт. Можна обрати один тип ПС або «Усі типи».</li>
+      <li>«Підсумок за рік» збирає всі місяці в одну таблицю й зберігається в PDF. Для загального нальоту введіть попередній наліт за типами.</li>
+      <li>Дані зберігаються лише в цьому браузері/додатку. Робіть резервну копію («Зберегти в файл») — наприклад, раз на місяць.</li>
+    </ol></details></div>
+    <div class="chk ok" id="chk-log"></div>
+    <p class="note errbox" id="lg-bkwarn" hidden></p>
+    <form class="panel stack" id="lgf" autocomplete="off">
+      <fieldset>
+        <legend id="lg-legend">Новий політ</legend>
+        <div class="row3">
+          <label class="fld"><span class="lbl">Дата зльоту</span><input type="text" id="lg-date" inputmode="numeric" placeholder="дд.мм.рррр"></label>
+          <label class="fld"><span class="lbl">Час доби</span><select id="lg-tod"><option value="Д">Д — день</option><option value="Н">Н — ніч</option></select></label>
+          <label class="fld"><span class="lbl">Тип ПС</span><select id="lg-ac"></select></label>
+        </div>
+        <div class="row3">
+          <label class="fld"><span class="lbl">Вид польоту</span><select id="lg-kind"><option value="crew">У складі екіпажу</option><option value="onb">У складі екіпажу ОНБ (ніч)</option><option value="ctrl">Контрольні</option></select></label>
+          <label class="fld"><span class="lbl">Вправа №</span><input type="text" id="lg-ex" list="lg-exdl" placeholder="напр. 251"><datalist id="lg-exdl"></datalist></label>
+          <label class="fld"><span class="lbl">Кількість польотів</span><input type="text" id="lg-n" inputmode="numeric" value="1"></label>
+        </div>
+        <div class="row3">
+          <label class="fld"><span class="lbl">Зліт (год:хв)</span><input type="text" id="lg-dep" inputmode="numeric" placeholder="22:14"></label>
+          <label class="fld"><span class="lbl">Посадка (год:хв)</span><input type="text" id="lg-arr" inputmode="numeric" placeholder="0:03"></label>
+          <div class="fld"><span class="lbl">Наліт</span><span class="lgdur" id="lg-dur" aria-live="polite">—</span></div>
+        </div>
+        <div class="row3">
+          <label class="fld"><span class="lbl">Місце в кабіні</span><select id="lg-place"><option value="Л">Л — ліве сидіння</option><option value="П">П — праве сидіння</option></select></label>
+          <label class="fld"><span class="lbl">Висота польоту Нп (необов’язково)</span><span class="inrow"><input type="text" id="lg-np" inputmode="numeric" placeholder="напр. 300"><select id="lg-npu" aria-label="Одиниці висоти"><option value="м">м</option><option value="фт">фт</option></select></span></label>
+          <label class="fld"><span class="lbl">Примітки</span><input type="text" id="lg-note"></label>
+        </div>
+      </fieldset>
+      <div class="btns">
+        <button type="button" class="primary" id="lg-add">Додати</button>
+        <button type="button" id="lg-cancel" hidden>Скасувати</button>
+        <button type="button" class="confirm" id="lg-del" hidden>Видалити запис</button>
+        <span class="note" id="lg-st" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <div class="panel stack">
+      <div class="lgnav">
+        <button type="button" id="lg-prev" aria-label="Попередній місяць">‹</button>
+        <label class="fld"><span class="lbl">Місяць</span><select id="lg-mon"></select></label>
+        <label class="fld"><span class="lbl">Рік</span><input type="text" id="lg-year" inputmode="numeric"></label>
+        <button type="button" id="lg-next" aria-label="Наступний місяць">›</button>
+      </div>
+      <label class="fld"><span class="lbl">Підсумок і список для типу ПС</span><select id="lg-sumac"></select></label>
+      <h2 id="lg-mtitle" style="margin:0"></h2>
+      <div class="lglist" id="lg-list"></div>
+      <div class="lgwrap"><table class="lgt" id="lg-msum"></table></div>
+      <div class="lgwrap"><table class="lgt" id="lg-mac"></table></div>
+      <div class="lgwrap"><table class="lgt" id="lg-mseat"></table></div>
+      <div class="btns"><button type="button" id="lg-pdf-m">PDF місяця (журнал і підсумок)</button><span class="note" id="lg-st-m" aria-live="polite"></span></div>
+    </div>
+
+    <div class="panel stack">
+      <h2 style="margin:0" id="lg-ytitle"></h2>
+      <p class="note">Підсумок за обраний рік і тип ПС. Прокрутіть таблицю вбік, якщо вона не вміщується.</p>
+      <div class="lgwrap"><table class="lgt" id="lg-ysum"></table></div>
+      <div class="lgwrap"><table class="lgt" id="lg-yseat"></table></div>
+      <div class="btns"><button type="button" class="primary" id="lg-pdf-y">PDF: підсумок за рік</button><span class="note" id="lg-st-y" aria-live="polite"></span></div>
+    </div>
+
+    <div class="panel stack">
+      <h2 style="margin:0">Загальний наліт за типами</h2>
+      <p class="note">Попередній наліт — той, що був до початку обліку в цьому додатку (формат 46:37 або 46). Загальний = попередній + увесь наліт за обліком.</p>
+      <div class="lgwrap"><table class="lgt" id="lg-tot"></table></div>
+    </div>
+
+    <div class="panel stack">
+      <h2 style="margin:0">Списки й резервна копія</h2>
+      <label class="fld"><span class="lbl">Типи ПС (через «;»)</span><input type="text" id="lg-aclist" class="nosave"></label>
+      <label class="fld"><span class="lbl">Номери вправ (через «;»)</span><textarea id="lg-exlist" class="nosave" rows="3" style="font:inherit;width:100%;box-sizing:border-box"></textarea></label>
+      <div class="btns"><button type="button" id="lg-exp">Зберегти в файл</button><label class="filebtn">Завантажити з файлу<input type="file" accept=".json,application/json" id="lg-file"></label></div>
+      <p class="note" id="lg-bk"></p>
+      <p class="note">Файл копії містить усі записи, списки й попередній наліт. Збережіть його на телефон (наприклад, у «Файли» або iCloud). Якщо записи зникнуть, натисніть «Завантажити з файлу» — усе відновиться; повторне завантаження дублів не створює.</p>
+      <p class="note" id="lg-st-s" aria-live="polite"></p>
+    </div>
+    <div class="panel"><details><summary>Правила підрахунку</summary><ul>
+      <li>Наліт запису = (посадка − зліт) за модулем 24 год: політ через північ рахується правильно (23:07 → 1:16 = 2:09). Місяць визначається за датою зльоту.</li>
+      <li>Кількість польотів — сума значень «Кількість польотів» (звичайно 1 на запис). Наліт запису — загальний на всі польоти в ньому.</li>
+      <li>ОНБ — лише вночі. День: екіпаж + контрольні. Ніч: екіпаж + ОНБ + контрольні. «Загальне місяць» = день + ніч.</li>
+    </ul></details></div>
+  </section>
+  <p class="ver" id="ver"></p>
 </main>
 
 <script>
+const APP_VERSION = '3.4 · 03.12.2026';
+document.addEventListener('input', e => { const t = e.target; if (t && t.tagName === 'INPUT') t.dataset.touched = '1'; }, true);
 /*CALC*/
 const fm = n => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−');
 const I = n => String(Math.round(n)).replace('-', '−');
@@ -759,7 +1210,7 @@ const parseNum = v => parseFloat(String(v).replace(',', '.').trim());
 let lastMoc = null, lastFuel = null;
 
 /* tabs */
-const TABS = ['circle', 'moc', 'fuel'];
+const TABS = ['circle', 'moc', 'fuel', 'cg', 'app', 'log'];
 function showTab(name) {
   if (!TABS.includes(name)) name = 'circle';
   TABS.forEach(k => {
@@ -769,11 +1220,10 @@ function showTab(name) {
     t.setAttribute('aria-selected', on ? 'true' : 'false');
     t.tabIndex = on ? 0 : -1;
   });
-  $('meta').hidden = name === 'circle';
   document.querySelectorAll('.hero').forEach(h => { h.hidden = h.dataset.for !== name; });
   try { localStorage.setItem('ishr-tab', name); } catch (e) {}
 }
-const HASH = { circle: 'circle', moc: 'altitude', fuel: 'fuel' };
+const HASH = { circle: 'circle', moc: 'altitude', fuel: 'fuel', cg: 'balance', app: 'approach', log: 'log' };
 function startTab() {
   const h = location.hash.slice(1), k = Object.keys(HASH).find(x => HASH[x] === h || x === h);
   if (k) return k;
@@ -783,19 +1233,19 @@ function startTab() {
 TABS.forEach(k => $('tab-' + k).addEventListener('click', () => { showTab(k); try { location.hash = HASH[k]; } catch (e) {} window.scrollTo(0, 0); }));
 window.addEventListener('hashchange', () => showTab(startTab()));
 showTab(startTab());
-['mf', 'af', 'nf', 'ff'].forEach(id => $(id).addEventListener('submit', e => e.preventDefault()));
-$('m-date').value = new Date().toLocaleDateString('uk-UA');
+['mf', 'af', 'nf', 'ff', 'cgf', 'apf', 'lgf'].forEach(id => $(id).addEventListener('submit', e => e.preventDefault()));
+$('mo-date').value = $('fu-date').value = new Date().toLocaleDateString('uk-UA');
 
 /* checks: errors (block = no calculation) and warnings, shown as a badge + per-field marks */
 const plural = (n, a, b, c) => { const m = n % 100, d = n % 10; return m > 10 && m < 20 ? c : d === 1 ? a : d > 1 && d < 5 ? b : c; };
-const chkState = { circle: { open: false, cls: 'ok' }, moc: { open: false, cls: 'ok' }, fuel: { open: false, cls: 'ok' } };
+const chkState = { circle: { open: false, cls: 'ok' }, moc: { open: false, cls: 'ok' }, fuel: { open: false, cls: 'ok' }, cg: { open: false, cls: 'ok' }, app: { open: false, cls: 'ok' }, log: { open: false, cls: 'ok' } };
 function mkChecker() {
   const I = [];
   const err = (id, msg, block = true) => I.push({ lvl: 'err', block, id, msg });
   const warn = (id, msg) => I.push({ lvl: 'warn', id, msg });
   const val = (id, label, o = {}) => {
     const raw = String($(id).value).trim(), v = num(id);
-    if (raw === '') { if (!o.optional) err(id, label + ': поле порожнє — введіть число.'); return NaN; }
+    if (raw === '') { if (!o.optional) I.push({ lvl: 'err', block: true, silent: !$(id).dataset.touched, id, msg: label + ': поле порожнє — введіть число.' }); return NaN; }
     if (bad(v)) { err(id, label + ': «' + raw + '» не схоже на число. Потрібні цифри, десяткова кома або крапка.'); return NaN; }
     if (o.min != null && v < o.min) { err(id, label + ': не може бути меншим за ' + o.min + ' (введено ' + raw + ').', o.block !== false); return v; }
     if (o.gt0 && v <= 0) { err(id, label + ': має бути більше 0 (введено ' + raw + ').'); return v; }
@@ -803,7 +1253,11 @@ function mkChecker() {
   };
   return { I, err, warn, val };
 }
+const blockedAll = issues => issues.filter(i => i.block).every(i => i.silent);
+const blockMsg = issues => blockedAll(issues) ? '<p class="note">Введіть дані — розрахунок з’явиться автоматично.</p>' : '<div class="errbox"><strong>Розрахунок неможливий</strong><ul><li>Виправте поля, позначені червоним. Деталі — у списку зверху.</li></ul></div>';
 function paint(scope, issues) {
+  const hadSilent = issues.some(i => i.silent);
+  issues = issues.filter(i => !i.silent);
   const root = $('p-' + scope);
   root.querySelectorAll('.fmsg').forEach(e => e.remove());
   root.querySelectorAll('input').forEach(e => { e.setAttribute('aria-invalid', 'false'); e.removeAttribute('data-warn'); e.removeAttribute('title'); });
@@ -823,8 +1277,8 @@ function paint(scope, issues) {
   const nE = issues.filter(i => i.lvl === 'err').length, nW = issues.length - nE, cls = nE ? 'err' : nW ? 'warn' : 'ok', st = chkState[scope];
   if (cls === 'err' && st.cls !== 'err') st.open = true;
   st.cls = cls;
-  const head = cls === 'ok' ? 'Дані в нормі' : [nE ? nE + ' ' + plural(nE, 'помилка', 'помилки', 'помилок') : '', nW ? nW + ' ' + plural(nW, 'зауваження', 'зауваження', 'зауважень') : ''].filter(Boolean).join(' · ');
-  const ico = { ok: '✓', warn: '!', err: '×' };
+  const head = cls === 'ok' ? (hadSilent ? 'Введіть дані' : 'Дані в нормі') : [nE ? nE + ' ' + plural(nE, 'помилка', 'помилки', 'помилок') : '', nW ? nW + ' ' + plural(nW, 'зауваження', 'зауваження', 'зауважень') : ''].filter(Boolean).join(' · ');
+  const ico = { ok: hadSilent && cls === 'ok' ? '…' : '✓', warn: '!', err: '×' };
   const box = $('chk-' + scope); box.className = 'chk ' + cls;
   const sorted = issues.slice().sort((a, b) => (a.lvl === 'err' ? 0 : 1) - (b.lvl === 'err' ? 0 : 1));
   box.innerHTML = '<details' + (st.open && issues.length ? ' open' : '') + '><summary><span class="ic" aria-hidden="true">' + ico[cls] + '</span><span>' + head + '</span></summary>' +
@@ -878,17 +1332,16 @@ function renderMoc() {
   const pa = { moc, t0, hrel: num('a-rel'), hper: num('a-per') };
   const pn = { moc, t0, hrel: num('n-rel'), hper: num('n-per'), elev: num('n-elev'), qfe: num('n-qfe'), qnhr: num('n-qnh'), step: num('n-step') };
   const common = ['moc', 't0'];
-  const ea = blk(common.concat(['a-rel', 'a-per'])) ? ['Виправте поля, позначені червоним. Деталі — у списку зверху.'] : [];
-  const en = blk(common.concat(['n-rel', 'n-per', 'n-elev', 'n-qfe', 'n-qnh', 'n-step'])) ? ['Виправте поля, позначені червоним. Деталі — у списку зверху.'] : [];
+  const ea = blk(common.concat(['a-rel', 'a-per'])), en = blk(common.concat(['n-rel', 'n-per', 'n-elev', 'n-qfe', 'n-qnh', 'n-step']));
   paint('moc', issues);
   let a = null, n = null;
-  if (ea.length) $('ra').innerHTML = errBox('Розрахунок неможливий', ea);
+  if (ea) $('ra').innerHTML = blockMsg(issues);
   else {
     a = calcMoca(pa);
     $('ra').innerHTML = stepRows([['ΔНпер = Нпер − Нрел', fm(a.dper) + ' м'], ['Нвипр = Нпер + МОС', fm(a.hv) + ' м'], dtRow(a), ['Нвипр + ΔНтемп', fm(a.sum) + ' м']]) +
       '<div class="final"><span>МОСА</span><b>' + fm(a.res) + ' м</b></div><p class="note">Округлено вгору до 10 м.</p>';
   }
-  if (en.length) $('rn').innerHTML = errBox('Розрахунок неможливий', en);
+  if (en) $('rn').innerHTML = blockMsg(issues);
   else {
     n = calcMocn(pn);
     $('rn').innerHTML = stepRows([['ΔНрел = Нрел − ELEV', fm(n.drel) + ' м'], ['ΔНпер = Нпер − Нрел', fm(n.dper) + ' м'],
@@ -901,7 +1354,7 @@ function renderMoc() {
     lastMoc = { a, n, p: { moc, t0, rules: document.querySelector('input[name="rules"]:checked').value, condLabel: o.parentElement.label + ' · ' + o.textContent } };
     $('pdf-moc').disabled = false; $('st-moc').textContent = '';
   } else {
-    lastMoc = null; $('pdf-moc').disabled = true; $('st-moc').textContent = 'Виправте дані, щоб зберегти PDF.';
+    lastMoc = null; $('pdf-moc').disabled = true; $('st-moc').textContent = 'Введіть коректні дані, щоб зберегти PDF.';
   }
 }
 $('cond').addEventListener('change', () => { applyTable(); renderMoc(); });
@@ -1027,7 +1480,7 @@ function checksFuel() {
   }
   pts.forEach((x, i) => {
     const nm = 'Рубіж ' + (i + 1) + (x.name.trim() ? ' «' + x.name.trim() + '»' : '');
-    if (!x.name.trim()) warn('nm' + i, nm + ': порожня назва — у PDF клітинка буде порожня.');
+    if (!x.name.trim() && pts.some(y => y.name.trim())) warn('nm' + i, nm + ': порожня назва — у PDF клітинка буде порожня.');
     if (i > 0) {
       const s = val('sk' + i, nm + ': відстань S', { min: 0 });
       if (s === 0) warn('sk' + i, nm + ': S = 0 км — ділянка нульової довжини.');
@@ -1049,17 +1502,27 @@ function checksFuel() {
   if (hasM && hasM < pts.length) warn('mk' + pts.findIndex(x => !Number.isFinite(x.m)), 'HмБ вказана на ' + hasM + ' з ' + pts.length + ' рубежів — на графіку й у PDF рубежі без висоти пропускаються.');
   return I;
 }
+function minLine(t, p) {
+  const mn = num('f-min'), mu = $('f-minu').value;
+  if (!(Number.isFinite(mn) && mn > 0) || t.remKg < 0) return '';
+  const have = mu === 'kg' ? t.remKg : mu === 'l' ? t.remL : t.endSec / 60, un = mu === 'min' ? 'хв' : mu === 'l' ? 'л' : 'кг';
+  return '<div class="sub">Мін. залишок ' + nf(mn) + ' ' + un + ': ' + (have >= mn ? 'запас +' + I(have - mn) + ' ' + un : 'бракує ' + I(mn - have) + ' ' + un) + '</div>';
+}
 function renderFuel() {
   const p = readFuel(), issues = checksFuel();
   if (issues.some(i => i.block)) {
     lastFuel = null; paint('fuel', issues);
-    $('rf').innerHTML = '<div class="panel">' + errBox('Розрахунок неможливий', ['Виправте поля, позначені червоним. Деталі — у списку зверху.']) + '</div>'; return;
+    $('rf').innerHTML = '<div class="panel">' + blockMsg(issues) + '</div>'; return;
   }
   const r = calcFuel(p); lastFuel = { r, p };
   {
     const t = r.tot;
     if (t.remKg < 0) issues.push({ lvl: 'err', block: false, id: 'f-kg', msg: 'Палива не вистачає: потрібно ' + I(t.burnKg) + ' кг (зліт + маршрут), заправлено ' + I(p.fuelKg) + ' кг — бракує ' + I(-t.remKg) + ' кг.' });
-    else if (t.endSec < 1800) issues.push({ lvl: 'warn', id: 'f-kg', msg: 'Залишок палива на кінець маршруту — лише ~' + Math.floor(t.endSec / 60) + ' хв польоту. Перевірте, чи достатньо аварійного запасу за вашими нормами.' });
+    const mn = num('f-min'), mu = $('f-minu').value;
+    if (Number.isFinite(mn) && mn > 0) {
+      const have = mu === 'kg' ? t.remKg : mu === 'l' ? t.remL : t.endSec / 60, un = mu === 'min' ? 'хв' : mu === 'l' ? 'л' : 'кг';
+      if (have < mn) issues.push({ lvl: 'err', block: false, id: 'f-min', msg: 'Залишок на кінець маршруту (' + I(have) + ' ' + un + ') менший за мінімальний (' + nf(mn) + ' ' + un + ') — бракує ' + I(mn - have) + ' ' + un + '.' });
+    }
     paint('fuel', issues);
   }
   const t = r.tot, neg = t.remKg < 0;
@@ -1074,7 +1537,7 @@ function renderFuel() {
     '<div class="panel summary">' +
       '<div><div class="k">Маршрут</div><div class="big">' + nf(t.S) + ' км</div><div class="sub">' + hms(t.flightT, true) + ' у польоті + ' + hms(p.tTo * 60, false) + ' зліт</div></div>' +
       '<div><div class="k">Витрата палива</div><div class="big">' + I(t.burnKg) + ' кг</div><div class="sub">' + I(t.burnL) + ' л</div></div>' +
-      '<div><div class="k">Залишок на кінець</div><div class="big' + (neg ? ' neg' : '') + '">' + I(t.remKg) + ' кг</div><div class="sub">' + (neg ? 'Палива не вистачає' : I(t.remL) + ' л · ще ' + hm(t.endSec) + ' польоту') + '</div></div>' +
+      '<div><div class="k">Залишок на кінець</div><div class="big' + (neg ? ' neg' : '') + '">' + I(t.remKg) + ' кг</div><div class="sub">' + (neg ? 'Палива не вистачає' : I(t.remL) + ' л · ще ' + hm(t.endSec) + ' польоту') + minLine(t, p) + '</div></div>' +
     '</div>' +
     profileSvg(r) +
     '<div class="panel"><div class="scroll"><table class="ft"><thead><tr><th rowspan="2">Рубіж</th><th class="grp" colspan="4">На ділянці</th><th class="grp" colspan="4">Наростаючим підсумком</th><th class="grp" colspan="2">Залишок</th><th rowspan="2">Вага, кг</th></tr>' +
@@ -1083,7 +1546,8 @@ function renderFuel() {
     '<div class="panel"><div class="btns"><button type="button" class="primary" id="pdf-fuel">Зберегти PDF</button><span class="sub" id="st-fuel" aria-live="polite"></span></div></div>';
   $('pdf-fuel').addEventListener('click', () => exportPdf('fuel'));
 }
-['f-empty', 'f-crew', 'f-cargo', 'f-kg', 'f-l', 'f-v', 'f-q', 'f-qto', 'f-tto', 'to-h', 'to-m'].forEach(id => $(id).addEventListener('input', renderFuel));
+['f-empty', 'f-crew', 'f-cargo', 'f-kg', 'f-l', 'f-v', 'f-q', 'f-qto', 'f-tto', 'f-min', 'to-h', 'to-m'].forEach(id => $(id).addEventListener('input', renderFuel));
+$('f-minu').addEventListener('change', renderFuel);
 
 /* PDF export */
 let fontsP = null;
@@ -1096,34 +1560,1003 @@ function loadFonts() {
   }
   return fontsP;
 }
+/*DELIVER*/
+async function deliver(filename, bytes, mime) {
+  const file = new File([bytes], filename, { type: mime });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: filename }); }
+    catch (e) { if (e && e.name === 'AbortError') return 'cancelled'; throw e; }
+  } else {
+    const url = URL.createObjectURL(file), a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  return 'saved';
+}
+/*END DELIVER*/
 async function exportPdf(kind) {
   const st = $(kind === 'fuel' ? 'st-fuel' : 'st-moc'), btn = $(kind === 'fuel' ? 'pdf-fuel' : 'pdf-moc');
   const src = kind === 'fuel' ? lastFuel : lastMoc;
   if (!src) return;
   btn.disabled = true; st.textContent = 'Готую PDF…';
   try {
-    const fb = await loadFonts();
-    const meta = { date: $('m-date').value.trim(), type: $('m-type').value.trim(), route: $('m-route').value.trim() };
+    const fb = await loadFonts(), pre = kind === 'fuel' ? 'fu' : 'mo';
+    const meta = { date: $(pre + '-date').value.trim(), type: $(pre + '-type').value.trim(), route: $(pre + '-route').value.trim() };
     const out = kind === 'fuel' ? buildFuelPdf(fb, src.r, src.p, meta) : buildMocPdf(fb, src.a, src.n, src.p, meta);
-    const filename = kind === 'fuel' ? 'palyvo-rozrahunok.pdf' : 'bezpechna-vysota.pdf';
-    const file = new File([out.bytes], filename, { type: 'application/pdf' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: filename }); }
-      catch (e) { if (e && e.name === 'AbortError') { st.textContent = ''; return; } throw e; }
-    } else {
-      const url = URL.createObjectURL(file), a = document.createElement('a');
-      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
-    }
-    st.textContent = 'Збережено.';
+    const res = await deliver(kind === 'fuel' ? 'palyvo-rozrahunok.pdf' : 'bezpechna-vysota.pdf', out.bytes, 'application/pdf');
+    st.textContent = res === 'cancelled' ? '' : 'Збережено.';
   } catch (e) {
-    st.textContent = 'Не вдалося створити PDF.';
+    st.textContent = e && e.code === 'unavailable' ? 'Збереження файлів недоступне в цьому вікні. Відкрийте сторінку в браузері.' : e && e.code === 'host_unavailable' ? 'Цей застосунок не вміє зберігати файли. Відкрийте сторінку в браузері.' : 'Не вдалося створити PDF.';
   } finally { btn.disabled = false; }
 }
 $('pdf-moc').addEventListener('click', () => exportPdf('moc'));
 
 renderPts(); applyTable(); renderMoc(); renderFuel();
 
+
+/* ---------- Центрування ---------- */
+const CG_AC = {
+  h125: {
+    name: 'H125 B3e', maxW: 2250, minW: 1310, latL: 0.18, latR: 0.14, fuelArm: 3.475, rho: 0.79,
+    fwd: [[1310, 3.17], [2000, 3.17], [2250, 3.21]],
+    aft: [[1310, 3.498], [1750, 3.49], [2250, 3.425]],
+    arm: { front: 1.55, rear: 2.54, cabin: 2.25, side: 3.20, hold: 4.60 },
+    y: { front: 0.36, rearIn: 0.207, rearOut: 0.62, side: 0.56 }
+  }
+};
+function cgLim(tab, w) {
+  if (w <= tab[0][0]) return tab[0][1];
+  for (let i = 1; i < tab.length; i++) if (w <= tab[i][0]) { const a = tab[i - 1], b = tab[i]; return a[1] + (b[1] - a[1]) * (w - a[0]) / (b[0] - a[0]); }
+  return tab[tab.length - 1][1];
+}
+const f3 = n => n.toFixed(3).replace('.', ',').replace('-', '−');
+const f1 = n => n.toFixed(1).replace('.', ',');
+function cgRead() {
+  const { I, err, warn, val } = mkChecker(), ac = CG_AC[$('cg-ac').value];
+  const o = { min: 0 };
+  const ew = val('cg-ew', 'Маса порожнього ПС', { gt0: true, min: 0 }), ex = val('cg-ex', 'Поздовжнє ЦТ порожнього'), ey = val('cg-ey', 'Бічне ЦТ порожнього', { optional: true });
+  if (Number.isFinite(ex) && (ex < 2.5 || ex > 4.5)) warn('cg-ex', 'Поздовжнє ЦТ ' + ex + ' м виглядає нереалістично (для H125 звично близько 3,3–3,6 м). Перевірте, що введено метри, а не дюйми.');
+  if (Number.isFinite(ey) && Math.abs(ey) > 0.3) warn('cg-ey', 'Бічне ЦТ порожнього ' + ey + ' м виглядає нереалістично (звично соті частки метра).');
+  if (Number.isFinite(ew) && (ew < 1000 || ew > 1700)) warn('cg-ew', 'Маса порожнього ' + ew + ' кг незвична для H125 B3e (орієнтовно 1100–1450 кг). Перевірте значення.');
+  const L = (id, label) => { const v = val(id, label, { optional: true, min: 0 }); return Number.isFinite(v) ? v : 0; };
+  const y = ac.y, a = ac.arm, side = parseFloat($('cg-fcs').value);
+  const items = [
+    ['Порожнє ПС', Number.isFinite(ew) ? ew : 0, Number.isFinite(ex) ? ex : 0, Number.isFinite(ey) ? ey : 0],
+    ['Переднє ліве', L('cg-fl', 'Переднє ліве сидіння'), a.front, -y.front],
+    ['Переднє праве', L('cg-fr', 'Переднє праве сидіння'), a.front, y.front],
+    ['Заднє ліве, край', L('cg-rl2', 'Заднє ліве (край)'), a.rear, -y.rearOut],
+    ['Заднє ліве, середнє', L('cg-rl1', 'Заднє ліве (середнє)'), a.rear, -y.rearIn],
+    ['Заднє праве, середнє', L('cg-rr1', 'Заднє праве (середнє)'), a.rear, y.rearIn],
+    ['Заднє праве, край', L('cg-rr2', 'Заднє праве (край)'), a.rear, y.rearOut],
+    ['Вантаж у кабіні', L('cg-fc', 'Вантаж у кабіні'), a.cabin, side],
+    ['Лівий бічний відсік', L('cg-hl', 'Лівий бічний відсік'), a.side, -y.side],
+    ['Правий бічний відсік', L('cg-hr', 'Правий бічний відсік'), a.side, y.side],
+    ['Задній відсік', L('cg-hb', 'Задній відсік'), a.hold, 0]
+  ];
+  [1, 2].forEach(n => {
+    const m = L('cg-x' + n + 'm', 'Обладнання ' + n + ': маса'), xr = $('cg-x' + n + 'x').value.trim(), yr = $('cg-x' + n + 'y').value.trim();
+    if (m > 0 || xr || yr) {
+      const x = val('cg-x' + n + 'x', 'Обладнання ' + n + ': плече X', { optional: m === 0 }), yy = val('cg-x' + n + 'y', 'Обладнання ' + n + ': плече Y', { optional: true });
+      if (m > 0 && !Number.isFinite(x)) { /* val already reported */ }
+      if (Number.isFinite(x) && (x < 0 || x > 6)) warn('cg-x' + n + 'x', 'Плече X ' + x + ' м виходить за габарит фюзеляжу (0–6 м). Перевірте.');
+      items.push(['Обладнання ' + n, m, Number.isFinite(x) ? x : 0, Number.isFinite(yy) ? yy : 0]);
+    }
+  });
+  const rho = val('cg-rho', 'Щільність палива', { gt0: true });
+  if (Number.isFinite(rho) && (rho < 0.7 || rho > 0.9)) warn('cg-rho', 'Щільність ' + rho + ' кг/л незвична для авіаційного палива (0,75–0,85).');
+  const unit = $('cg-fu').value, q1 = val('cg-fq', 'Паливо на зльоті', { min: 0 }), q2 = val('cg-fq2', 'Паливо на посадці', { min: 0 });
+  if (Number.isFinite(q1) && Number.isFinite(q2) && q2 > q1) err('cg-fq2', 'Паливо на посадці (' + q2 + ') більше, ніж на зльоті (' + q1 + '). Перевірте значення.');
+  const k = unit === 'l' ? (Number.isFinite(rho) ? rho : NaN) : 1;
+  return { I, ac, items, fuelTo: q1 * k, fuelLd: q2 * k, unit, rho, q1, q2 };
+}
+function cgPoint(items, fuel, ac) {
+  let m = 0, mx = 0, my = 0;
+  items.forEach(it => { m += it[1]; mx += it[1] * it[2]; my += it[1] * it[3]; });
+  m += fuel; mx += fuel * ac.fuelArm;
+  return { m, x: mx / m, y: my / m, mx, my };
+}
+function cgCheck(P, ac) {
+  const bad = [], w = Math.min(Math.max(P.m, ac.minW), ac.maxW), fwd = cgLim(ac.fwd, w), aft = cgLim(ac.aft, w);
+  if (P.m > ac.maxW) bad.push('Маса ' + Math.round(P.m) + ' кг більша за максимальну ' + ac.maxW + ' кг на ' + Math.round(P.m - ac.maxW) + ' кг.');
+  if (P.m < ac.minW) bad.push('Маса ' + Math.round(P.m) + ' кг менша за мінімальну ' + ac.minW + ' кг на ' + Math.round(ac.minW - P.m) + ' кг.');
+  if (P.x < fwd) bad.push('ЦТ ' + f3(P.x) + ' м попереду передньої межі (' + f3(fwd) + ' м) на ' + f3(fwd - P.x) + ' м.');
+  if (P.x > aft) bad.push('ЦТ ' + f3(P.x) + ' м позаду задньої межі (' + f3(aft) + ' м) на ' + f3(P.x - aft) + ' м.');
+  if (P.y < -ac.latL) bad.push('Бічне ЦТ ' + f3(P.y) + ' м лівіше за межу (−' + f3(ac.latL).replace('−', '') + ' м).');
+  if (P.y > ac.latR) bad.push('Бічне ЦТ ' + f3(P.y) + ' м правіше за межу (+' + f3(ac.latR) + ' м).');
+  return { bad, fwd, aft, ok: !bad.length };
+}
+function cgCharts(ac, pts) {
+  const W = 520, H = 330, L = 58, R = 14, T = 14, B = 44, X0 = 3.10, X1 = 3.55, Y0 = 1200, Y1 = 2300;
+  const sx = x => L + (Math.min(Math.max(x, X0), X1) - X0) / (X1 - X0) * (W - L - R), sy = w => T + (Y1 - Math.min(Math.max(w, Y0), Y1)) / (Y1 - Y0) * (H - T - B);
+  let g = '';
+  for (let x = 3.10; x <= 3.5501; x += 0.05) g += '<line class="gl" x1="' + sx(x) + '" y1="' + T + '" x2="' + sx(x) + '" y2="' + (H - B) + '"/><text x="' + sx(x) + '" y="' + (H - B + 15) + '" text-anchor="middle">' + x.toFixed(2).replace('.', ',') + '</text>';
+  for (let w = 1200; w <= 2300; w += 100) { g += '<line class="gl" x1="' + L + '" y1="' + sy(w) + '" x2="' + (W - R) + '" y2="' + sy(w) + '"/>'; if (w % 200 === 0) g += '<text x="' + (L - 6) + '" y="' + (sy(w) + 4) + '" text-anchor="end">' + w + '</text>'; }
+  const poly = ac.fwd.map(p => [p[1], p[0]]).concat(ac.aft.slice().reverse().map(p => [p[1], p[0]])).map(p => sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join(' ');
+  g += '<polygon class="env" points="' + poly + '"/>';
+  const ok = pts.every(p => p.ok);
+  if (pts.length === 2) g += '<line x1="' + sx(pts[0].x) + '" y1="' + sy(pts[0].m) + '" x2="' + sx(pts[1].x) + '" y2="' + sy(pts[1].m) + '" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  pts.forEach((p, i) => { const cx = sx(p.x), cy = sy(p.m); g += '<circle class="' + (p.ok ? (i ? 'p2' : 'p1') : 'pb') + '" cx="' + cx + '" cy="' + cy + '" r="7"/><text class="l' + (i + 1) + '" x="' + (cx + 11) + '" y="' + (cy + 4) + '">' + p.label + '</text>'; });
+  g += '<text x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle">Поздовжнє ЦТ, м</text><text transform="translate(12 ' + ((H - B) / 2) + ') rotate(-90)" text-anchor="middle">Маса, кг</text>';
+  const lw = 520, lh = 86, lx0 = -0.30, lx1 = 0.30, lsx = y => 20 + (Math.min(Math.max(y, lx0), lx1) - lx0) / (lx1 - lx0) * (lw - 40);
+  let l = '<rect class="band" x="' + lsx(-ac.latL) + '" y="22" width="' + (lsx(ac.latR) - lsx(-ac.latL)) + '" height="26"/>';
+  [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].forEach(v => { l += '<line class="gl" x1="' + lsx(v) + '" y1="52" x2="' + lsx(v) + '" y2="58"/><text x="' + lsx(v) + '" y="72" text-anchor="middle">' + (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',').replace('-', '−') + '</text>'; });
+  pts.forEach((p, i) => { l += '<circle class="' + (p.ok ? (i ? 'p2' : 'p1') : 'pb') + '" cx="' + lsx(p.y) + '" cy="35" r="7"/>'; });
+  l += '<text x="20" y="14">← ліворуч</text><text x="' + (lw - 20) + '" y="14" text-anchor="end">праворуч →</text>';
+  return '<div class="panel"><div class="k">Обмежувальна діаграма: маса і поздовжнє ЦТ</div><svg class="cgsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Діаграма маси та поздовжнього центрування з точками зльоту й посадки">' + g + '</svg>' +
+    '<div class="k" style="margin-top:14px">Бічне ЦТ, м</div><svg class="cgsvg" viewBox="0 0 ' + lw + ' ' + lh + '" role="img" aria-label="Бічне положення центра ваги">' + l + '</svg></div>';
+}
+function renderCg() {
+  const mi = $('cg-ac').value === 'mi24';
+  $('cg-h125').hidden = mi; $('cg-mi24').hidden = !mi; $('cg-f-h125').hidden = mi; $('cg-f-m24').hidden = !mi;
+  if (mi) return renderM24();
+  const R = cgRead(), issues = R.I;
+  const ac = R.ac;
+  if (issues.some(i => i.block) || !Number.isFinite(R.fuelTo) || !Number.isFinite(R.fuelLd)) {
+    paint('cg', issues); $('rcg').innerHTML = '<div class="panel">' + blockMsg(issues) + '</div>'; return;
+  }
+  const A = cgPoint(R.items, R.fuelTo, ac), B = cgPoint(R.items, R.fuelLd, ac), Z = cgPoint(R.items, 0, ac);
+  const cA = cgCheck(A, ac), cB = cgCheck(B, ac);
+  A.ok = cA.ok; B.ok = cB.ok; A.label = 'Зліт'; B.label = 'Посадка';
+  if (!cA.ok) issues.push({ lvl: 'err', block: false, id: 'cg-fq', msg: 'Зліт: ' + cA.bad.join(' ') });
+  if (!cB.ok) issues.push({ lvl: 'err', block: false, id: 'cg-fq2', msg: 'Посадка: ' + cB.bad.join(' ') });
+  paint('cg', issues);
+  const inch = x => f1(x / 0.0254) + ' дюйма';
+  const card = (title, P, c) => '<div class="vd' + (c.ok ? '' : ' bad') + '"><b>' + (c.ok ? '✓ ' : '× ') + title + ': ' + (c.ok ? 'у межах обмежень' : 'ПОЗА ОБМЕЖЕННЯМИ') + '</b>' +
+    '<span>Маса ' + Math.round(P.m) + ' кг · X ' + f3(P.x) + ' м (' + inch(P.x) + ') · Y ' + f3(P.y) + ' м</span>' +
+    (c.ok ? '<span class="sub">Запас: до передньої межі ' + f3(P.x - c.fwd) + ' м, до задньої ' + f3(c.aft - P.x) + ' м, до максимальної маси ' + Math.round(ac.maxW - P.m) + ' кг.</span>' : '<ul>' + c.bad.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>') + '</div>';
+  const rows = R.items.filter(it => it[1] > 0 || it[0] === 'Порожнє ПС').map(it => ({ n: it[0], m: it[1], x: it[2], y: it[3] }));
+  rows.push({ n: 'Паливо (зліт)', m: R.fuelTo, x: ac.fuelArm, y: 0 });
+  const body = rows.map(r => '<tr><td>' + esc(r.n) + '</td><td>' + f1(r.m) + '</td><td>' + f3(r.x) + '</td><td>' + f1(r.m * r.x) + '</td><td>' + f3(r.y) + '</td><td>' + f1(r.m * r.y) + '</td></tr>').join('') +
+    '<tr><td><b>Разом (зліт)</b></td><td><b>' + f1(A.m) + '</b></td><td><b>' + f3(A.x) + '</b></td><td><b>' + f1(A.mx) + '</b></td><td><b>' + f3(A.y) + '</b></td><td><b>' + f1(A.my) + '</b></td></tr>';
+  $('rcg').innerHTML =
+    '<div class="panel summary">' +
+      '<div><div class="k">Злітна маса</div><div class="big' + (A.m > ac.maxW || A.m < ac.minW ? ' neg' : '') + '">' + Math.round(A.m) + ' кг</div><div class="sub">без палива ' + Math.round(Z.m) + ' кг</div></div>' +
+      '<div><div class="k">Поздовжнє ЦТ на зльоті</div><div class="big' + (A.x < cA.fwd || A.x > cA.aft ? ' neg' : '') + '">' + f3(A.x) + ' м</div><div class="sub">' + inch(A.x) + '</div></div>' +
+      '<div><div class="k">Бічне ЦТ на зльоті</div><div class="big' + (A.y < -ac.latL || A.y > ac.latR ? ' neg' : '') + '">' + f3(A.y) + ' м</div><div class="sub">ліміт −' + f3(ac.latL).replace('−', '') + '…+' + f3(ac.latR) + ' м</div></div>' +
+    '</div>' + card('Зліт', A, cA) + card('Посадка', B, cB) + cgCharts(ac, [A, B]) +
+    '<div class="panel"><div class="scroll"><table class="ft"><thead><tr><th>Стаття</th><th>Маса, кг</th><th>X, м</th><th>Момент X</th><th>Y, м</th><th>Момент Y</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<p class="note" style="margin-top:10px">Таблиця — для зльоту. Посадка: те саме завантаження з паливом ' + Math.round(R.fuelLd) + ' кг.</p></div>';
+}
+/* ---------- Мі-24 П / ПУ1: центрування за табл. 2.1 КЛЕ ---------- */
+const M24 = {
+  rho: 0.775,
+  rows: [
+    ['pil', 'Льотчик з парашутом', 3400, 'crew'], ['op', 'Оператор з парашутом', 4750, 'crew'],
+    ['oE', 'Мастило в баках двигунів', 2650, 'crew'], ['oR', 'Мастило в радіаторах і трубопроводах', 1065, 'crew'], ['oG', 'Мастило в головному редукторі', 128, 'crew'],
+    ['fp', 'Дві рами на пілонах крила', -940, 'wpn'], ['ptp', 'Ракети 9М114 на пілонах', -940, 'wpn'],
+    ['fb', 'Дві рами на балочних тримачах', -890, 'wpn'], ['ptb', 'Ракети 9М114 на балочних тримачах', -890, 'wpn'],
+    ['uh', 'Ухвати', -890, 'wpn'], ['ub', 'Блоки УБ-32А-24', -920, 'wpn'], ['bm', 'Бомби', -920, 'wpn'],
+    ['guv', 'ГУВ із гранатометами', -750, 'wpn'], ['s5', 'Ракети С-5МО', -855, 'wpn'],
+    ['pt', 'Патрони для гармати 9-А-623К', 3300, 'wpn'], ['bk', 'Боєкомплект ГУВ', -1440, 'wpn'], ['pdt', 'Підвісні баки (порожні, залишок)', -920, 'wpn'],
+    ['dsn', 'Десантне обладнання', 620, 'load'], ['brn', 'Броня центральної частини фюзеляжу (знімна)', 816, 'load'], ['troop', 'Десантники', 690, 'load'],
+    ['san', 'Санітарне обладнання', 126, 'load'], ['med', 'Медпрацівник', 600, 'load'], ['wnd', 'Поранені (двоє сидячих і двоє носилкових)', 1000, 'load'],
+    ['cab', 'Вантаж у вантажній кабіні', 21, 'load'], ['shk', 'Шкартовочне обладнання', 21, 'load']
+  ],
+  fuel: [['f12', 'Баки № 1 і 2', -1340, 496], ['f3', 'Бак № 3', -810, 345], ['f45', 'Баки № 4 і 5', 754, 722], ['fx', 'Підвісні баки', -920, 1360]],
+  vars: [
+    ['v1', '2×УБ-32А-24 + 250 патронів', { ptp: 183, fp: 39, uh: 5, ub: 206, s5: 318, pt: 238 }, [496, 122, 722, 0]],
+    ['v2', '2×УБ-32А-24 + 250 патронів (з рамами на балочних)', { ptp: 183, ptb: 183, fp: 39, fb: 48, uh: 5, ub: 206, s5: 318, pt: 238 }, [496, 0, 613, 0]],
+    ['v3', '2×УБ-32А-24 + 2×АБ-250 + 250 патронів', { ptp: 183, fp: 39, uh: 15, ub: 206, bm: 555, s5: 318, pt: 238 }, [496, 0, 279, 0]],
+    ['v4', '2×АБ-500 + 250 патронів', { ptp: 183, fp: 39, uh: 10, bm: 1050, pt: 238 }, [496, 0, 313, 0]],
+    ['v5', 'ГУВ з гранатометами + 250 патронів', { ptp: 183, fp: 39, uh: 10, guv: 624, pt: 238, bk: 472 }, [496, 0, 267, 0]],
+    ['v6', '8 десантників + 126 патронів', { pt: 122, dsn: 24, brn: 46, troop: 800 }, [496, 119, 722, 0]],
+    ['v7', '4 поранених + 1 медпрацівник', { med: 90, wnd: 380, brn: 46, san: 43 }, [496, 345, 722, 0]],
+    ['v8', 'Вантаж 1500 кгс у кабіні + 126 патронів', { cab: 1500, shk: 34, pt: 122 }, [496, 0, 177, 0]],
+    ['v9', 'Перегонний (з підвісними баками)', { uh: 20, pdt: 156 }, [450, 375, 722, 1360]]
+  ]
+};
+const m24Landing = q => Math.round(q * 0.2 / 5) * 5;
+function m24Apply(id) {
+  const v = M24.vars.find(x => x[0] === id); if (!v) return;
+  M24.rows.filter(r => r[3] !== 'crew').forEach(r => { const el = $('m24-' + r[0]), m = v[2][r[0]]; el.value = m ? String(m) : ''; if (m) el.dataset.touched = '1'; else delete el.dataset.touched; });
+  M24.fuel.forEach((f, i) => {
+    const a = $('m24-to-' + f[0]), b = $('m24-ld-' + f[0]), q = v[3][i];
+    a.value = q ? String(q) : ''; b.value = q ? String(m24Landing(q)) : '';
+    [a, b].forEach(el => { if (el.value) el.dataset.touched = '1'; else delete el.dataset.touched; });
+  });
+}
+function m24Lim(w) { return { fr: w <= 10600 ? 290 : w <= 11500 ? 290 - 90 * (w - 10600) / 900 : 120, af: w <= 11500 ? -100 : -90 }; }
+function m24Read() {
+  const { I, err, warn, val } = mkChecker();
+  const ew = val('m24-ew', 'Маса порожнього вертольота', { gt0: true, min: 0 }), ex = val('m24-ex', 'ЦТ порожнього вертольота, мм');
+  if (Number.isFinite(ew) && (ew < 8000 || ew > 9500)) warn('m24-ew', 'Маса порожнього ' + ew + ' кгс незвична (у таблиці 2.1 прийнято 8680 кгс; фактичну беріть з формуляра).');
+  if (Number.isFinite(ex) && (ex < -300 || ex > 500)) warn('m24-ex', 'ЦТ порожнього ' + ex + ' мм виглядає нереалістично. Потрібні міліметри від осі валу НГ, «+» — уперед.');
+  const L = (id, label) => { const v = val(id, label, { optional: true, min: 0 }); return Number.isFinite(v) ? v : 0; };
+  const items = [['Порожній вертоліт', Number.isFinite(ew) ? ew : 0, Number.isFinite(ex) ? ex : 0]];
+  M24.rows.forEach(r => items.push([r[1], L('m24-' + r[0], r[1]), r[2]]));
+  const om = L('m24-ox', 'Інший вантаж: маса'), oa = $('m24-oa').value.trim();
+  if (om > 0 || oa) {
+    const a = val('m24-oa', 'Інший вантаж: плече, мм', { optional: om === 0 });
+    if (Number.isFinite(a) && Math.abs(a) > 6000) warn('m24-oa', 'Плече ' + a + ' мм виходить за габарит фюзеляжу. Потрібні міліметри.');
+    items.push(['Інший вантаж', om, Number.isFinite(a) ? a : 0]);
+  }
+  const cab = items.find(i => i[0] === 'Вантаж у вантажній кабіні');
+  if (cab && cab[1] > 1500) err('m24-cab', 'Вантаж у кабіні ' + cab[1] + ' кгс більший за максимально допустимі 1500 кгс.', false);
+  const to = [], ld = [];
+  M24.fuel.forEach(f => {
+    const a = L('m24-to-' + f[0], 'Паливо на зльоті · ' + f[1]), b = L('m24-ld-' + f[0], 'Паливо на посадці · ' + f[1]);
+    if (b > a) err('m24-ld-' + f[0], 'Паливо на посадці (' + b + ') більше, ніж на зльоті (' + a + ') — ' + f[1] + '.', false);
+    if (a > f[3] * 1.001) warn('m24-to-' + f[0], f[1] + ': ' + a + ' кгс більше за ємність за таблицею 2.1 (' + f[3] + ' кгс).');
+    to.push([f[1], f[2], a]); ld.push([f[1], f[2], b]);
+  });
+  return { I, items, to, ld };
+}
+function m24Point(items, fuel) {
+  let m = 0, mx = 0;
+  items.concat(fuel.map(f => [f[0], f[2], f[1]])).forEach(it => { m += it[1]; mx += it[1] * it[2]; });
+  return { m, x: m > 0 ? mx / m : 0, mx };
+}
+function m24Check(P) {
+  const bad = [], note = [], l = m24Lim(P.m);
+  if (P.m > 12000) bad.push('Маса ' + Math.round(P.m) + ' кгс більша за максимальну в перегонному варіанті 12000 кгс на ' + Math.round(P.m - 12000) + ' кгс.');
+  else if (P.m > 11500) note.push('Маса понад 11500 кгс допускається тільки в перегонному варіанті (до 12000 кгс); межі ЦТ — +120…−90 мм.');
+  if (P.x > l.fr) bad.push('ЦТ ' + Math.round(P.x) + ' мм попереду передньої межі (+' + Math.round(l.fr) + ' мм) на ' + Math.round(P.x - l.fr) + ' мм.');
+  if (P.x < l.af) bad.push('ЦТ ' + Math.round(P.x) + ' мм позаду задньої межі (' + String(Math.round(l.af)).replace('-', '−') + ' мм) на ' + Math.round(l.af - P.x) + ' мм.');
+  else if (P.x - 20 < l.af) note.push('Після прибирання шасі ЦТ зміщується назад на 15–20 мм і може вийти за задню межу (' + String(Math.round(l.af)).replace('-', '−') + ' мм).');
+  return { bad, note, fr: l.fr, af: l.af, ok: !bad.length };
+}
+function m24Chart(pts) {
+  const W = 520, H = 330, L = 58, R = 14, T = 14, B = 44, X0 = -150, X1 = 320, Y0 = 9000, Y1 = 12200;
+  const sx = x => L + (Math.min(Math.max(x, X0), X1) - X0) / (X1 - X0) * (W - L - R), sy = w => T + (Y1 - Math.min(Math.max(w, Y0), Y1)) / (Y1 - Y0) * (H - T - B);
+  let g = '';
+  for (let x = -150; x <= 300; x += 50) g += '<line class="gl" x1="' + sx(x) + '" y1="' + T + '" x2="' + sx(x) + '" y2="' + (H - B) + '"/><text x="' + sx(x) + '" y="' + (H - B + 15) + '" text-anchor="middle">' + (x > 0 ? '+' : '') + String(x).replace('-', '−') + '</text>';
+  for (let w = 9000; w <= 12000; w += 500) g += '<line class="gl" x1="' + L + '" y1="' + sy(w) + '" x2="' + (W - R) + '" y2="' + sy(w) + '"/><text x="' + (L - 6) + '" y="' + (sy(w) + 4) + '" text-anchor="end">' + w + '</text>';
+  const poly = [[290, 9000], [290, 10600], [200, 11500], [120, 11500], [120, 12000], [-90, 12000], [-90, 11500], [-100, 11500], [-100, 9000]].map(p => sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join(' ');
+  g += '<polygon class="env" points="' + poly + '"/>';
+  if (pts.length === 2) g += '<line x1="' + sx(pts[0].x) + '" y1="' + sy(pts[0].m) + '" x2="' + sx(pts[1].x) + '" y2="' + sy(pts[1].m) + '" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  pts.forEach((p, i) => { const cx = sx(p.x), cy = sy(p.m); g += '<circle class="' + (p.ok ? (i ? 'p2' : 'p1') : 'pb') + '" cx="' + cx + '" cy="' + cy + '" r="7"/><text class="l' + (i + 1) + '" x="' + (cx + 11) + '" y="' + (cy + 4) + '">' + p.label + '</text>'; });
+  g += '<text x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle">ЦТ від осі валу НГ, мм (+ уперед)</text><text transform="translate(12 ' + ((H - B) / 2) + ') rotate(-90)" text-anchor="middle">Маса, кгс</text>';
+  return '<div class="panel"><div class="k">Обмежувальна діаграма: маса і центрування</div><svg class="cgsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Діаграма маси та центрування Мі-24 з точками зльоту й посадки">' + g + '</svg></div>';
+}
+function renderM24() {
+  const R = m24Read(), issues = R.I;
+  if (issues.some(i => i.block)) { paint('cg', issues); $('rcg').innerHTML = '<div class="panel">' + blockMsg(issues) + '</div>'; return; }
+  const A = m24Point(R.items, R.to), B = m24Point(R.items, R.ld), cA = m24Check(A), cB = m24Check(B);
+  A.ok = cA.ok; B.ok = cB.ok; A.label = 'Зліт'; B.label = 'Посадка';
+  if (!cA.ok) issues.push({ lvl: 'err', block: false, id: 'm24-ew', msg: 'Зліт: ' + cA.bad.join(' ') });
+  if (!cB.ok) issues.push({ lvl: 'err', block: false, id: 'm24-ew', msg: 'Посадка: ' + cB.bad.join(' ') });
+  cA.note.forEach(t => issues.push({ lvl: 'warn', id: 'm24-ew', msg: 'Зліт: ' + t }));
+  cB.note.filter(t => !cA.note.includes(t)).forEach(t => issues.push({ lvl: 'warn', id: 'm24-ew', msg: 'Посадка: ' + t }));
+  paint('cg', issues);
+  const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(Math.round(n));
+  const card = (title, P, c) => '<div class="vd' + (c.ok ? '' : ' bad') + '"><b>' + (c.ok ? '✓ ' : '× ') + title + ': ' + (c.ok ? 'у межах обмежень' : 'ПОЗА ОБМЕЖЕННЯМИ') + '</b>' +
+    '<span>Маса ' + Math.round(P.m) + ' кгс · ЦТ ' + sg(P.x) + ' мм</span>' +
+    (c.ok ? '<span class="sub">Запас: до передньої межі ' + Math.round(c.fr - P.x) + ' мм, до задньої ' + Math.round(P.x - c.af) + ' мм, до ' + (P.m > 11500 ? 12000 : 11500) + ' кгс — ' + Math.round((P.m > 11500 ? 12000 : 11500) - P.m) + ' кгс.</span>' : '<ul>' + c.bad.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>') +
+    (c.note.length ? '<ul>' + c.note.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>' : '') + '</div>';
+  const rows = R.items.filter(it => it[1] > 0).map(it => ({ n: it[0], m: it[1], x: it[2] }));
+  R.to.filter(f => f[2] > 0).forEach(f => rows.push({ n: 'Паливо: ' + f[0], m: f[2], x: f[1] }));
+  const body = rows.map(r => '<tr><td>' + esc(r.n) + '</td><td>' + f1(r.m) + '</td><td>' + sg(r.x) + '</td><td>' + f1(r.m * r.x / 1000) + '</td></tr>').join('') +
+    '<tr><td><b>Разом (зліт)</b></td><td><b>' + f1(A.m) + '</b></td><td><b>' + sg(A.x) + '</b></td><td><b>' + f1(A.mx / 1000) + '</b></td></tr>';
+  $('rcg').innerHTML =
+    '<div class="panel summary">' +
+      '<div><div class="k">Злітна маса</div><div class="big' + (A.m > 12000 ? ' neg' : '') + '">' + Math.round(A.m) + ' кгс</div><div class="sub">норм. 11200 · макс. 11500</div></div>' +
+      '<div><div class="k">ЦТ на зльоті</div><div class="big' + (cA.ok ? '' : ' neg') + '">' + sg(A.x) + ' мм</div><div class="sub">межі ' + sg(cA.af) + '…' + sg(cA.fr) + ' мм</div></div>' +
+      '<div><div class="k">Маса / ЦТ на посадці</div><div class="big' + (cB.ok ? '' : ' neg') + '">' + Math.round(B.m) + ' кгс</div><div class="sub">ЦТ ' + sg(B.x) + ' мм</div></div>' +
+    '</div>' + card('Зліт', A, cA) + card('Посадка', B, cB) + m24Chart([A, B]) +
+    '<div class="panel"><div class="scroll"><table class="ft"><thead><tr><th>Стаття</th><th>Маса, кгс</th><th>Плече, мм</th><th>Момент, кгс·м</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<p class="note" style="margin-top:10px">Таблиця — для зльоту. Посадка: те саме навантаження з паливом за полями «на посадці» (боєприпаси вважаються не витраченими; якщо витрачені — змініть масу й перерахуйте).</p></div>';
+}
+
+$('m24-var').addEventListener('change', e => { if (e.target.value !== 'custom') m24Apply(e.target.value); });
+$('cg-mi24').addEventListener('input', e => { if (e.target.id !== 'm24-var') $('m24-var').value = 'custom'; });
+$('cgf').addEventListener('input', renderCg);
+$('cgf').addEventListener('change', renderCg);
+/* ---------- Захід на посадку ---------- */
+const apN = a => ((a % 360) + 360) % 360, apW = a => apN(a + 180) - 180, apRad = d => d * Math.PI / 180, apDeg = r => r * 180 / Math.PI;
+const apMk = a => String(Math.round(apN(a)) % 360).padStart(3, '0') + '°';
+const apT = s => !Number.isFinite(s) ? '—' : s < 0 ? '< 0' : s >= 60 ? Math.floor(s / 60) + ' хв ' + String(Math.round(s % 60)).padStart(2, '0') + ' с' : Math.round(s) + ' с';
+const AP_NAME = { ru: 'На розрахунковий кут (РУ)', box: 'По малій коробочці', t180: 'Двома розворотами на 180°' };
+function apSector(d) { return d < 60 ? 't180' : d < 120 ? 'box' : 'ru'; }
+function apLeg(Z, Vk, wd, u) {
+  const V = Vk / 3.6, x = V > 0 ? u * Math.sin(apRad(Z - wd)) / V : 0, us = apDeg(Math.asin(Math.max(-1, Math.min(1, x))));
+  return { mk: apN(Z - us), us, w: V * Math.cos(apRad(us)) - u * Math.cos(apRad(wd - Z)) };
+}
+function apRead() {
+  const { I, err, warn, val } = mkChecker();
+  const P = val('ap-pmpu', 'ПМПУ', { min: 0 }), inn = val('ap-in', 'Курс виходу на площадку', { min: 0 }), u = val('ap-wu', 'Швидкість вітру', { min: 0 });
+  const wdRaw = $('ap-wd').value.trim(), wd = val('ap-wd', 'Напрям вітру', { optional: !(u > 0), min: 0 });
+  const v = val('ap-v', 'Швидкість польоту', { gt0: true }), g = val('ap-g', 'Крен на розвороті', { gt0: true }), S = val('ap-s', 'Відстань S до площадки', { gt0: true });
+  [[P, 'ap-pmpu', 'ПМПУ'], [inn, 'ap-in', 'Курс виходу'], [wd, 'ap-wd', 'Напрям вітру']].forEach(([x, id, n]) => { if (Number.isFinite(x) && x > 360) err(id, n + ': кут має бути від 0 до 360° (введено ' + x + ').'); });
+  if (Number.isFinite(v) && (v < 40 || v > 250)) warn('ap-v', 'Швидкість ' + v + ' км/год незвична для заходу. Потрібні км/год (у схемі 80 або 100).');
+  if (Number.isFinite(g) && g > 0 && (g < 5 || g > 30)) warn('ap-g', 'Крен ' + g + '° незвичний для розвороту на заході (у схемі 10° або 15°).');
+  if (Number.isFinite(S) && S > 0 && (S < 300 || S > 5000)) warn('ap-s', 'S = ' + S + ' м незвична (у схемі 1000 м). Перевірте метри.');
+  if (Number.isFinite(u) && u > 0 && !Number.isFinite(wd) && wdRaw === '') { /* val already reported */ }
+  if (Number.isFinite(u) && Number.isFinite(v) && v > 0 && u > v / 3.6 * 0.5) warn('ap-wu', 'Вітер ' + u + ' м/с — понад половину швидкості польоту; кути зносу й час можуть бути недостовірні.');
+  const mode = $('ap-mode').value, method = $('ap-method').value, side = $('ap-side').value;
+  let H = NaN, vv = NaN, vsn = NaN;
+  if (mode === 'ins') {
+    H = val('ap-h', 'Висота початку зниження (ТНС)', { gt0: true }); vv = val('ap-vv', 'Вертикальна швидкість зниження', { gt0: true }); vsn = val('ap-vsn', 'Швидкість зниження на посадковому курсі', { gt0: true });
+    if (Number.isFinite(H) && H <= 100) err('ap-h', 'Висота ТНС має бути більшою за 100 м (висота проходу ОПРС).');
+    if (Number.isFinite(vv) && vv > 6) warn('ap-vv', 'Vв = ' + vv + ' м/с — понад 6 м/с; перевірте значення.');
+  }
+  return { I, p: { P, inn, wd: Number.isFinite(wd) ? wd : 0, u: Number.isFinite(u) ? u : 0, v, g, S, mode, method, side, H, vv, vsn } };
+}
+function apCalc(p) {
+  const V = Math.round(p.v / 3.6 * 10) / 10, tg = Math.tan(apRad(p.g)); let R = V * V / (9.81 * tg), t360 = 2 * Math.PI * R / V;
+  const SL = { '80,15': [190, 54], '80,10': [285, 80], '100,15': [295, 66], '100,10': [445, 100] }[p.v + ',' + p.g]; if (SL) { R = SL[0]; t360 = SL[1]; } /* значення зі слайда */
+  const uh = p.u * Math.cos(apRad(p.wd - p.P));
+  const delta = Math.abs(apW(p.inn - p.P)), sec = apSector(delta), m = p.method === 'auto' ? sec : p.method;
+  let s = p.side === 'L' ? -1 : p.side === 'R' ? 1 : 0;
+  if (!s) {
+    const dev = m === 'ru' ? apW(p.P + 180 - p.inn) : apW(p.inn - p.P);
+    s = dev < 0 ? -1 : 1;
+  }
+  const sn = s > 0 ? 'праворуч' : 'ліворуч', fin = apLeg(p.P, p.v, p.wd, p.u), rev = apLeg(p.P + 180, p.v, p.wd, p.u);
+  const out = { R, t360, uh, delta, sec, m, s, sn, fin, rows: [], extra: [], warn: [] };
+  const finRow = (n, len) => [n, 'Прямий до площадки (S = ' + Math.round(len) + ' м)', apMk(fin.mk), apT(len / Math.max(fin.w, 1))];
+  if (m === 't180') {
+    const t = (p.S - uh * t360) / (V + uh) + 5; out.tgp = t; out.mk1 = rev.mk;
+    out.rows = [[1, 'Траверз площадки: розворот на 180° ' + sn, apMk(rev.mk), apT(t360 / 2)], [2, 'Політ від площадки назад (tгп)', apMk(rev.mk), apT(t)], [3, 'Розворот на 180° ' + sn + ' на посадковий курс', apMk(fin.mk), apT(t360 / 2)], finRow(4, p.S)];
+  } else if (m === 'box') {
+    const t = (p.S - uh * 0.75 * t360 - R) / (V + uh) + 5, t1 = R / V, z1 = p.P + s * 90, l1 = apLeg(z1, p.v, p.wd, p.u); out.tgp = t; out.t1 = t1;
+    out.rows = [[1, 'Після траверза: МК = ПМПУ ' + (s > 0 ? '+' : '−') + ' 90° − УС, політ t1 = R/V', apMk(l1.mk), apT(t1)], [2, 'Розворот на 90° ' + sn + ' на зворотний курс', apMk(rev.mk), apT(t360 / 4)], [3, 'Політ уздовж зворотного курсу (tгп)', apMk(rev.mk), apT(t)], [4, 'Розворот на 180° ' + sn + ' на посадковий курс', apMk(fin.mk), apT(t360 / 2)], finRow(5, p.S)];
+  } else if (p.mode === 'ins') {
+    const tsn = (p.H - 100) / p.vv, wsn = apLeg(p.P, p.vsn, p.wd, p.u).w, Ssn = wsn * tsn, ru = apDeg(Math.atan(2 * R / Ssn));
+    const o = apLeg(p.P + 180 - s * ru, p.v, p.wd, p.u), tgp = (p.H - 100) * wsn / (o.w * p.vv) + 30;
+    out.ru = ru; out.tgp = tgp; out.tsn = tsn; out.Ssn = Ssn; out.wsn = wsn;
+    out.rows = [[1, 'Траверз ОПРС: МК = ПМПУ ± 180° ∓ РУ − УС, політ tгп', apMk(o.mk), apT(tgp)], [2, 'Розворот на посадковий курс (' + Math.round(180 + ru) + '°) ' + sn + ', зі зниженням не менше 200 м', apMk(fin.mk), apT((180 + ru) / 360 * t360)], [3, 'Зниження на посадковому курсі до проходу ОПРС на 100 м (Sсн = ' + Math.round(Ssn) + ' м)', apMk(fin.mk), apT(tsn)]];
+    out.extra.push('Sсн = Wсн · tсн = ' + Math.round(wsn * 3.6) + ' км/год · ' + apT(tsn) + '; tg РУ = 2R / Sсн.');
+    if (ru > 60) out.warn.push('РУ = ' + Math.round(ru) + '° більший за 60°: спосіб РУ застосовується при виході на ОПРС з курсом, що відрізняється від зворотного не більше ніж на 60°; змініть висоту або швидкість зниження.');
+  } else {
+    let ru = Math.atan(2 * R / p.S), tt = 0;
+    for (let i = 0; i < 60; i++) { tt = (180 + apDeg(ru)) / 360 * t360; const Se = p.S - uh * tt; ru = Se > 0 ? Math.atan(2 * R / Se) : Math.PI / 2 - 0.01; }
+    const o = apLeg(p.P + 180 - s * apDeg(ru), p.v, p.wd, p.u), t = (p.S - tt * uh) / (V + uh * Math.cos(ru)) + 5;
+    out.ru = apDeg(ru); out.tgp = t;
+    out.rows = [[1, 'Траверз площадки: МК = ПМПУ ± 180° ∓ РУ − УС, політ tгп', apMk(o.mk), apT(t)], [2, 'Розворот на посадковий курс (' + Math.round(180 + out.ru) + '°) ' + sn, apMk(fin.mk), apT(tt)], finRow(3, p.S)];
+    if (out.ru > 60) out.warn.push('РУ = ' + Math.round(out.ru) + '° більший за 60°: за таких V, крену й вітру спосіб РУ непридатний.');
+  }
+  if (out.tgp <= 0) out.warn.push('Розрахунковий час tгп ≤ 0 (' + Math.round(out.tgp) + ' с): при заданих S, швидкості й вітрі цей спосіб не вкладається — оберіть інший спосіб або збільште S.');
+  if (V + uh <= 0) out.warn.push('Попутний вітер на посадковому курсі більший за швидкість польоту — розрахунок неможливий.');
+  if (uh < -3) out.warn.push('На посадковому курсі попутний вітер ' + Math.abs(uh).toFixed(1).replace('.', ',') + ' м/с: посадка з попутним вітром небажана.');
+  return out;
+}
+function apPath(o, p) {
+  const R = o.R, S = p.S, s = o.s, pts = [];
+  let x = 0, y = 0, th = 0;
+  const line = (len) => { x += len * Math.cos(th); y += len * Math.sin(th); pts.push([x, y]); };
+  const turn = (ang) => { const dir = s > 0 ? 1 : -1, cx = x + R * Math.cos(th + dir * Math.PI / 2), cy = y + R * Math.sin(th + dir * Math.PI / 2), n = Math.max(6, Math.ceil(ang / 8)); const a0 = Math.atan2(y - cy, x - cx);
+    for (let i = 1; i <= n; i++) { const a = a0 + dir * apRad(ang) * i / n; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); } x = pts[pts.length - 1][0]; y = pts[pts.length - 1][1]; th += dir * apRad(ang); };
+  pts.push([0, 0]);
+  if (o.m === 't180') { turn(180); line(S); turn(180); }
+  else if (o.m === 'box') { th = s * Math.PI / 2; line(R); turn(90); line(Math.max(S - R, 0)); turn(180); }
+  else { const ru = apRad(o.ru); th = Math.PI - s * ru; line(R * (1 + Math.cos(ru)) / Math.sin(ru)); turn(180 + o.ru); }
+  return pts;
+}
+function apSchema(o, p) {
+  const pts = apPath(o, p), W = 520, H = 280, pad = 34;
+  const all = pts.concat([[0, 0], [-p.S * 0.1, 0]]);
+  let x0 = Math.min(...all.map(q => q[0])), x1 = Math.max(...all.map(q => q[0]) , 0) + 80, y0 = Math.min(...all.map(q => q[1])), y1 = Math.max(...all.map(q => q[1]));
+  const sc = Math.min((W - 2 * pad) / Math.max(x1 - x0, 1), (H - 2 * pad) / Math.max(y1 - y0, 1)), tx = q => pad + (q[0] - x0) * sc, ty = q => pad + (q[1] - y0) * sc;
+  const d = pts.map((q, i) => (i ? 'L' : 'M') + tx(q).toFixed(1) + ' ' + ty(q).toFixed(1)).join(' ');
+  const h = [tx([0, 0]), ty([0, 0])];
+  let wind = '';
+  if (p.u > 0) { // wind blows FROM p.wd: arrow shows direction of travel = wd+180 relative to landing course (screen: course → right)
+    const rel = apRad(p.wd - p.P + 180), dx = Math.cos(rel), dy = Math.sin(rel), cx = W - 46, cy = 34;
+    wind = '<g class="ap-wind"><line x1="' + (cx - dx * 18) + '" y1="' + (cy - dy * 18) + '" x2="' + (cx + dx * 18) + '" y2="' + (cy + dy * 18) + '" marker-end="url(#apa)"/><text x="' + cx + '" y="' + (cy + 34) + '" text-anchor="middle">вітер ' + Math.round(p.wd) + '°/' + String(p.u).replace('.', ',') + '</text></g>';
+  }
+  return '<svg class="apsvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Схема заходу: ' + AP_NAME[o.m] + '"><defs><marker id="apa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>' +
+    '<line class="ap-ax" x1="' + (pad - 10) + '" y1="' + h[1] + '" x2="' + (h[0] + 60) + '" y2="' + h[1] + '"/>' +
+    '<path class="ap-path" d="' + d + '" marker-end="url(#apa)"/>' +
+    '<g transform="translate(' + (h[0] + 22) + ' ' + h[1] + ')"><rect class="ap-vpp" x="0" y="-7" width="36" height="14" rx="3"/><text x="18" y="4" text-anchor="middle">ВПП</text></g>' +
+    '<path class="ap-pad" d="M' + h[0] + ' ' + (h[1] - 9) + 'l8 16h-16z"/>' + wind +
+    '<text class="ap-lbl" x="' + (pad - 10) + '" y="' + (h[1] - 8) + '">посадковий курс →</text></svg>';
+}
+function apRose(o, p) {
+  const C = 130, r = 104, pt = (a, rr) => [C + rr * Math.sin(apRad(a)), C - rr * Math.cos(apRad(a))];
+  const sec = (a0, a1, cls) => { const A = pt(a0, r), B = pt(a1, r); return '<path class="' + cls + '" d="M' + C + ' ' + C + 'L' + A[0].toFixed(1) + ' ' + A[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 0 1 ' + B[0].toFixed(1) + ' ' + B[1].toFixed(1) + 'z"/>'; };
+  const P = p.P, lab = (a, t) => { const q = pt(a, r * 0.62); return '<text class="rl" x="' + q[0].toFixed(1) + '" y="' + q[1].toFixed(1) + '" text-anchor="middle">' + t + '</text>'; };
+  let g = sec(P - 60, P + 60, 's-t180 ' + (o.sec === 't180' ? 'on' : '')) + sec(P + 60, P + 120, 's-box ' + (o.sec === 'box' ? 'on' : '')) + sec(P - 120, P - 60, 's-box ' + (o.sec === 'box' ? 'on' : '')) + sec(P + 120, P + 240, 's-ru ' + (o.sec === 'ru' ? 'on' : ''));
+  g += '<circle class="rim" cx="' + C + '" cy="' + C + '" r="' + r + '"/>';
+  [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(([t, a]) => { const q = pt(a, r + 14); g += '<text class="rc" x="' + q[0].toFixed(1) + '" y="' + (q[1] + 4).toFixed(1) + '" text-anchor="middle">' + t + '</text>'; });
+  g += lab(P, '2×180°') + lab(P + 90, 'коробочка') + lab(P - 90, 'коробочка') + lab(P + 180, 'РУ');
+  const a1 = pt(P, r), a0 = pt(P + 180, 0), hd = pt(p.inn + 180, r - 2), cc = pt(p.inn, 0);
+  g += '<line class="rp" x1="' + C + '" y1="' + C + '" x2="' + a1[0].toFixed(1) + '" y2="' + a1[1].toFixed(1) + '"/>' +
+    '<line class="ri" x1="' + hd[0].toFixed(1) + '" y1="' + hd[1].toFixed(1) + '" x2="' + C + '" y2="' + C + '" marker-end="url(#rmb)"/>' +
+    '<path class="ap-pad" d="M' + C + ' ' + (C - 8) + 'l7 14h-14z"/>';
+  const q1 = pt(P, r + 2);
+  return '<svg class="rose" viewBox="-10 -6 280 272" role="img" aria-label="Коло секторів: сектор курсу виходу визначає спосіб заходу" data-c="' + C + '"><defs><marker id="rma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="rmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--signal)"/></marker></defs>' + g + '</svg>';
+}
+function renderAp() {
+  const R0 = apRead(), issues = R0.I;
+  if (issues.some(i => i.block)) { paint('app', issues); $('rap').innerHTML = '<div class="panel">' + blockMsg(issues) + '</div>'; $('ap-ins').hidden = $('ap-mode').value !== 'ins'; return; }
+  const p = R0.p, o = apCalc(p);
+  $('ap-ins').hidden = $('ap-mode').value !== 'ins';
+  if (p.method !== 'auto' && p.method !== o.sec) issues.push({ lvl: 'warn', id: 'ap-method', msg: 'Курс виходу ' + Math.round(p.inn) + '° (відхилення від ПМПУ ' + Math.round(o.delta) + '°) за сектором відповідає способу «' + AP_NAME[o.sec] + '», а вибрано «' + AP_NAME[p.method] + '».' });
+  [60, 120].forEach(b => { if (Math.abs(o.delta - b) <= 3) issues.push({ lvl: 'warn', id: 'ap-in', msg: 'Курс виходу на межі секторів (' + b + '° від ПМПУ): допустимі обидва сусідні способи, виберіть за обстановкою.' }); });
+  o.warn.forEach(t => issues.push({ lvl: 'warn', id: 'ap-wu', msg: t }));
+  paint('app', issues);
+  const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(1).replace('.', ',');
+  const rows = o.rows.map(r => '<tr><td>' + r[0] + '</td><td>' + esc(r[1]) + '</td><td class="mono">' + r[2] + '</td><td class="mono">' + r[3] + '</td></tr>').join('');
+  const kv = [['Сектор курсу виходу', AP_NAME[o.sec] + ' (відхилення від ПМПУ ' + Math.round(o.delta) + '°)'], ['Сторона розворотів', o.sn], ['Радіус розвороту R', Math.round(o.R) + ' м · t360° = ' + apT(o.t360)], ['Складова вітру вздовж посадки', (o.uh >= 0 ? 'зустрічна ' : 'попутна ') + Math.abs(o.uh).toFixed(1).replace('.', ',') + ' м/с'], ['Кут зносу на посадці УС', sg(o.fin.us) + '° · МК пос = ' + apMk(o.fin.mk)]];
+  if (o.ru != null) kv.splice(2, 0, ['Розрахунковий кут РУ', Math.round(o.ru) + '°']);
+  if (o.t1 != null) kv.push(['Перший етап після траверза t1 = R/V', apT(o.t1) + ' (за слайдом: 9 с при γ = 15°, 4 с при γ = 10° для V = 80 км/год)']);
+  $('rap').innerHTML =
+    '<div class="vd"><b>Спосіб заходу: ' + AP_NAME[o.m] + '</b><span>tгп = ' + apT(o.tgp) + ' · ' + (o.m === 'ru' && o.ru != null ? 'РУ = ' + Math.round(o.ru) + '° · ' : '') + 'МК виходу від площадки ' + (o.rows[0][2]) + '</span>' + (o.extra.length ? '<span class="sub">' + esc(o.extra.join(' ')) + '</span>' : '') + '</div>' +
+    '<div class="panel aplay"><div><div class="k">Коло секторів</div>' + apRose(o, p) + '<p class="note">Підсвічено сектор вашого курсу виходу. Натисніть на колі, щоб задати курс. Жовта стрілка — вхід у точку з курсом виходу, пунктир — напрям ПМПУ.</p></div><div><div class="k">Схема заходу (орієнтовна, без масштабу між способами)</div>' + apSchema(o, p) + '</div></div>' +
+    '<div class="panel"><div class="scroll"><table class="ft"><thead><tr><th>№</th><th>Етап</th><th>МК</th><th>Час</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+    '<div class="panel"><table class="calc apkv"><tbody>' + kv.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</tbody></table></div>';
+}
+$('apf').addEventListener('input', renderAp);
+$('apf').addEventListener('change', renderAp);
+$('rap').addEventListener('click', e => {
+  const svg = e.target.closest('svg.rose'); if (!svg) return;
+  const b = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, sx = vb.width / b.width, C = +svg.dataset.c;
+  const x = (e.clientX - b.left) * sx + vb.x - C, y = (e.clientY - b.top) * (vb.height / b.height) + vb.y - C;
+  if (Math.hypot(x, y) < 6) return;
+  $('ap-in').value = String(Math.round(apN(apDeg(Math.atan2(x, -y))) + 0) % 360); $('ap-in').dataset.touched = '1'; renderAp();
+});
+
+
+/* ± for temperature */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pm]'); if (!b) return;
+  const el = $(b.dataset.pm), v = el.value.trim().replace('−', '-');
+  el.value = v.startsWith('-') ? v.slice(1) : '-' + v;
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.focus();
+});
+
+/* clear / example / saved routes */
+const SCOPES = ['circle', 'moc', 'fuel', 'cg', 'app'];
+const REFRESH = { circle: () => $('c-f').dispatchEvent(new Event('input', { bubbles: true })), moc: () => renderMoc(), fuel: () => renderFuel(), cg: () => renderCg(), app: () => renderAp() };
+const sectionInputs = scope => Array.from($('p-' + scope).querySelectorAll('input[type="text"], select, input[type="radio"]'))
+  .filter(el => !el.closest('.saved, .tools, #pts') && !el.classList.contains('nosave'));
+function clearScope(scope) {
+  sectionInputs(scope).forEach(el => {
+    if (el.type === 'text' && !el.classList.contains('meta') && el.id !== 'madd') { el.value = ''; delete el.dataset.touched; }
+  });
+  if (scope === 'fuel') { pts = [0, 1].map(() => ({ name: '', s: NaN, h: NaN, m: NaN })); $('hpaste').value = ''; $('npaste').value = ''; renderPts(); }
+  REFRESH[scope]();
+}
+function resetScope(scope) {
+  sectionInputs(scope).forEach(el => {
+    if (el.type === 'text') { if (!el.classList.contains('meta')) { el.value = el.defaultValue; delete el.dataset.touched; } }
+    else if (el.type === 'radio') el.checked = el.defaultChecked;
+    else if (el.tagName === 'SELECT') { const o = Array.from(el.options).findIndex(x => x.defaultSelected); el.selectedIndex = o < 0 ? 0 : o; }
+  });
+  if (scope === 'moc') applyTable();
+  if (scope === 'fuel') { pts = DEF.map(([name, s]) => ({ name, s, h: NaN, m: NaN })); renderPts(); }
+  REFRESH[scope]();
+}
+let mem = null;
+function loadStore() {
+  try { const t = localStorage.getItem('ishr-routes-v1'); if (t) { const o = JSON.parse(t); if (o && typeof o === 'object') return o; } } catch (e) {}
+  return mem || { circle: [], moc: [], fuel: [] };
+}
+function saveStore(o) {
+  mem = o;
+  try { localStorage.setItem('ishr-routes-v1', JSON.stringify(o)); return true; } catch (e) { return false; }
+}
+function snapshot(scope) {
+  const v = {}, r = {};
+  sectionInputs(scope).forEach(el => {
+    if (el.type === 'radio') { if (el.checked) r[el.name] = el.value; }
+    else if (el.id) v[el.id] = el.value;
+  });
+  const d = { v, r };
+  if (scope === 'fuel') d.pts = pts.map(x => ({ name: x.name, s: Number.isFinite(x.s) ? x.s : null, h: Number.isFinite(x.h) ? x.h : null, m: Number.isFinite(x.m) ? x.m : null }));
+  return d;
+}
+function restore(scope, d) {
+  sectionInputs(scope).forEach(el => {
+    if (el.type === 'radio') { if (d.r && d.r[el.name] != null) el.checked = el.value === d.r[el.name]; }
+    else if (el.id && d.v && d.v[el.id] != null) { el.value = d.v[el.id]; if (el.value !== '') el.dataset.touched = '1'; else delete el.dataset.touched; }
+  });
+  if (scope === 'fuel' && Array.isArray(d.pts) && d.pts.length >= 2) {
+    pts = d.pts.map(x => ({ name: x.name || '', s: x.s == null ? NaN : x.s, h: x.h == null ? NaN : x.h, m: x.m == null ? NaN : x.m }));
+    renderPts();
+  }
+  if (scope === 'moc') { applyTable(); if (d.v && d.v.moc != null) $('moc').value = d.v.moc; }
+  REFRESH[scope]();
+}
+const fmtDate = ts => new Date(ts).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const savedUi = {};
+function savedBox(scope) { return document.querySelector('.saved[data-scope="' + scope + '"]'); }
+function setStatus(scope, msg) { savedBox(scope).querySelector('.status').textContent = msg; }
+function renderSaved(scope) {
+  const box = savedBox(scope), st = savedUi[scope] || (savedUi[scope] = { q: '', ren: null, del: null });
+  const list = (loadStore()[scope] || []).slice().sort((a, b) => b.ts - a.ts);
+  document.querySelector('.tools[data-scope="' + scope + '"] .cnt').textContent = list.length;
+  const q = st.q.trim().toLowerCase(), shown = q ? list.filter(x => x.name.toLowerCase().includes(q)) : list;
+  const search = box.querySelector('[data-role="search"]'); search.hidden = list.length <= 6;
+  box.querySelector('.slist').innerHTML = list.length ? (shown.length ? shown.map(x => st.ren === x.id
+    ? '<div class="sitem" data-id="' + x.id + '"><input type="text" class="txt nosave" data-role="rename" value="' + esc(x.name) + '" aria-label="Нова назва"><span class="sbtns"><button type="button" class="primary" data-a="renok">OK</button><button type="button" data-a="rencancel">Скасувати</button></span></div>'
+    : '<div class="sitem" data-id="' + x.id + '"><span class="sname"><b>' + esc(x.name) + '</b><span class="sub">' + fmtDate(x.ts) + '</span></span><span class="sbtns"><button type="button" class="primary" data-a="open">Відкрити</button><button type="button" data-a="dup">Дублювати</button><button type="button" data-a="ren">Назва</button><button type="button" data-a="del"' + (st.del === x.id ? ' class="confirm"' : '') + '>' + (st.del === x.id ? 'Точно видалити?' : 'Видалити') + '</button></span></div>').join('')
+    : '<p class="note">Нічого не знайдено.</p>') : '<p class="note">Збережених розрахунків ще немає. Введіть назву і натисніть «Зберегти».</p>';
+}
+function doSave(scope) {
+  const box = savedBox(scope), inp = box.querySelector('[data-role="name"]');
+  const pre = scope === 'moc' ? 'mo' : scope === 'fuel' ? 'fu' : null;
+  let name = inp.value.trim() || (pre && $(pre + '-route').value.trim()) || 'Розрахунок ' + new Date().toLocaleDateString('uk-UA');
+  const o = loadStore(), arr = o[scope] = o[scope] || [], ex = arr.find(x => x.name.toLowerCase() === name.toLowerCase());
+  const data = snapshot(scope);
+  if (ex) { ex.data = data; ex.ts = Date.now(); } else arr.push({ id: uid(), name, ts: Date.now(), data });
+  const ok = saveStore(o); inp.value = '';
+  renderSaved(scope);
+  setStatus(scope, (ex ? 'Оновлено «' + name + '».' : 'Збережено «' + name + '».') + (ok ? '' : ' Увага: у цьому вікні браузер не дозволяє зберігати надовго, дані діють лише до закриття.'));
+}
+function showSaved(scope, open) { const b = savedBox(scope); b.hidden = open === undefined ? !b.hidden : !open; if (!b.hidden) renderSaved(scope); return !b.hidden; }
+document.querySelectorAll('.tools').forEach(t => {
+  const scope = t.dataset.scope;
+  t.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'saved') showSaved(scope);
+    else if (a === 'save') { showSaved(scope, true); const i = savedBox(scope).querySelector('[data-role="name"]'); i.focus(); }
+    else if (a === 'clear') { clearScope(scope); }
+    else if (a === 'reset') { resetScope(scope); }
+  });
+});
+document.querySelectorAll('.saved').forEach(box => {
+  const scope = box.dataset.scope;
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act],[data-a]'); if (!b) return;
+    const st = savedUi[scope] || (savedUi[scope] = { q: '', ren: null, del: null });
+    if (b.dataset.act === 'dosave') return doSave(scope);
+    if (b.dataset.act === 'export') {
+      try {
+        const o = loadStore(), data = JSON.stringify({ app: 'ishr', v: 1, routes: o }, null, 1);
+        const res = await deliver('ishr-marshruty-' + new Date().toISOString().slice(0, 10) + '.json', new TextEncoder().encode(data), 'application/json');
+        setStatus(scope, res === 'cancelled' ? '' : 'Файл збережено.');
+      } catch (err) { setStatus(scope, err && err.code === 'unavailable' ? 'Збереження файлів недоступне в цьому вікні.' : 'Не вдалося зберегти файл.'); }
+      return;
+    }
+    const row = b.closest('.sitem'); if (!row) return;
+    const o = loadStore(), arr = o[scope] || [], it = arr.find(x => x.id === row.dataset.id); if (!it) return;
+    const a = b.dataset.a;
+    if (a === 'open') { restore(scope, it.data); setStatus(scope, 'Відкрито «' + it.name + '».'); window.scrollTo(0, 0); }
+    else if (a === 'dup') { arr.push({ id: uid(), name: it.name + ' (копія)', ts: Date.now(), data: JSON.parse(JSON.stringify(it.data)) }); saveStore(o); renderSaved(scope); }
+    else if (a === 'ren') { st.ren = it.id; renderSaved(scope); const i = box.querySelector('[data-role="rename"]'); if (i) { i.focus(); i.select(); } }
+    else if (a === 'rencancel') { st.ren = null; renderSaved(scope); }
+    else if (a === 'renok') {
+      const v = row.querySelector('[data-role="rename"]').value.trim();
+      if (v) { it.name = v; saveStore(o); } st.ren = null; renderSaved(scope);
+    } else if (a === 'del') {
+      if (st.del === it.id) { o[scope] = arr.filter(x => x.id !== it.id); saveStore(o); st.del = null; renderSaved(scope); }
+      else { st.del = it.id; renderSaved(scope); setTimeout(() => { if (st.del === it.id) { st.del = null; renderSaved(scope); } }, 3500); }
+    }
+  });
+  box.addEventListener('input', e => {
+    if (e.target.dataset.role === 'search') { (savedUi[scope] = savedUi[scope] || { q: '', ren: null, del: null }).q = e.target.value; renderSaved(scope); }
+  });
+  box.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    if (e.target.dataset.role === 'name') { e.preventDefault(); doSave(scope); }
+    if (e.target.dataset.role === 'rename') { e.preventDefault(); box.querySelector('[data-a="renok"]').click(); }
+  });
+  box.querySelector('[data-role="file"]').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      if (!j || j.app !== 'ishr' || !j.routes) throw new Error('format');
+      const o = loadStore(); let added = 0;
+      SCOPES.forEach(sc => (j.routes[sc] || []).forEach(x => {
+        if (!x || !x.id || !x.data || (o[sc] = o[sc] || []).some(y => y.id === x.id)) return;
+        o[sc].push({ id: x.id, name: String(x.name || 'Без назви'), ts: +x.ts || Date.now(), data: x.data }); added++;
+      }));
+      saveStore(o); SCOPES.forEach(renderSaved);
+      setStatus(scope, 'Завантажено нових розрахунків: ' + added + '.');
+    } catch (err) { setStatus(scope, 'Не вдалося прочитати файл. Потрібен файл, збережений цим калькулятором.'); }
+  });
+});
+SCOPES.forEach(renderSaved);
+renderCg();
+renderAp();
+$('ver').textContent = 'Калькулятор ІШР · версія ' + APP_VERSION;
+
+/* ---------- Облік нальоту ---------- */
+(function () {
+const KEY = 'ishr-log-v1';
+const MONTHS = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+const KINDS = { crew: 'У складі екіпажу', onb: 'У складі екіпажу ОНБ', ctrl: 'Контрольні' };
+const DEF_AC = ['H125', 'Мі-8', 'Мі-2', 'R44', 'Мі-24'], DEF_EX = ['1', '51', '251'];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const p2 = n => String(n).padStart(2, '0');
+let memLog = null;
+
+/* time and date helpers */
+const pT = s => {
+  s = String(s).trim().replace(/[.,;]/g, ':');
+  const m = /^(\d{1,2}):(\d{2})$/.exec(s) || /^(\d{1,2})(\d{2})$/.exec(s);
+  if (!m) return NaN;
+  const h = +m[1], mi = +m[2];
+  return h > 23 || mi > 59 ? NaN : h * 60 + mi;
+};
+const fT = m => Math.floor(m / 60) + ':' + p2(m % 60);
+const dur = (d, a) => (((a - d) % 1440) + 1440) % 1440;
+const pD = s => {
+  const m = /^(\d{1,2})[./\-](\d{1,2})[./\-](\d{2}|\d{4})$/.exec(String(s).trim());
+  if (!m) return '';
+  let y = +m[3]; if (y < 100) y += 2000;
+  const mo = +m[2], d = +m[1], t = new Date(y, mo - 1, d);
+  if (t.getFullYear() !== y || t.getMonth() !== mo - 1 || t.getDate() !== d) return '';
+  return y + '-' + p2(mo) + '-' + p2(d);
+};
+const fD = iso => iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4);
+const dayNo = iso => Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
+const pHM = s => {
+  s = String(s).trim();
+  if (s === '') return 0;
+  let m = /^(\d+):([0-5]\d)$/.exec(s);
+  if (m) return +m[1] * 60 + +m[2];
+  m = /^\d+$/.exec(s);
+  return m ? +s * 60 : NaN;
+};
+
+/* storage */
+function norm(o) {
+  o = o && typeof o === 'object' ? o : {};
+  const flights = (Array.isArray(o.flights) ? o.flights : []).filter(f => f && /^\d{4}-\d{2}-\d{2}$/.test(f.date) && Number.isFinite(f.dep) && Number.isFinite(f.arr))
+    .map(f => ({ id: String(f.id || uid()), date: f.date, tod: f.tod === 'Н' ? 'Н' : 'Д', ac: String(f.ac || ''), kind: KINDS[f.kind] ? f.kind : 'crew', ex: String(f.ex || ''),
+      n: Math.max(1, parseInt(f.n) || 1), dep: f.dep, arr: f.arr, place: String(f.place || ''), np: String(f.np || ''), npu: f.npu === 'фт' ? 'фт' : 'м', note: String(f.note || '') }));
+  const list = (a, d) => Array.isArray(a) ? a.map(String) : d.slice();
+  const prior = {};
+  if (o.prior && typeof o.prior === 'object') Object.keys(o.prior).forEach(k => { const v = +o.prior[k]; if (Number.isFinite(v) && v > 0) prior[k] = Math.round(v); });
+  return { v: 1, flights, ac: list(o.ac, DEF_AC), ex: list(o.ex, DEF_EX), prior };
+}
+function load() {
+  try { const t = localStorage.getItem(KEY); if (t) return norm(JSON.parse(t)); } catch (e) {}
+  return memLog ? norm(memLog) : norm({});
+}
+let S = load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); memLog = null; return true; }
+  catch (e) { memLog = S; return false; }
+}
+
+/* state */
+const now = new Date();
+const view = { y: now.getFullYear(), m: now.getMonth() };
+let editId = null, sumAc = '', delTimer = null;
+
+const types = () => { const t = S.ac.slice(); S.flights.forEach(f => { if (f.ac && !t.includes(f.ac)) t.push(f.ac); }); return t; };
+const inView = f => +f.date.slice(0, 4) === view.y && +f.date.slice(5, 7) - 1 === view.m && (!sumAc || f.ac === sumAc);
+const sorter = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.dep - b.dep);
+
+/* aggregation */
+function agg(list) {
+  const z = () => ({ n: 0, m: 0 });
+  const a = { d: { crew: z(), onb: z(), ctrl: z(), tot: z() }, n: { crew: z(), onb: z(), ctrl: z(), tot: z() }, all: z() };
+  list.forEach(f => {
+    const side = f.tod === 'Н' ? a.n : a.d, m = dur(f.dep, f.arr);
+    [side[f.kind], side.tot, a.all].forEach(x => { x.n += f.n; x.m += m; });
+  });
+  return a;
+}
+const colsOf = a => [a.d.crew, a.d.ctrl, a.d.tot, a.n.crew, a.n.onb, a.n.ctrl, a.n.tot, a.all];
+function sumRows(a) {
+  const r = [['Д', KINDS.crew, a.d.crew, 'd'], ['Д', KINDS.ctrl, a.d.ctrl, 'd']];
+  if (a.d.onb.n) r.splice(1, 0, ['Д', KINDS.onb, a.d.onb, 'd']);
+  r.push(['', 'Загальне день', a.d.tot, 'tot'], ['Н', KINDS.crew, a.n.crew, 'nt'], ['Н', KINDS.onb, a.n.onb, 'nt'], ['Н', KINDS.ctrl, a.n.ctrl, 'nt'],
+    ['', 'Загальне ніч', a.n.tot, 'tot'], ['', 'Загальне місяць', a.all, 'all']);
+  return r;
+}
+const byPlace = list => {
+  const o = { 'Л': { n: 0, m: 0 }, 'П': { n: 0, m: 0 }, 'не вказано': { n: 0, m: 0 } };
+  list.forEach(f => { const k = f.place === 'Л' || f.place === 'П' ? f.place : 'не вказано'; o[k].n += f.n; o[k].m += dur(f.dep, f.arr); });
+  return Object.keys(o).filter(k => k !== 'не вказано' || o[k].n).map(k => [k, o[k]]);
+};
+const seatHtml = list => '<tr><th>Місце</th><th>Кіл. пол.</th><th>Наліт</th></tr>' + byPlace(list).map(r => '<tr><td class="l">' + (r[0] === 'Л' ? 'Л — ліве' : r[0] === 'П' ? 'П — праве' : r[0]) + '</td><td>' + r[1].n + '</td><td>' + fT(r[1].m) + '</td></tr>').join('');
+const byType = list => {
+  const o = {};
+  list.forEach(f => { const k = f.ac || '—'; (o[k] = o[k] || { n: 0, m: 0 }); o[k].n += f.n; o[k].m += dur(f.dep, f.arr); });
+  return Object.keys(o).sort().map(k => [k, o[k]]);
+};
+
+/* form */
+const F = id => $('lg-' + id);
+function readForm() {
+  const dateS = F('date').value.trim(), depS = F('dep').value.trim(), arrS = F('arr').value.trim(), nS = F('n').value.trim();
+  return { dateS, date: pD(dateS), tod: F('tod').value, ac: F('ac').value, kind: F('kind').value, ex: F('ex').value.trim(),
+    nS, n: /^\d+$/.test(nS) ? +nS : NaN, depS, dep: pT(depS), arrS, arr: pT(arrS), place: F('place').value.trim(), np: F('np').value.trim(), npu: F('npu').value, note: F('note').value.trim() };
+}
+function check() {
+  const f = readForm(), c = mkChecker(), pristine = !editId && !F('dep').dataset.touched && !F('arr').dataset.touched && !F('date').dataset.touched;
+  const silentErr = (id, msg) => c.I.push({ lvl: 'err', block: true, silent: pristine, id, msg });
+  if (f.dateS === '') silentErr('lg-date', 'Дата зльоту: поле порожнє.');
+  else if (!f.date) c.err('lg-date', 'Дата зльоту: «' + f.dateS + '» не схоже на дату. Формат дд.мм.рррр, наприклад 04.09.2026.');
+  if (!f.ac) c.err('lg-ac', 'Тип ПС: список порожній — додайте типи внизу сторінки.');
+  if (f.nS === '' || !(f.n >= 1)) c.err('lg-n', 'Кількість польотів: потрібне ціле число від 1.');
+  else if (f.n > 30) c.warn('lg-n', 'Кількість польотів ' + f.n + ' — перевірте, чи це не помилка.');
+  if (f.depS === '') silentErr('lg-dep', 'Зліт: поле порожнє — введіть час, наприклад 22:14.');
+  else if (Number.isNaN(f.dep)) c.err('lg-dep', 'Зліт: «' + f.depS + '» не схоже на час. Формат год:хв, наприклад 22:14 або 2214.');
+  if (f.arrS === '') silentErr('lg-arr', 'Посадка: поле порожнє — введіть час, наприклад 0:03.');
+  else if (Number.isNaN(f.arr)) c.err('lg-arr', 'Посадка: «' + f.arrS + '» не схоже на час. Формат год:хв, наприклад 0:03 або 0003.');
+  if (f.np !== '') {
+    const hv = parseFloat(f.np.replace(',', '.'));
+    if (!/^\d+([.,]\d+)?$/.test(f.np)) c.err('lg-np', 'Висота польоту: «' + f.np + '» не схоже на число. Введіть цифри або залиште поле порожнім.');
+    else if ((f.npu === 'фт' ? hv * 0.3048 : hv) > 6000) c.warn('lg-np', 'Висота польоту ' + f.np + ' ' + f.npu + ' — дуже велика для вертольота. Перевірте одиниці (м / фт).');
+  }
+  const timesOk = Number.isFinite(f.dep) && Number.isFinite(f.arr);
+  const d = timesOk ? dur(f.dep, f.arr) : NaN;
+  if (timesOk) {
+    if (d === 0) { c.err('lg-dep', 'Зліт і посадка однакові — наліт 0:00. Перевірте час.'); c.I[c.I.length - 1].ids = ['lg-dep', 'lg-arr']; }
+    else if (d > 360) { c.warn('lg-arr', 'Наліт ' + fT(d) + ' — понад 6 год. Перевірте час зльоту й посадки (політ через північ рахується автоматично).'); }
+    const h = Math.floor(f.dep / 60);
+    if (f.tod === 'Д' && (h >= 22 || h < 3)) c.warn('lg-tod', 'Позначено «День», але зліт о ' + fT(f.dep) + '. Перевірте час доби.');
+    if (f.tod === 'Н' && h >= 9 && h < 15) c.warn('lg-tod', 'Позначено «Ніч», але зліт о ' + fT(f.dep) + '. Перевірте час доби.');
+  }
+  if (f.kind === 'onb' && f.tod === 'Д') { c.err('lg-kind', 'ОНБ можливий лише вночі: змініть час доби на «Н» або вид польоту.'); c.I[c.I.length - 1].ids = ['lg-kind', 'lg-tod']; }
+  if (timesOk && f.date && d > 0) {
+    const s0 = dayNo(f.date) * 1440 + f.dep, e0 = s0 + d;
+    const hit = S.flights.find(o => o.id !== editId && (() => { const s1 = dayNo(o.date) * 1440 + o.dep, e1 = s1 + dur(o.dep, o.arr); return s0 < e1 && s1 < e0; })());
+    if (hit) { c.warn('lg-dep', 'Перетинається з польотом ' + fD(hit.date) + ' ' + fT(hit.dep) + '–' + fT(hit.arr) + (hit.ac ? ' (' + hit.ac + ')' : '') + '. Можливо, дубль.'); c.I[c.I.length - 1].ids = ['lg-dep', 'lg-arr']; }
+  }
+  F('dur').textContent = timesOk ? fT(d) : '—';
+  paint('log', c.I);
+  return { f, issues: c.I };
+}
+
+function fillTypes() {
+  const t = types(), cur = F('ac').value;
+  F('ac').innerHTML = t.map(x => '<option>' + esc(x) + '</option>').join('');
+  if (t.includes(cur)) F('ac').value = cur;
+  const sel = F('sumac'); sel.innerHTML = '<option value="">Усі типи</option>' + t.map(x => '<option>' + esc(x) + '</option>').join('');
+  sel.value = t.includes(sumAc) ? sumAc : ''; sumAc = sel.value;
+  F('exdl').innerHTML = S.ex.map(x => '<option value="' + esc(x) + '"></option>').join('');
+}
+function setEdit(f) {
+  editId = f ? f.id : null;
+  F('legend').textContent = f ? 'Редагування запису' : 'Новий політ';
+  F('add').textContent = f ? 'Зберегти зміни' : 'Додати';
+  F('cancel').hidden = F('del').hidden = !f;
+  clearTimeout(delTimer); F('del').textContent = 'Видалити запис';
+  if (f) {
+    if (f.ac && !Array.from(F('ac').options).some(o => o.value === f.ac)) F('ac').insertAdjacentHTML('beforeend', '<option>' + esc(f.ac) + '</option>');
+    F('date').value = fD(f.date); F('tod').value = f.tod; F('ac').value = f.ac; F('kind').value = f.kind; F('ex').value = f.ex; F('n').value = String(f.n);
+    F('dep').value = fT(f.dep); F('arr').value = fT(f.arr); F('place').value = f.place; F('np').value = f.np; F('npu').value = f.npu || 'м'; F('note').value = f.note;
+  }
+  render(); check();
+}
+function submit() {
+  const r = check();
+  if (r.issues.some(i => i.block)) {
+    ['date', 'dep', 'arr'].forEach(k => { F(k).dataset.touched = '1'; });
+    chkState.log.open = true; chkState.log.cls = 'ok';
+    check();
+    $('chk-log').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    return;
+  }
+  const f = r.f, rec = { id: editId || uid(), date: f.date, tod: f.tod, ac: f.ac, kind: f.kind, ex: f.ex, n: f.n, dep: f.dep, arr: f.arr, place: f.place, np: f.np, npu: f.npu, note: f.note };
+  const i = S.flights.findIndex(o => o.id === rec.id);
+  if (i >= 0) S.flights[i] = rec; else S.flights.push(rec);
+  if (rec.ex && !S.ex.includes(rec.ex)) S.ex.push(rec.ex);
+  const ok = save();
+  view.y = +rec.date.slice(0, 4); view.m = +rec.date.slice(5, 7) - 1;
+  const wasEdit = !!editId;
+  fillTypes(); F('exlist').value = S.ex.join('; ');
+  F('dep').value = F('arr').value = F('note').value = '';
+  ['date', 'dep', 'arr'].forEach(k => { delete F(k).dataset.touched; });
+  setEdit(null);
+  F('st').textContent = (wasEdit ? 'Збережено: ' : 'Додано: ') + fD(rec.date) + ' · ' + fT(dur(rec.dep, rec.arr)) + (ok ? '' : ' (не вдалося зберегти в браузері — зробіть копію у файл)');
+}
+
+/* rendering */
+function tableSummary(a) {
+  const rows = sumRows(a);
+  return '<tr><th>Час</th><th>Вид польоту</th><th>Кіл. пол.</th><th>Наліт</th></tr>' + rows.map(r =>
+    r[0] ? '<tr class="' + r[3] + '"><td class="l">' + r[0] + '</td><td class="l">' + esc(r[1]) + '</td><td>' + r[2].n + '</td><td>' + fT(r[2].m) + '</td></tr>'
+      : '<tr class="' + r[3] + '"><td class="l" colspan="2">' + esc(r[1]) + '</td><td>' + r[2].n + '</td><td>' + fT(r[2].m) + '</td></tr>').join('');
+}
+const YG = ['День: екіпаж', 'День: контрольні', 'День: разом', 'Ніч: екіпаж', 'Ніч: ОНБ', 'Ніч: контрольні', 'Ніч: разом', 'Усього'];
+function yearData(y, ac) {
+  const L = S.flights.filter(f => +f.date.slice(0, 4) === y && (!ac || f.ac === ac));
+  return { list: L, months: MONTHS.map((_, i) => agg(L.filter(f => +f.date.slice(5, 7) - 1 === i))), year: agg(L) };
+}
+function allTime() {
+  const rows = types().map(t => {
+    const m = S.flights.filter(f => f.ac === t).reduce((s, f) => s + dur(f.dep, f.arr), 0), n = S.flights.filter(f => f.ac === t).reduce((s, f) => s + f.n, 0), p = S.prior[t] || 0;
+    return { t, p, m, n, tot: p + m };
+  });
+  return rows;
+}
+function render() {
+  F('mon').value = String(view.m); F('year').value = String(view.y);
+  const L = S.flights.filter(inView).sort(sorter);
+  F('mtitle').textContent = MONTHS[view.m] + ' ' + view.y + (sumAc ? ' · ' + sumAc : '');
+  F('list').innerHTML = L.length ? L.map((f, i) => {
+    const bits = [KINDS[f.kind], f.ex ? 'вправа ' + f.ex : '', fT(f.dep) + '–' + fT(f.arr), f.n > 1 ? '×' + f.n : '', f.place ? 'місце ' + f.place : '', f.np ? 'Нп ' + f.np + ' ' + (f.npu || 'м') : '', f.note].filter(Boolean);
+    return '<button type="button" class="lgrow ' + (f.tod === 'Н' ? 'n' : '') + (f.id === editId ? ' ed' : '') + '" data-id="' + esc(f.id) + '"><span class="t"><b>' + (i + 1) + '. ' + fD(f.date).slice(0, 5) + ' · ' + f.tod + ' · ' + esc(f.ac) + '</b><i>' + fT(dur(f.dep, f.arr)) + '</i></span><small>' + esc(bits.join(' · ')) + '</small></button>';
+  }).join('') : '<p class="note">У цьому місяці записів немає.</p>';
+  F('msum').innerHTML = tableSummary(agg(L));
+  const bt = byType(sumAc ? [] : L);
+  F('mac').innerHTML = bt.length > 1 ? '<tr><th>Тип ПС</th><th>Кіл. пол.</th><th>Наліт</th></tr>' + bt.map(r => '<tr><td class="l">' + esc(r[0]) + '</td><td>' + r[1].n + '</td><td>' + fT(r[1].m) + '</td></tr>').join('') : '';
+  F('mseat').innerHTML = seatHtml(L);
+  const Y = yearData(view.y, sumAc);
+  F('yseat').innerHTML = seatHtml(Y.list);
+  F('ytitle').textContent = 'Підсумок за ' + view.y + ' рік' + (sumAc ? ' · ' + sumAc : '');
+  const cls = ['d', 'd', 'd', 'nt', 'nt', 'nt', 'nt', 'tot'];
+  F('ysum').innerHTML = '<tr><th rowspan="2">Місяць</th>' + YG.map(g => '<th colspan="2">' + g + '</th>').join('') + '</tr><tr>' + YG.map(() => '<th>пол.</th><th>наліт</th>').join('') + '</tr>' +
+    Y.months.map((a, i) => '<tr><td class="l">' + MONTHS[i] + '</td>' + colsOf(a).map(x => '<td>' + x.n + '</td><td>' + fT(x.m) + '</td>').join('') + '</tr>').join('') +
+    '<tr class="all"><td class="l">Усього за рік</td>' + colsOf(Y.year).map(x => '<td>' + x.n + '</td><td>' + fT(x.m) + '</td>').join('') + '</tr>';
+  const T = allTime();
+  F('tot').innerHTML = '<tr><th>Тип ПС</th><th>Попередній наліт</th><th>За обліком</th><th>Загальний</th></tr>' +
+    T.map(r => '<tr><td class="l">' + esc(r.t) + '</td><td><input type="text" class="lgprior nosave" data-ac="' + esc(r.t) + '" value="' + (r.p ? fT(r.p) : '') + '" placeholder="0:00" inputmode="numeric"></td><td>' + fT(r.m) + '</td><td>' + fT(r.tot) + '</td></tr>').join('') +
+    '<tr class="all"><td class="l">Разом</td><td>' + fT(T.reduce((s, r) => s + r.p, 0)) + '</td><td>' + fT(T.reduce((s, r) => s + r.m, 0)) + '</td><td>' + fT(T.reduce((s, r) => s + r.tot, 0)) + '</td></tr>';
+  updBk();
+}
+
+/* PDF */
+const PDFCOL = { d: rgb('#e2efd9'), n: rgb('#d9d9d9'), a: rgb('#c9daf8'), t: rgb('#f4cccc'), h: rgb('#efefef') };
+function seatPdf(pg, bx, y0, list) {
+  const bw = [22, 16, 24];
+  ['Місце', 'Пол.', 'Наліт'].forEach((h, k) => cell(pg, bx + bw.slice(0, k).reduce((s, v) => s + v, 0), y0, bw[k], 6, h, { bold: true, size: 7, fill: PDFCOL.h }));
+  byPlace(list).forEach((r, i) => [r[0], String(r[1].n), fT(r[1].m)].forEach((s, k) => cell(pg, bx + bw.slice(0, k).reduce((q, v) => q + v, 0), y0 + 6 + i * 6, bw[k], 6, s, { size: 7.5, align: k ? 'c' : 'l' })));
+}
+function buildYearPdf(fb, y, ac) {
+  const pdf = createPdf(fb, 'Облік нальоту за ' + y + ' рік'), pg = pdf.addPage(297, 210), Y = yearData(y, ac);
+  pg.text('Облік нальоту — підсумок за ' + y + ' рік', 8, 14, 14, { bold: true });
+  pg.text('Тип ПС: ' + (ac || 'усі типи') + '  ·  сформовано ' + new Date().toLocaleDateString('uk-UA'), 289, 14, 8.5, { align: 'r' });
+  const X0 = 8, mw = 27, cw = (281 - mw) / 16, y0 = 22, rh = 7, fills = [PDFCOL.d, PDFCOL.d, PDFCOL.d, PDFCOL.n, PDFCOL.n, PDFCOL.n, PDFCOL.n, PDFCOL.a];
+  cell(pg, X0, y0, mw, 12, 'Місяць', { bold: true, fill: PDFCOL.h });
+  YG.forEach((g, i) => {
+    const x = X0 + mw + i * 2 * cw;
+    cell(pg, x, y0, 2 * cw, 6, g, { bold: true, size: 6.5, fill: fills[i] });
+    cell(pg, x, y0 + 6, cw, 6, 'пол.', { size: 6, fill: fills[i] }); cell(pg, x + cw, y0 + 6, cw, 6, 'наліт', { size: 6, fill: fills[i] });
+  });
+  const row = (i, label, a, tot) => {
+    const yy = y0 + 12 + i * rh;
+    cell(pg, X0, yy, mw, rh, label, { align: 'l', bold: tot, size: 7.5, fill: tot ? PDFCOL.t : null });
+    colsOf(a).forEach((x, k) => {
+      const bx = X0 + mw + k * 2 * cw, o = { size: 7.5, bold: tot || k === 2 || k === 6 || k === 7, fill: tot ? PDFCOL.t : null };
+      cell(pg, bx, yy, cw, rh, String(x.n), o); cell(pg, bx + cw, yy, cw, rh, fT(x.m), o);
+    });
+  };
+  Y.months.forEach((a, i) => row(i, MONTHS[i], a, false));
+  row(12, 'Усього за рік', Y.year, true);
+  let yy = y0 + 12 + 13 * rh + 10;
+  pg.text('Загальний наліт за типами ПС', X0, yy, 10, { bold: true }); yy += 3;
+  const ws = [38, 24, 28, 28, 28, 28], hd = ['Тип ПС', 'За ' + y + ': пол.', 'За ' + y + ': наліт', 'Попередній', 'За обліком', 'Загальний'];
+  let x = X0; hd.forEach((h, i) => { cell(pg, x, yy, ws[i], 6, h, { bold: true, size: 6.5, fill: PDFCOL.h }); x += ws[i]; });
+  const yb = {}; byType(Y.list).forEach(r => { yb[r[0]] = r[1]; });
+  let sp = 0, sm = 0, st = 0, sn = 0, sy = 0;
+  allTime().filter(r => r.p || r.m || yb[r.t]).slice(0, 8).forEach((r, i) => {
+    const vals = [r.t, String(yb[r.t] ? yb[r.t].n : 0), fT(yb[r.t] ? yb[r.t].m : 0), fT(r.p), fT(r.m), fT(r.tot)];
+    x = X0; vals.forEach((v, k) => { cell(pg, x, yy + 6 + i * 6, ws[k], 6, v, { size: 7.5, align: k ? 'c' : 'l' }); x += ws[k]; });
+    sn += yb[r.t] ? yb[r.t].n : 0; sy += yb[r.t] ? yb[r.t].m : 0; sp += r.p; sm += r.m; st += r.tot;
+  });
+  const cnt = Math.min(8, allTime().filter(r => r.p || r.m || yb[r.t]).length), ty = yy + 6 + cnt * 6;
+  const tv = ['Разом', String(sn), fT(sy), fT(sp), fT(sm), fT(st)];
+  x = X0; tv.forEach((v, k) => { cell(pg, x, ty, ws[k], 6, v, { size: 7.5, bold: true, fill: PDFCOL.t, align: k ? 'c' : 'l' }); x += ws[k]; });
+  seatPdf(pg, 227, yy, Y.list);
+  return { bytes: pdf.build(), missing: pdf.missing() };
+}
+function buildMonthPdf(fb, y, m, ac) {
+  const pdf = createPdf(fb, 'Облік нальоту: ' + MONTHS[m] + ' ' + y);
+  const L = S.flights.filter(f => +f.date.slice(0, 4) === y && +f.date.slice(5, 7) - 1 === m && (!ac || f.ac === ac)).sort(sorter);
+  const cols = [['№', 8], ['Дата', 20], ['Час', 11], ['Тип ПС', 18], ['Вид польоту', 44], ['Пол.', 9], ['Вправа', 20], ['Зліт', 14], ['Посадка', 15], ['Наліт', 14], ['Місце', 11], ['Нп', 16], ['Примітки', 81]];
+  let pg = pdf.addPage(297, 210), yy;
+  const head = first => {
+    if (first) {
+      pg.text('Облік нальоту — ' + MONTHS[m] + ' ' + y, 8, 14, 14, { bold: true });
+      pg.text('Тип ПС: ' + (ac || 'усі типи') + '  ·  сформовано ' + new Date().toLocaleDateString('uk-UA'), 289, 14, 8.5, { align: 'r' });
+      yy = 20;
+    } else yy = 12;
+    let x = 8; cols.forEach(c => { cell(pg, x, yy, c[1], 6, c[0], { bold: true, size: 7, fill: PDFCOL.h }); x += c[1]; }); yy += 6;
+  };
+  head(true);
+  L.forEach((f, i) => {
+    if (yy + 6 > 203) { pg = pdf.addPage(297, 210); head(false); }
+    const v = [String(i + 1), fD(f.date), f.tod, f.ac, KINDS[f.kind], String(f.n), f.ex, fT(f.dep), fT(f.arr), fT(dur(f.dep, f.arr)), f.place, f.np ? f.np + ' ' + (f.npu || 'м') : '', f.note];
+    let x = 8; v.forEach((s, k) => { cell(pg, x, yy, cols[k][1], 6, s, { size: 7.5, align: k === 12 || k === 4 ? 'l' : 'c', fill: f.tod === 'Н' ? PDFCOL.n : null }); x += cols[k][1]; }); yy += 6;
+  });
+  if (!L.length) { cell(pg, 8, yy, 281, 6, 'Записів немає', { size: 7.5 }); yy += 6; }
+  const a = agg(L), rows = sumRows(a), bt = ac ? [] : byType(L);
+  if (yy + 12 + rows.length * 6 > 205) { pg = pdf.addPage(297, 210); yy = 12; } else yy += 8;
+  pg.text('Підсумок: ' + MONTHS[m] + ' ' + y, 8, yy, 10, { bold: true }); yy += 3;
+  const w4 = [14, 62, 22, 26];
+  [['Час', 0], ['Вид польоту', 1], ['Кіл. пол.', 2], ['Наліт', 3]].forEach((h, k) => cell(pg, 8 + w4.slice(0, k).reduce((s, v) => s + v, 0), yy, w4[k], 6, h[0], { bold: true, size: 7, fill: PDFCOL.h }));
+  rows.forEach((r, i) => {
+    const fill = r[3] === 'd' ? PDFCOL.d : r[3] === 'nt' ? PDFCOL.n : r[3] === 'tot' ? PDFCOL.t : PDFCOL.a, b = r[3] === 'tot' || r[3] === 'all', y1 = yy + 6 + i * 6;
+    if (r[0]) cell(pg, 8, y1, w4[0], 6, r[0], { size: 7.5, fill });
+    if (r[0]) cell(pg, 8 + w4[0], y1, w4[1], 6, r[1], { size: 7.5, align: 'l', fill });
+    else cell(pg, 8, y1, w4[0] + w4[1], 6, r[1], { size: 7.5, align: 'l', bold: b, fill });
+    cell(pg, 8 + w4[0] + w4[1], y1, w4[2], 6, String(r[2].n), { size: 7.5, bold: b, fill });
+    cell(pg, 8 + w4[0] + w4[1] + w4[2], y1, w4[3], 6, fT(r[2].m), { size: 7.5, bold: b, fill });
+  });
+  if (bt.length > 1) {
+    const bx = 125, bw = [40, 24, 28];
+    ['Тип ПС', 'Кіл. пол.', 'Наліт'].forEach((h, k) => cell(pg, bx + bw.slice(0, k).reduce((s, v) => s + v, 0), yy, bw[k], 6, h, { bold: true, size: 7, fill: PDFCOL.h }));
+    bt.forEach((r, i) => [r[0], String(r[1].n), fT(r[1].m)].forEach((s, k) => cell(pg, bx + bw.slice(0, k).reduce((q, v) => q + v, 0), yy + 6 + i * 6, bw[k], 6, s, { size: 7.5, align: k ? 'c' : 'l' })));
+  }
+  seatPdf(pg, 225, yy, L);
+  return { bytes: pdf.build(), missing: pdf.missing() };
+}
+async function doPdf(kind) {
+  const st = F(kind === 'y' ? 'st-y' : 'st-m'), btn = F(kind === 'y' ? 'pdf-y' : 'pdf-m');
+  btn.disabled = true; st.textContent = 'Готую PDF…';
+  try {
+    const fb = await loadFonts();
+    const out = kind === 'y' ? buildYearPdf(fb, view.y, sumAc) : buildMonthPdf(fb, view.y, view.m, sumAc);
+    const name = kind === 'y' ? 'oblik-nalotu-' + view.y + '.pdf' : 'oblik-nalotu-' + view.y + '-' + p2(view.m + 1) + '.pdf';
+    const res = await deliver(name, out.bytes, 'application/pdf');
+    st.textContent = res === 'cancelled' ? '' : 'Збережено.';
+  } catch (e) {
+    st.textContent = e && e.code === 'unavailable' ? 'Збереження файлів недоступне в цьому вікні. Відкрийте сторінку в браузері.' : 'Не вдалося створити PDF: ' + (e && e.message ? e.message : e);
+  } finally { btn.disabled = false; }
+}
+window.__logTest = { agg, S: () => S, buildYearPdf, buildMonthPdf, view };
+
+/* backup reminder */
+const BK = 'ishr-log-bk';
+function updBk() {
+  let t = null; try { t = localStorage.getItem(BK); } catch (e) {}
+  const days = t ? Math.floor((Date.now() - +t) / 86400000) : null;
+  F('bk').textContent = t ? 'Остання копія: ' + new Date(+t).toLocaleDateString('uk-UA') + '.' : 'Копію ще не зберігали.';
+  const w = $('lg-bkwarn'), n = S.flights.length;
+  w.hidden = !(n && (days === null || days > 30));
+  w.textContent = days === null ? 'Є ' + n + ' записів, але копію ще не зберігали. Збережіть файл копії внизу сторінки («Списки й резервна копія»).' : 'Остання копія була ' + days + ' дн. тому. Збережіть нову внизу сторінки.';
+}
+/* events */
+const form = $('lgf');
+form.addEventListener('input', check); form.addEventListener('change', check);
+form.addEventListener('submit', e => { e.preventDefault(); submit(); });
+F('add').addEventListener('click', submit);
+F('cancel').addEventListener('click', () => { setEdit(null); F('st').textContent = ''; });
+F('del').addEventListener('click', () => {
+  if (!editId) return;
+  if (F('del').textContent === 'Видалити запис') {
+    F('del').textContent = 'Підтвердити видалення';
+    delTimer = setTimeout(() => { F('del').textContent = 'Видалити запис'; }, 4000);
+    return;
+  }
+  S.flights = S.flights.filter(f => f.id !== editId); save(); setEdit(null); F('st').textContent = 'Запис видалено.';
+});
+F('list').addEventListener('click', e => {
+  const b = e.target.closest('.lgrow'); if (!b) return;
+  const f = S.flights.find(x => x.id === b.dataset.id); if (!f) return;
+  setEdit(f); F('legend').scrollIntoView({ block: 'start', behavior: 'smooth' });
+});
+const goto = (dm) => { let m = view.m + dm, y = view.y; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } view.m = m; view.y = y; render(); };
+F('prev').addEventListener('click', () => goto(-1)); F('next').addEventListener('click', () => goto(1));
+F('mon').innerHTML = MONTHS.map((n, i) => '<option value="' + i + '">' + n + '</option>').join('');
+F('mon').addEventListener('change', () => { view.m = +F('mon').value; render(); });
+F('year').addEventListener('change', () => { const v = parseInt(F('year').value); if (v >= 2000 && v <= 2100) view.y = v; render(); });
+F('sumac').addEventListener('change', () => { sumAc = F('sumac').value; render(); });
+F('pdf-m').addEventListener('click', () => doPdf('m')); F('pdf-y').addEventListener('click', () => doPdf('y'));
+F('tot').addEventListener('input', e => {
+  const el = e.target; if (!el.dataset.ac) return;
+  const v = pHM(el.value); el.setAttribute('aria-invalid', Number.isNaN(v) ? 'true' : 'false');
+  if (Number.isNaN(v)) return;
+  if (v > 0) S.prior[el.dataset.ac] = v; else delete S.prior[el.dataset.ac];
+  save();
+});
+F('tot').addEventListener('change', e => { if (e.target.dataset.ac && !Number.isNaN(pHM(e.target.value))) render(); });
+const splitList = s => Array.from(new Set(String(s).split(/[;\n]/).map(x => x.trim()).filter(Boolean)));
+F('aclist').addEventListener('change', () => { const l = splitList(F('aclist').value); if (l.length) { S.ac = l; save(); } F('aclist').value = S.ac.join('; '); fillTypes(); render(); check(); });
+F('exlist').addEventListener('change', () => { S.ex = splitList(F('exlist').value); save(); F('exlist').value = S.ex.join('; '); fillTypes(); });
+F('exp').addEventListener('click', async () => {
+  const st = F('st-s');
+  try {
+    const bytes = new TextEncoder().encode(JSON.stringify(Object.assign({ app: 'ishr-log' }, S), null, 1));
+    const res = await deliver('oblik-nalotu-kopiya.json', bytes, 'application/json');
+    if (res !== 'cancelled') { try { localStorage.setItem(BK, String(Date.now())); } catch (e2) {} updBk(); }
+    st.textContent = res === 'cancelled' ? '' : 'Копію збережено.';
+  } catch (e) { st.textContent = e && e.code === 'unavailable' ? 'Збереження файлів недоступне в цьому вікні. Відкрийте сторінку в браузері.' : 'Не вдалося зберегти: ' + (e && e.message ? e.message : e); }
+});
+F('file').addEventListener('change', async e => {
+  const st = F('st-s'), file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try {
+    const j = JSON.parse(await file.text());
+    if (!j || !Array.isArray(j.flights)) throw new Error('Це не файл копії обліку нальоту.');
+    const o = norm(j), have = new Set(S.flights.map(f => f.id));
+    const add = o.flights.filter(f => !have.has(f.id));
+    S.flights = S.flights.concat(add);
+    o.ac.forEach(x => { if (!S.ac.includes(x)) S.ac.push(x); }); o.ex.forEach(x => { if (!S.ex.includes(x)) S.ex.push(x); });
+    Object.keys(o.prior).forEach(k => { S.prior[k] = o.prior[k]; });
+    save(); fillTypes(); F('aclist').value = S.ac.join('; '); F('exlist').value = S.ex.join('; ');
+    if (add.length) { const last = add.slice().sort(sorter).pop(); view.y = +last.date.slice(0, 4); view.m = +last.date.slice(5, 7) - 1; }
+    render();
+    st.textContent = 'Завантажено. Нових записів: ' + add.length + '.';
+  } catch (err) { st.textContent = 'Не вдалося завантажити: ' + (err && err.message ? err.message : err); }
+});
+
+F('date').value = p2(now.getDate()) + '.' + p2(now.getMonth() + 1) + '.' + now.getFullYear();
+fillTypes(); F('aclist').value = S.ac.join('; '); F('exlist').value = S.ex.join('; ');
+render(); check(); updBk();
+})();
 
 /* ---------- Політ по колу ---------- */
 (function () {
@@ -1159,7 +2592,10 @@ function calcCircle(p) {
     ['3р → 4р', 270, p.vz, p.s4],
     ['4р → посадка', 0, p.vg, p.s5]
   ];
-  const stages = defs.map(([name, off, v, s]) => {
+  const Rt = [p.r14, p.r23, p.r23, p.r14], tan = p.useR ? [[0, Rt[0]], [Rt[0], Rt[1]], [Rt[1], Rt[2]], [Rt[2], Rt[3]], [Rt[3], 0]] : defs.map(() => [0, 0]);
+  const stages = defs.map(([name, off, v, s0], si) => {
+    const s = s0 - (tan[si][0] + tan[si][1]) / 1000;
+    if (s < 0) errors.push('Етап «' + name + '»: відстань ' + f1(s0) + ' км менша за суму радіусів розворотів на кінцях (' + f1((tan[si][0] + tan[si][1]) / 1000) + ' км).');
     const zm = norm(p.mk + dir * off);
     const uv = wrap180(dn - zm);
     const cross = uk * Math.sin(rad(uv));
@@ -1190,9 +2626,11 @@ function calcCircle(p) {
       kz: legs[i].kz
     }));
   }
-  const totalT = stages.reduce((a, s) => a + s.t, 0);
-  const totalS = stages.reduce((a, s) => a + s.s, 0);
-  return { dir, dn, uk, stages, points, errors, totalT, totalS };
+  const vt = [p.v14, p.v23, p.v23, p.v14];
+  const turns = p.useR ? [1, 2, 3, 4].map((n, i) => { const R = Rt[i], arc = Math.PI * R / 2, t = Math.round(arc / (vt[i] / 3.6)); return { n, R, v: vt[i], arc, t }; }) : [];
+  const totalT = stages.reduce((a, s) => a + s.t, 0) + turns.reduce((a, t) => a + t.t, 0);
+  const totalS = stages.reduce((a, s) => a + s.s, 0) + turns.reduce((a, t) => a + t.arc / 1000, 0);
+  return { dir, dn, uk, stages, turns, points, errors, totalT, totalS, useR: p.useR };
 }
 /*END CIRCLE*/
 
@@ -1208,7 +2646,8 @@ function read() {
     mk: num('c-mk'), dir: document.querySelector('input[name="cdir"]:checked').value,
     vg: num('c-vg'), vz: num('c-vz'), dm: num('c-dm'), u: num('c-u'),
     s1: num('c-s1'), s2: num('c-s2'), s3: num('c-s3'), s4: num('c-s4'), s5: num('c-s5'),
-    method: $('c-method').value
+    method: $('c-method').value,
+    useR: $('c-rm').value === 'yes', r14: num('c-r14'), r23: num('c-r23'), v14: num('c-w14'), v23: num('c-w23')
   };
 }
 
@@ -1279,7 +2718,7 @@ function render() {
   const issues = checksCircle();
   if (issues.some(i => i.block)) {
     last = null; paint('circle', issues);
-    out.innerHTML = '<div class="errbox"><strong>Розрахунок неможливий</strong><ul><li>Виправте поля, позначені червоним. Деталі — у списку зверху.</li></ul></div>';
+    out.innerHTML = '<div class="panel">' + blockMsg(issues) + '</div>';
     return;
   }
   const r = calcCircle(p);
@@ -1298,12 +2737,13 @@ function render() {
   out.innerHTML =
     '<div class="panel summary">' +
       '<div><div class="k">Час кола</div><div class="big">' + fmtT(r.totalT) + '</div><div class="sub">хвилини : секунди</div></div>' +
-      '<div><div class="k">Довжина кола</div><div class="mid">' + f1(r.totalS) + ' км</div><div class="sub">сума п’яти ділянок</div></div>' +
+      '<div><div class="k">Довжина кола</div><div class="mid">' + f1(r.totalS) + ' км</div><div class="sub">' + (r.useR ? 'прямі ділянки та дуги розворотів' : 'сума п’яти ділянок') + '</div></div>' +
       '<div><div class="k">Навігаційний вітер</div><div class="mid">' + pad3(r.dn) + '° · ' + f1(r.uk) + ' км/год</div><div class="sub">δн = δм ± 180°</div></div>' +
     '</div>' +
     '<div class="panel diagram"><h2>Схема кола</h2>' + drawCircle(r, p) + '<p class="note">Штрихові лінії показують пеленги з БПРМ. МПР і ККР підписані біля розворотів і траверза.</p></div>' +
     '<div class="panel"><h2>Етапи польоту</h2><div class="scroll"><table><thead><tr><th>Етап</th><th>ЗМШК</th><th>КЗ</th><th>МК</th><th>V</th><th>W</th><th>S, км</th><th>t, хв:с</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p class="note">V і W у км/год. МК = ЗМШК − КЗ. t = S / W.</p></div>' +
+    '<p class="note">V і W у км/год. МК = ЗМШК − КЗ. t = S / W' + (r.useR ? '; S — пряма частина ділянки (відстань між точками розворотів мінус радіуси на кінцях)' : '') + '.</p></div>' +
+    (r.turns.length ? '<div class="panel"><h2>Розвороти (90°)</h2><div class="scroll"><table><thead><tr><th>Розворот</th><th>R, м</th><th>V, км/год</th><th>Дуга, м</th><th>t, хв:с</th></tr></thead><tbody>' + r.turns.map(t => '<tr><td>' + t.n + '-й</td><td>' + Math.round(t.R) + '</td><td>' + f1(t.v) + '</td><td>' + Math.round(t.arc) + '</td><td>' + fmtT(t.t) + '</td></tr>').join('') + '</tbody></table></div><p class="note">t = πR / (2V) — за швидкістю відносно повітря, від вітру не залежить.</p></div>' : '') +
     '<div class="panel"><h2>Радіопеленги на БПРМ</h2><div class="scroll"><table><thead><tr><th>Точка</th><th>МПР</th><th>ККР</th><th>МК на ділянці</th></tr></thead><tbody>' + prow + '</tbody></table></div>' +
     '<p class="note">Перевірка: МПР = МК + ККР (за модулем 360°). МПР за табл. 3, ККР за табл. 4 методики.</p></div>' +
     '<div class="panel"><div class="btns"><button type="button" id="c-copy">Копіювати результат</button><span class="sub" id="c-copied" hidden>Скопійовано</span></div><textarea id="c-txt" hidden readonly aria-label="Текст результату"></textarea></div>' +
@@ -1314,6 +2754,7 @@ function render() {
       '<li>Спрощено: <code>КЗ = 60·U·sin(УВ) / V</code>, <code>W = V + U·cos(УВ)</code></li>' +
       '<li>Точно: <code>КЗ = arcsin(U·sin(УВ) / V)</code>, <code>W = √(V² − (U·sin УВ)²) + U·cos УВ</code></li>' +
       '<li><code>МК = ЗМШК − КЗ</code>, КЗ округлюється до цілого градуса</li>' +
+      '<li>Розвороти: пряма частина ділянки = S − Rа − Rб (S між точками розворотів), дуга 90° = πR/2, <code>t = πR / (2V)</code>; R = 660 м (розв. 1, 4) і 750 м (розв. 2, 3)</li>' +
       '<li>МПР праве коло: МКпос − 150°, 90°, 60°, 15°; ліве: плюс</li>' +
       '<li>ККР праве коло: 120°, 90°, 120°, 75° + КЗ; ліве: 240°, 270°, 240°, 285° + КЗ</li>' +
     '</ul></details></div>';
@@ -1332,6 +2773,14 @@ function checksCircle() {
   rng('c-dm', 'Напрямок вітру δм', val('c-dm', 'Напрямок вітру δм'));
   const u = val('c-u', 'Швидкість вітру U', { min: 0 });
   if (u > 25) warn('c-u', 'U = ' + u + ' м/с — дуже сильний вітер. Перевірте, що це м/с, а не км/год.');
+  [['c-r14', 'R розворотів 1 і 4', 300, 1500], ['c-r23', 'R розворотів 2 і 3', 300, 1500]].forEach(([id, n, lo, hi]) => {
+    const v = val(id, n, { gt0: true });
+    if (v > 0 && (v < lo || v > hi)) warn(id, n + ' = ' + v + ' м — незвично (у схемі 660 і 750 м). Перевірте, що це метри.');
+  });
+  [['c-w14', 'V на розворотах 1 і 4'], ['c-w23', 'V на розворотах 2 і 3']].forEach(([id, n]) => {
+    const v = val(id, n, { gt0: true });
+    if (v > 0 && (v < 40 || v > 350)) warn(id, n + ' = ' + v + ' км/год — незвично. Перевірте, що це км/год.');
+  });
   ['Зліт → 1р', '1р → 2р', '2р → 3р', '3р → 4р', '4р → посадка'].forEach((n, i) => {
     const id = 'c-s' + (i + 1), v = val(id, 'Ділянка «' + n + '»', { min: 0 });
     if (v === 0) warn(id, 'Ділянка «' + n + '»: 0 км — нульова довжина, час буде 0.');
@@ -1346,6 +2795,7 @@ function resultText() {
   L.push((r.dir === 1 ? 'Праве' : 'Ліве') + ' коло, МКпос ' + pad3(p.mk) + '°, вітер δм ' + pad3(p.dm) + '° / ' + p.u + ' м/с (δн ' + pad3(r.dn) + '°)');
   r.stages.forEach(s => L.push(s.name + ': ЗМШК ' + pad3(s.zm) + '°, КЗ ' + sgn(s.kz) + ', МК ' + pad3(s.mk) + '°, W ' + f1(s.w) + ' км/год, t ' + fmtT(s.t)));
   r.points.forEach(q => L.push(q.name + ': МПР ' + pad3(q.mpr) + '°, ККР ' + pad3(q.kkr) + '°'));
+  r.turns.forEach(t => L.push(t.n + '-й розворот: R ' + Math.round(t.R) + ' м, V ' + f1(t.v) + ' км/год, t ' + fmtT(t.t)));
   L.push('Загальний час кола: ' + fmtT(r.totalT) + ', довжина ' + f1(r.totalS) + ' км');
   return L.join('\n');
 }
@@ -1368,6 +2818,7 @@ $('c-f').addEventListener('submit', e => e.preventDefault());
 render();
 
 })();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 
 </body></html>
