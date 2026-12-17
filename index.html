@@ -587,6 +587,8 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
         <p class="note">Назви і відстані взято з вашого прикладу, змініть їх на свій маршрут. Перший рубіж — аеродром вильоту, останній — посадка. Hрел — висота рельєфу (чорна лінія), HмБ — мінімально безпечна висота польоту (червона). За ними будується графік на сторінці та в PDF у сітці «Н, м».</p>
         <div class="ptshead"><span></span><span>Рубіж</span><span>S, км</span><span>Hрел, м</span><span style="color:var(--red)">HмБ, м</span><span></span></div>
         <div class="pt" id="takeoff"><span class="no" aria-hidden="true">↑</span><span class="nm takelbl">Зліт — початкова висота</span><span class="sk"></span><input type="text" class="to" id="to-h" inputmode="decimal" placeholder="Hрел" aria-label="Зліт: Hрел, м"><input type="text" class="to" id="to-m" style="color:var(--red)" inputmode="decimal" placeholder="HмБ" aria-label="Зліт: HмБ, м"><span></span></div>
+        <div class="btns"><label class="filebtn">Завантажити маршрут з файлу (KML, FPL, GPX)<input type="file" accept=".kml,.fpl,.gpx,.xml,application/vnd.google-earth.kml+xml,application/gpx+xml,text/xml" id="rt-file"></label><span class="note" id="rt-st" aria-live="polite"></span></div>
+        <p class="note">Файл із Guru Maps (KML), ForeFlight (FPL, GPX): назви точок, відстані між ними й висоти (якщо вони є у файлі) підставляться в таблицю нижче. Відстані — по прямих між точками.</p>
         <div id="pts"></div>
         <label class="fld"><span class="lbl">Вставити назви рубежів списком (кожна з нового рядка або через «;»)</span><textarea id="npaste" rows="3" class="txt" placeholder="Бережці&#10;Височьк&#10;Кладнів"></textarea></label>
         <div class="btns"><button type="button" id="applyn">Застосувати назви</button></div>
@@ -878,7 +880,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
 </main>
 
 <script>
-const APP_VERSION = '3.8 · 03.12.2026';
+const APP_VERSION = '3.9 · 17.12.2026';
 document.addEventListener('input', e => { const t = e.target; if (t && t.tagName === 'INPUT') t.dataset.touched = '1'; }, true);
 /*CALC*/
 const fm = n => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−');
@@ -1426,6 +1428,55 @@ function fillNames(list, from) {
   });
   renderPts(); renderFuel();
 }
+/* route import: KML (Guru Maps routePoint / Placemark Point), FPL (Garmin), GPX */
+function geoKm(a, b) {
+  const R = 6371.0088, r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lon - a.lon) * r;
+  const h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function parseRouteFile(text) {
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('Файл не схожий на KML, FPL або GPX.');
+  const all = n => Array.from(doc.getElementsByTagNameNS('*', n));
+  const kid = (el, n) => { const c = Array.from(el.getElementsByTagNameNS('*', n))[0]; return c ? c.textContent.trim() : ''; };
+  const P = [], root = doc.documentElement.localName.toLowerCase();
+  let name = '';
+  if (root === 'flight-plan') {
+    const wp = {}; all('waypoint').forEach(w => { wp[kid(w, 'identifier')] = { lat: +kid(w, 'lat'), lon: +kid(w, 'lon'), alt: kid(w, 'altitude-ft') === '' ? NaN : +kid(w, 'altitude-ft') * 0.3048 }; });
+    all('route-point').forEach(r => { const id = kid(r, 'waypoint-identifier'), w = wp[id]; if (w) P.push({ name: id, lat: w.lat, lon: w.lon, alt: w.alt }); });
+    name = kid(doc.documentElement, 'route-name');
+  } else if (root === 'gpx') {
+    let src = all('rtept'); if (!src.length) src = all('wpt');
+    src.forEach(w => { const e = kid(w, 'ele'); P.push({ name: kid(w, 'name'), lat: +w.getAttribute('lat'), lon: +w.getAttribute('lon'), alt: e === '' ? NaN : +e }); });
+    name = (all('rte')[0] && kid(all('rte')[0], 'name')) || '';
+  } else if (root === 'kml') {
+    const tr = [];
+    all('coordinates').forEach(c => c.textContent.trim().split(/\s+/).forEach(t => { const [lo, la, al] = t.split(',').map(Number); if (Number.isFinite(lo) && Number.isFinite(la)) tr.push({ lat: la, lon: lo, alt: Number.isFinite(al) ? al : NaN }); }));
+    all('coord').forEach(c => { const [lo, la, al] = c.textContent.trim().split(/\s+/).map(Number); if (Number.isFinite(lo) && Number.isFinite(la)) tr.push({ lat: la, lon: lo, alt: Number.isFinite(al) ? al : NaN }); });
+    const nearAlt = p => { let best = null, bd = Infinity; tr.forEach(t => { if (!Number.isFinite(t.alt)) return; const d = (t.lat - p.lat) ** 2 + ((t.lon - p.lon) * Math.cos(p.lat * Math.PI / 180)) ** 2; if (d < bd) { bd = d; best = t; } }); return best && bd < 4e-6 ? best.alt : NaN; };
+    all('routePoint').forEach(r => { const p = { name: kid(r, 'name'), lat: +r.getAttribute('lat'), lon: +r.getAttribute('lon') }; p.alt = nearAlt(p); P.push(p); });
+    if (!P.length) all('Placemark').forEach(pm => { const c = Array.from(pm.getElementsByTagNameNS('*', 'Point'))[0]; if (!c) return; const [lo, la, al] = kid(c, 'coordinates').split(',').map(Number); P.push({ name: kid(pm, 'name'), lat: la, lon: lo, alt: al > 0 ? al : NaN }); });
+    const pm0 = all('Placemark')[0]; name = pm0 ? kid(pm0, 'name') : '';
+    if (P.length < 2 && tr.length) throw new Error('У файлі є лише лінія маршруту без названих точок. Додайте в Guru Maps точки маршруту.');
+  } else throw new Error('Невідомий формат файлу.');
+  const R = P.filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lon));
+  if (R.length < 2) throw new Error('У файлі менше двох точок маршруту.');
+  return { name, pts: R };
+}
+$('rt-file').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0], st = $('rt-st'); e.target.value = '';
+  if (!f) return;
+  try {
+    if (/\.kmz$/i.test(f.name)) throw new Error('Це KMZ (архів). Збережіть маршрут як KML.');
+    const r = parseRouteFile(await f.text());
+    pts = r.pts.map((p, i) => ({ name: p.name.trim(), s: i ? Math.round(geoKm(r.pts[i - 1], p) * 10) / 10 : NaN, h: Number.isFinite(p.alt) ? Math.round(p.alt) : NaN, m: NaN }));
+    $('to-h').value = Number.isFinite(pts[0].h) ? String(pts[0].h) : ''; $('to-m').value = '';
+    if (r.name && $('fu-route')) $('fu-route').value = r.name.trim();
+    renderPts(); renderFuel();
+    const tot = pts.reduce((a, p) => a + (Number.isFinite(p.s) ? p.s : 0), 0), nh = pts.filter(p => Number.isFinite(p.h)).length;
+    st.textContent = 'Завантажено точок: ' + pts.length + ', довжина ' + String(Math.round(tot * 10) / 10).replace('.', ',') + ' км' + (nh ? ', Hрел є для ' + nh + ' точок (з карти, наближено — перевірте)' : ', висот у файлі немає');
+  } catch (err) { st.textContent = 'Помилка: ' + (err && err.message || err); }
+});
 const splitNames = t => t.split(/[\n;]+/).map(x => x.trim()).filter(Boolean);
 $('pts').addEventListener('paste', e => {
   const t = e.target;
