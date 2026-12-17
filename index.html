@@ -587,7 +587,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
         <p class="note">Назви і відстані взято з вашого прикладу, змініть їх на свій маршрут. Перший рубіж — аеродром вильоту, останній — посадка. Hрел — висота рельєфу (чорна лінія), HмБ — мінімально безпечна висота польоту (червона). За ними будується графік на сторінці та в PDF у сітці «Н, м».</p>
         <div class="ptshead"><span></span><span>Рубіж</span><span>S, км</span><span>Hрел, м</span><span style="color:var(--red)">HмБ, м</span><span></span></div>
         <div class="pt" id="takeoff"><span class="no" aria-hidden="true">↑</span><span class="nm takelbl">Зліт — початкова висота</span><span class="sk"></span><input type="text" class="to" id="to-h" inputmode="decimal" placeholder="Hрел" aria-label="Зліт: Hрел, м"><input type="text" class="to" id="to-m" style="color:var(--red)" inputmode="decimal" placeholder="HмБ" aria-label="Зліт: HмБ, м"><span></span></div>
-        <div class="btns"><label class="filebtn">Завантажити маршрут з файлу (KML, FPL, GPX)<input type="file" accept=".kml,.fpl,.gpx,.xml,application/vnd.google-earth.kml+xml,application/gpx+xml,text/xml" id="rt-file"></label><span class="note" id="rt-st" aria-live="polite"></span></div>
+        <div class="btns"><label class="filebtn">Завантажити маршрут з файлу (KML, FPL, GPX)<input type="file" id="rt-file"></label><span class="note" id="rt-st" aria-live="polite"></span></div>
         <p class="note">Файл із Guru Maps (KML), ForeFlight (FPL, GPX): назви точок, відстані між ними й висоти (якщо вони є у файлі) підставляться в таблицю нижче. Відстані — по прямих між точками.</p>
         <div id="pts"></div>
         <label class="fld"><span class="lbl">Вставити назви рубежів списком (кожна з нового рядка або через «;»)</span><textarea id="npaste" rows="3" class="txt" placeholder="Бережці&#10;Височьк&#10;Кладнів"></textarea></label>
@@ -880,7 +880,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
 </main>
 
 <script>
-const APP_VERSION = '3.9 · 17.12.2026';
+const APP_VERSION = '3.9.1 · 17.12.2026';
 document.addEventListener('input', e => { const t = e.target; if (t && t.tagName === 'INPUT') t.dataset.touched = '1'; }, true);
 /*CALC*/
 const fm = n => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−');
