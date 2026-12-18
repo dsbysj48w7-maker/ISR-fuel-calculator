@@ -599,6 +599,15 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
         <div class="btns"><button type="button" id="addpt">Додати рубіж</button><button type="button" id="resetpts">Повернути приклад</button></div>
       </fieldset>
     </form>
+    <div class="panel stack" id="np-panel">
+      <h2 style="margin:0">Штурманський план польоту (у PDF)</h2>
+      <label class="fld" style="grid-template-columns:auto 1fr;align-items:center;gap:8px"><input type="checkbox" id="np-on" checked><span>Додати сторінку «Штурманський план польоту»</span></label>
+      <label class="fld" style="grid-template-columns:auto 1fr;align-items:center;gap:8px"><input type="checkbox" id="np-memo" checked><span>Додати другу сторінку (дії при втраті орієнтування, відмові радіозв’язку, заходи безпеки)</span></label>
+      <label class="fld"><span class="lbl">Магнітне схилення δ, ° (східне +, західне −). МК = ІК − δ</span><input type="text" id="np-decl" class="nosave" inputmode="decimal" value="7"></label>
+      <div class="btns"><label class="filebtn">Додати скріншот карти<input type="file" accept="image/*" id="np-file"></label><button type="button" id="np-place">Розставити точки</button><button type="button" id="np-undo">Скасувати останню</button><button type="button" id="np-rm">Прибрати скріншот</button></div>
+      <canvas id="np-cv" hidden style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;touch-action:manipulation"></canvas>
+      <p class="note" id="np-st" aria-live="polite">Скріншот зберігається лише на час роботи сторінки й потрапляє тільки в PDF. Без скріншота, якщо маршрут завантажено з файлу, сторінка буде зі схемою за координатами.</p>
+    </div>
     <div id="rf" class="stack"></div>
     <div class="panel"><details><summary>Формули</summary><ul>
       <li>Час ділянки: <code>t = S / Vпр</code> (S в км, Vпр в км/год); витрата на ділянці: <code>Q · t</code>, де Q — витрата маршруту, кг/год.</li>
@@ -880,7 +889,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
 </main>
 
 <script>
-const APP_VERSION = '3.9.1 · 17.12.2026';
+const APP_VERSION = '3.11 · 18.12.2026';
 document.addEventListener('input', e => { const t = e.target; if (t && t.tagName === 'INPUT') t.dataset.touched = '1'; }, true);
 /*CALC*/
 const fm = n => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−');
@@ -990,7 +999,7 @@ function parseTTF(bytes) {
 
 function createPdf(fb, title) {
   const fonts = { reg: parseTTF(fb.reg), bold: parseTTF(fb.bold) };
-  const pages = [], miss = new Set();
+  const pages = [], miss = new Set(), imgs = [];
   const n2 = n => String(Math.round(n * 1000) / 1000);
   const cps = s => Array.from(String(s)).map(c => c.codePointAt(0));
   const tw = (s, size, bold) => {
@@ -999,7 +1008,7 @@ function createPdf(fb, title) {
     return w / f.upm * size * 25.4 / 72;
   };
   function addPage(W, H) {
-    const ops = [];
+    const ops = [], xo = new Set();
     const pg = {
       w: W, h: H, tw,
       text(s, x, y, size, o = {}) {
@@ -1013,10 +1022,23 @@ function createPdf(fb, title) {
         }
         const wmm = w / f.upm * size * 25.4 / 72;
         const x0 = o.align === 'c' ? x - wmm / 2 : o.align === 'r' ? x - wmm : x;
-        ops.push((o.col ? 'q ' + o.col + ' ' : '') + 'BT /' + key + ' ' + n2(size) + ' Tf ' + n2(x0 * MMPT) + ' ' + n2((H - y) * MMPT) + ' Td <' + hex + '> Tj ET' + (o.col ? ' Q' : ''));
+        const bt = 'BT /' + key + ' ' + n2(size) + ' Tf ' + n2(x0 * MMPT) + ' ' + n2((H - y) * MMPT) + ' Td <' + hex + '> Tj ET';
+        if (o.halo) ops.push('q 1 1 1 rg 1 1 1 RG ' + n2(o.halo * MMPT) + ' w 1 j 1 J 2 Tr ' + bt + ' Q');
+        ops.push((o.col ? 'q ' + o.col + ' ' : '') + bt + (o.col ? ' Q' : ''));
       },
       line(x1, y1, x2, y2, lw = 0.2, col = '0 G') {
         ops.push('q ' + col + ' ' + n2(lw * MMPT) + ' w ' + n2(x1 * MMPT) + ' ' + n2((H - y1) * MMPT) + ' m ' + n2(x2 * MMPT) + ' ' + n2((H - y2) * MMPT) + ' l S Q');
+      },
+      image(im, x, y, w, h) {
+        let k = imgs.indexOf(im); if (k < 0) { imgs.push(im); k = imgs.length - 1; }
+        xo.add(k);
+        ops.push('q ' + n2(w * MMPT) + ' 0 0 ' + n2(h * MMPT) + ' ' + n2(x * MMPT) + ' ' + n2((H - y - h) * MMPT) + ' cm /Im' + k + ' Do Q');
+      },
+      circle(cx, cy, r, o = {}) {
+        const k = 0.5523 * r, P = (a, b) => n2(a * MMPT) + ' ' + n2((H - b) * MMPT);
+        const path = P(cx + r, cy) + ' m ' + P(cx + r, cy + k) + ' ' + P(cx + k, cy + r) + ' ' + P(cx, cy + r) + ' c ' + P(cx - k, cy + r) + ' ' + P(cx - r, cy + k) + ' ' + P(cx - r, cy) + ' c ' +
+          P(cx - r, cy - k) + ' ' + P(cx - k, cy - r) + ' ' + P(cx, cy - r) + ' c ' + P(cx + k, cy - r) + ' ' + P(cx + r, cy - k) + ' ' + P(cx + r, cy) + ' c h';
+        ops.push('q ' + (o.fill ? o.fill.map(n2).join(' ') + ' rg ' : '') + (o.stroke ? o.stroke + ' ' + n2((o.lw || 0.3) * MMPT) + ' w ' : '') + path + ' ' + (o.fill && o.stroke ? 'B' : o.fill ? 'f' : 'S') + ' Q');
       },
       rect(x, y, w, h, o = {}) {
         const parts = [];
@@ -1026,7 +1048,7 @@ function createPdf(fb, title) {
         ops.push('q ' + parts.join(' ') + ' Q');
       }
     };
-    pages.push({ W, H, ops });
+    pages.push({ W, H, ops, xo });
     return pg;
   }
   function build() {
@@ -1052,9 +1074,10 @@ function createPdf(fb, title) {
       const cmb = enc.encode(cm), tu = add('<< /Length ' + cmb.length + ' >>', cmb);
       fontIds[k] = add('<< /Type /Font /Subtype /Type0 /BaseFont /' + base + ' /Encoding /Identity-H /DescendantFonts [' + cid + ' 0 R] /ToUnicode ' + tu + ' 0 R >>');
     });
+    const imgIds = imgs.map(im => add('<< /Type /XObject /Subtype /Image /Width ' + im.w + ' /Height ' + im.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>', im.bytes));
     const pageIds = pages.map(p => {
       const cs = enc.encode(p.ops.join('\n')), cid = add('<< /Length ' + cs.length + ' >>', cs);
-      return add('<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + n2(p.W * MMPT) + ' ' + n2(p.H * MMPT) + '] /Resources << /Font << /F1 ' + fontIds.reg + ' 0 R /F2 ' + fontIds.bold + ' 0 R >> >> /Contents ' + cid + ' 0 R >>');
+      return add('<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + n2(p.W * MMPT) + ' ' + n2(p.H * MMPT) + '] /Resources << /Font << /F1 ' + fontIds.reg + ' 0 R /F2 ' + fontIds.bold + ' 0 R >>' + (p.xo.size ? ' /XObject << ' + [...p.xo].map(k => '/Im' + k + ' ' + imgIds[k] + ' 0 R').join(' ') + ' >>' : '') + ' >> /Contents ' + cid + ' 0 R >>');
     });
     objs[pagesId - 1] = { head: '<< /Type /Pages /Kids [' + pageIds.map(i => i + ' 0 R').join(' ') + '] /Count ' + pageIds.length + ' >>' };
     objs[catalogId - 1] = { head: '<< /Type /Catalog /Pages ' + pagesId + ' 0 R >>' };
@@ -1105,7 +1128,153 @@ function cell(pg, x, y, w, h, s, o = {}) {
   L.lines.forEach((ln, i) => pg.text(ln, tx, first + i * 1.15 * em, L.sz, { bold, align }));
 }
 
-function buildFuelPdf(fb, r, p, meta) {
+/* штурманський план польоту */
+const PLAN_MEMO = [
+  { t: 'ВТРАТА ОРІЄНТУВАННЯ', col: 0, items: [
+    'подати сигнал «ЛИХО», передати по радіо сигнал «ПОЛЮС», доповісти органу УПР про втрату орієнтування, залишок палива та умови польоту;',
+    'за наявності прийомовідповідача ВОРЛ встановити код 7700;',
+    'з дозволу УПР зайняти найвигіднішу висоту для виявлення ПС наземними радіотехнічними засобами та економної витрати палива;',
+    'застосувати найбільш ефективний у цих умовах спосіб відновлення орієнтування, узгоджуючи дії з органом УПР;',
+    'перевірити координати місця ПС за останніми достовірними показниками ПНК, записи фактичного режиму польоту (курс, швидкість, час польоту) від останнього визначення місця на карті та навігаційні розрахунки; установчі дані ПНК і працездатність курсових приладів;',
+    'зниження нижче мінімальної висоти прольоту перешкод ЗАБОРОНЯЄТЬСЯ;',
+    'поблизу державного кордону негайно взяти курс від кордону вглиб території України; у прикордонній смузі виконувати маневри для відновлення орієнтування ЗАБОРОНЯЄТЬСЯ;',
+    'якщо орієнтування не відновлено, не допускаючи повного витрачання палива, виконати посадку на будь-якому аеродромі або вибраному з повітря майданчику до настання темряви; якщо посадка неможлива або екіпаж не впевнений у її безпеці — покинути ПС, завчасно доповівши органу УПР.'] },
+  { t: 'НЕЗАКОННЕ ВТРУЧАННЯ', col: 0, items: [
+    'подати сигнал «ЛИХО»; за наявності ВОРЛ встановити код 7500;',
+    'будь-якими способами повідомити орган УПР про напад (позивний, місцезнаходження, висоту, курс польоту) та про відхилення від завдання;',
+    'якщо повідомити неможливо — продовжувати політ на заданому курсі та висоті до появи нагоди повідомити орган УПР.'] },
+  { t: 'ВТРАТА РАДІОЗВ’ЯЗКУ (5 хв без відповіді на всіх каналах)', col: 1, items: [
+    'подати сигнал «ЛИХО»; періодично позначати ПС кнопкою «ЗНАК»; за наявності ВОРЛ встановити код 7600;',
+    'вживати заходів до відновлення зв’язку безпосередньо або через інші ПС, за потреби — на аварійній частоті 121,5 МГц; для прийому команд використовувати АРК (апаратуру приладового наведення);',
+    'продовжувати передачу доповідей про своє місцезнаходження, дії, умови польоту;',
+    'не вдалося відновити — припинити виконання польоту та здійснити посадку на аеродромі вильоту (призначення) або найближчому;',
+    'після зльоту — політ за схемою зі збірника АНІ, а за її відсутності — двома розворотами на 180° і посадка на аеродромі вильоту;',
+    'на маршруті — повернення на аеродром вильоту згідно з планом польоту; нижче АВП — політ на висоті, встановленій раніше органом УПР;',
+    'за ПВП — уникати складних метеоумов, виконувати політ на заданій висоті; під хмарами у хмари не входити; якщо продовжити неможливо — на запасний аеродром, повідомивши про прибуття доступними засобами, не чекаючи підтвердження;',
+    'за ППП — оцінити можливість переходу на ПВП і прийняти рішення (аеродром призначення, запасний чи вильоту); ретельно дотримуватися висоти, режиму і профілю польоту;',
+    'вночі — позначати ПС періодичним вмиканням посадкових фар або миганням аеронавігаційних вогнів; на четвертому розвороті чи після прольоту ДПРМ позначити ПС і запитати посадку миганням вогнів (фар) або пуском білої ракети.'] },
+  { t: 'ВТРАТА СТІЙКОСТІ, КЕРОВАНОСТІ; ПОГІРШЕННЯ СТАНУ ЗДОРОВ’Я ЕКІПАЖУ', col: 1, items: [
+    'діяти відповідно до вимог КЛЕ ПС, за можливості подати сигнал «ЛИХО» і встановити код 7700; у ситуації, не передбаченій КЛЕ, діяти за обставинами, використовуючи досвід і можливості кожного члена екіпажу;',
+    'раптове погіршення стану здоров’я командира екіпажу або його поранення — політ припиняється, посадка на запасному або найближчому придатному аеродромі (ЗПМ); якщо неможливо — покинути ПС; обов’язки командира виконує другий льотчик (пілот).'] },
+  { t: 'ЗАХОДИ БЕЗПЕКИ ПРИ ВИКОНАННІ ПЕРЕВЕЗЕНЬ ВІЙСЬК, БОЙОВОЇ ТЕХНІКИ ТА ВАНТАЖІВ', col: 2, items: [
+    'знати і суворо виконувати вимоги керівних документів, що регламентують виконання повітряних перевезень;',
+    'визначити максимально припустиму злітну і посадочну вагу літака в залежності від конкретних умов;',
+    'постійно знати місцезнаходження ЛА, контролювати витрату пального по рубежах, через кожні 20–30 хв звіряти показники курсових приладів;',
+    'при прольоті рубежу повернення дозволяється продовжувати політ до аеродрому призначення, якщо прогнозована погода на момент прильоту відповідає фактичному мінімуму екіпажу, а залишок пального не менше розрахованого для відходу на запасний аеродром;',
+    'знати і суворо витримувати маршрут, профіль і режим польоту.'] },
+  { t: 'КАТЕГОРИЧНО ЗАБОРОНЯЄТЬСЯ:', col: 2, items: [
+    'перевищувати максимально допустиму злітну і посадочну вагу ЛА;',
+    'перевозити пасажирів і вантажі, не передбачені завданням;',
+    'зліт з незашвартованим вантажем;',
+    'виліт без розрахунку центрування для зльоту і посадки, без документації відправника на пасажирів і вантаж;',
+    'виліт у випадку зміни завдання без підтвердження зміни на КП та допідготовку екіпажу.'] }
+];
+function wrapTxt(pg, s, w, size, bold) {
+  const out = []; let cur = '';
+  s.split(' ').forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (cur && pg.tw(t, size, bold) > w) { out.push(cur); cur = wd; } else cur = t; });
+  if (cur) out.push(cur); return out;
+}
+function buildMemoPage(pdf) {
+  const pg = pdf.addPage(297, 210), RED = '0.72 0.1 0.2 rg';
+  pg.rect(6, 6, 285, 198, { stroke: true, lw: 0.6 });
+  const run = (sz, draw) => {
+    const lh = sz * 0.3528 * 1.22, ind = 3.2, gapS = 2.6;
+    const block = (sec, x, w, y) => {
+      wrapTxt(pg, sec.t, w, sz + 0.6, true).forEach(l => { if (draw) pg.text(l, x + w / 2, y, sz + 0.6, { bold: true, align: 'c', col: RED }); y += lh + 0.4; });
+      y += 0.8;
+      sec.items.forEach(it => {
+        wrapTxt(pg, it, w - ind, sz, false).forEach((l, k) => { if (draw) { if (!k) pg.text('–', x + 0.5, y, sz); pg.text(l, x + ind, y, sz); } y += lh; });
+        y += 0.5;
+      });
+      return y;
+    };
+    const top = 14, cw = 135, xl = 10, xr = 152;
+    let yl = top, yr = top;
+    PLAN_MEMO.filter(m => m.col === 0).forEach(m => { yl = block(m, xl, cw, yl) + gapS; });
+    PLAN_MEMO.filter(m => m.col === 1).forEach(m => { yr = block(m, xr, cw, yr) + gapS; });
+    let y = Math.max(yl, yr);
+    PLAN_MEMO.filter(m => m.col === 2).forEach(m => { y = block(m, 20, 257, y) + gapS; });
+    return y;
+  };
+  let sz = 11.5; while (sz > 6.5 && run(sz, false) > 200) sz -= 0.2;
+  run(sz, true);
+}
+const bearingDeg = (a, b) => {
+  const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lon - a.lon) * r;
+  return (Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / r + 360) % 360;
+};
+function buildPlanPage(pdf, r, p, meta, plan) {
+  const pg = pdf.addPage(297, 210), RED = '0.78 0.06 0.06 rg', REDS = '0.78 0.06 0.06 RG';
+  pg.rect(6, 6, 285, 198, { stroke: true, lw: 0.6 });
+  pg.text('ШТУРМАНСЬКИЙ ПЛАН ПОЛЬОТУ', 148.5, 14, 15, { bold: true, align: 'c', col: RED });
+  const hd = [meta.date, meta.type, meta.route].filter(Boolean).join('   ·   ');
+  if (hd) pg.text(hd, 148.5, 19.6, 8.5, { align: 'c' });
+  const BX = 10, BY = 22.5, BW = 277, BH = 170, P = plan.pts, n = P.length;
+  const hasXY = plan.img && plan.pos && plan.pos.length === n;
+  let xy = null, box = { x: BX, y: BY, w: BW, h: BH };
+  if (plan.img) {
+    const sc = Math.min(BW / plan.img.w, BH / plan.img.h), w = plan.img.w * sc, h = plan.img.h * sc;
+    box = { x: BX + (BW - w) / 2, y: BY + (BH - h) / 2, w, h };
+    pg.image(plan.img, box.x, box.y, w, h); pg.rect(box.x, box.y, w, h, { stroke: true, lw: 0.2 });
+    if (hasXY) xy = plan.pos.map(q => [box.x + q.x * w, box.y + q.y * h]);
+  } else if (plan.geo) {
+    pg.rect(BX, BY, BW, BH, { fill: [0.965, 0.965, 0.965], stroke: true, lw: 0.2 });
+    const la0 = P.reduce((a, q) => a + q.lat, 0) / n, kx = Math.cos(la0 * Math.PI / 180) * 111.32, ky = 110.57;
+    const raw = P.map(q => [q.lon * kx, -q.lat * ky]);
+    const xs = raw.map(a => a[0]), ys = raw.map(a => a[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const pad = 22, sc = Math.min((BW - 2 * pad) / Math.max(x1 - x0, 0.01), (BH - 2 * pad) / Math.max(y1 - y0, 0.01));
+    const ox = BX + (BW - (x1 - x0) * sc) / 2, oy = BY + (BH - (y1 - y0) * sc) / 2;
+    xy = raw.map(a => [ox + (a[0] - x0) * sc, oy + (a[1] - y0) * sc]);
+    const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(v => v * sc >= 25) || 500;
+    pg.line(BX + 8, BY + BH - 8, BX + 8 + nice * sc, BY + BH - 8, 0.5);
+    pg.line(BX + 8, BY + BH - 9.5, BX + 8, BY + BH - 6.5, 0.5); pg.line(BX + 8 + nice * sc, BY + BH - 9.5, BX + 8 + nice * sc, BY + BH - 6.5, 0.5);
+    pg.text(nice + ' км', BX + 8 + nice * sc / 2, BY + BH - 10, 7, { align: 'c' });
+    pg.line(BX + BW - 10, BY + 16, BX + BW - 10, BY + 6, 0.6); pg.line(BX + BW - 10, BY + 6, BX + BW - 11.6, BY + 9.5, 0.6); pg.line(BX + BW - 10, BY + 6, BX + BW - 8.4, BY + 9.5, 0.6);
+    pg.text('Пн', BX + BW - 10, BY + 21, 8, { bold: true, align: 'c' });
+  }
+  if (xy) {
+    const rows = r.rows, occ = [], segs = [];
+    for (let i = 1; i < n; i++) segs.push([xy[i - 1], xy[i]]);
+    for (let i = 1; i < n; i++) { pg.line(xy[i - 1][0], xy[i - 1][1], xy[i][0], xy[i][1], 1.5, '1 G'); pg.line(xy[i - 1][0], xy[i - 1][1], xy[i][0], xy[i][1], 0.55, '0 G'); }
+    xy.forEach(q => occ.push([q[0] - 2.6, q[1] - 2.6, q[0] + 2.6, q[1] + 2.6]));
+    const inter = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    const segHit = rc => { let c = 0; segs.forEach(([a, b]) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(2, Math.ceil(L / 0.8)); for (let k = 0; k <= m; k++) { const x = a[0] + (b[0] - a[0]) * k / m, y = a[1] + (b[1] - a[1]) * k / m; if (x > rc[0] && x < rc[2] && y > rc[1] && y < rc[3]) c++; } }); return c; };
+    const outside = rc => Math.max(0, box.x - rc[0]) + Math.max(0, rc[2] - (box.x + box.w)) + Math.max(0, box.y - rc[1]) + Math.max(0, rc[3] - (box.y + box.h));
+    const score = rc => { let sc = 0; occ.forEach(o => { sc += inter(rc, o) * 10; }); return sc + segHit(rc) * 3 + outside(rc) * 50; };
+    const best = cands => { let bs = Infinity, bc = null; cands.forEach(c => { const v = score(c.rc) + (c.pen || 0); if (v < bs - 1e-9) { bs = v; bc = c; } }); return bc; };
+    const names = [];
+    for (let i = 0; i < n; i++) {
+      const [x, y] = xy[i], nm = P[i].name || String(i + 1), w = pg.tw(nm, 7.5, true) + 1, h = 3.8;
+      const spots = [[2.6, -1.9], [2.2, -6.2], [2.2, 2.4], [-2.6 - w, -1.9], [-2.2 - w, -6.2], [-2.2 - w, 2.4], [-w / 2, -7.4], [-w / 2, 3.4]];
+      const c = best(spots.map(([dx, dy], k) => ({ rc: [x + dx, y + dy, x + dx + w, y + dy + h], pen: k * 0.05 })));
+      occ.push(c.rc); names.push([nm, c.rc]);
+    }
+    for (let i = 1; i < n; i++) {
+      const a = xy[i - 1], b = xy[i], rw = rows[i + 1];
+      let mc = null;
+      if (plan.geo) mc = Math.round(((bearingDeg(P[i - 1], P[i]) - plan.decl) % 360 + 360) % 360) % 360;
+      const sT = rw && rw.s != null ? nf(rw.s) : '—', tT = rw && Number.isFinite(rw.t) ? hms(rw.t, false) : '—', kT = mc == null ? '' : String(mc).padStart(3, '0') + '°';
+      const fw = Math.max(pg.tw(sT, 7.5, true), pg.tw(tT, 7.5, true)) + 1, kw = kT ? pg.tw(kT, 8.8, true) + 1.4 : 0, w = fw + kw, h = 7.4;
+      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; let nx = -dy / L, ny = dx / L;
+      const cands = [];
+      [0.5, 0.38, 0.62, 0.28, 0.72].forEach(f => [1, -1].forEach(sd => [0, 5, 10, 16].forEach(d => {
+        const off = (w / 2 * Math.abs(nx) + h / 2 * Math.abs(ny) + 0.8 + d) * sd, cx = a[0] + dx * f + nx * off, cy = a[1] + dy * f + ny * off;
+        cands.push({ rc: [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], cx, cy, pen: Math.abs(f - 0.5) * 2 + d * 0.05 + (ny * sd > 0 ? 0.4 : 0) });
+      })));
+      const c = best(cands); occ.push(c.rc);
+      const x0 = c.cx - w / 2, fx = x0 + fw / 2;
+      pg.text(sT, fx, c.cy - 1.2, 7.5, { bold: true, align: 'c', halo: 0.9 });
+      pg.line(x0 + 0.2, c.cy, x0 + fw - 0.2, c.cy, 1.1, '1 G'); pg.line(x0 + 0.2, c.cy, x0 + fw - 0.2, c.cy, 0.3, '0 G');
+      pg.text(tT, fx, c.cy + 3.2, 7.5, { bold: true, align: 'c', halo: 0.9 });
+      if (kT) pg.text(kT, x0 + fw + 0.4 + (kw - 0.4) / 2, c.cy + 1.3, 8.8, { bold: true, align: 'c', col: RED, halo: 0.9 });
+    }
+    for (let i = 0; i < n; i++) pg.circle(xy[i][0], xy[i][1], 1.9, { fill: [1, 1, 1], stroke: '0 G', lw: 0.5 });
+    names.forEach(([nm, rc]) => pg.text(nm, rc[0] + 0.5, rc[1] + 2.9, 7.5, { bold: true, halo: 0.9 }));
+  }
+  const dtxt = plan.geo ? 'МК = ІК − δ, δ = ' + (plan.decl >= 0 ? '+' : '−') + nf(Math.abs(plan.decl)) + '° (східне +). ' : '';
+  pg.text('Біля ділянки: над рискою S, км; під рискою t, хв:с' + (plan.geo ? '; праворуч червоним — МК, град. ' : '. ') + dtxt + 'V пр ' + nf(p.v) + ' км/год.' + (plan.img && !hasXY ? ' Точки на скріншоті не розставлено.' : ''), 148.5, 199, 7.5, { align: 'c' });
+}
+function buildFuelPdf(fb, r, p, meta, plan) {
   const pdf = createPdf(fb, 'Інженерно-штурманський розрахунок польоту');
   const pg = pdf.addPage(297, 210);
   const X0 = 8, X1 = 289, GX = 66;
@@ -1180,6 +1349,8 @@ function buildFuelPdf(fb, r, p, meta) {
   const dens = r.kgPerL.toFixed(3).replace('.', ',');
   pg.text('Щільність палива ' + dens + ' кг/л. Q зліт ' + nf(p.qTo) + ' кг/год, час зльоту ' + nf(p.tTo) + ' хв. Витрата за маршрутом рахується за Q = ' + nf(p.q) + ' кг/год. Значення округлені до цілих.',
     X0, ty + hh + defs.length * rhh + 5, 6.5);
+  if (plan && plan.page) buildPlanPage(pdf, r, p, meta, plan);
+  if (plan && plan.memo) buildMemoPage(pdf);
   return { bytes: pdf.build(), missing: pdf.missing() };
 }
 
@@ -1406,7 +1577,7 @@ $('pts').addEventListener('click', e => {
   if (u) {
     const i = +(u.dataset.up ?? u.dataset.down), j = u.dataset.up != null ? i - 1 : i + 1;
     if (j < 0 || j >= pts.length) return;
-    ['name', 'h', 'm'].forEach(k => { const t = pts[i][k]; pts[i][k] = pts[j][k]; pts[j][k] = t; });
+    ['name', 'h', 'm', 'lat', 'lon'].forEach(k => { const t = pts[i][k]; pts[i][k] = pts[j][k]; pts[j][k] = t; });
     renderPts(); renderFuel();
     const nb = $((u.dataset.up != null ? 'nm' : 'nm') + j); if (nb) nb.focus();
     return;
@@ -1469,13 +1640,62 @@ $('rt-file').addEventListener('change', async e => {
   try {
     if (/\.kmz$/i.test(f.name)) throw new Error('Це KMZ (архів). Збережіть маршрут як KML.');
     const r = parseRouteFile(await f.text());
-    pts = r.pts.map((p, i) => ({ name: p.name.trim(), s: i ? Math.round(geoKm(r.pts[i - 1], p) * 10) / 10 : NaN, h: Number.isFinite(p.alt) ? Math.round(p.alt) : NaN, m: NaN }));
+    pts = r.pts.map((p, i) => ({ lat: p.lat, lon: p.lon, name: p.name.trim(), s: i ? Math.round(geoKm(r.pts[i - 1], p) * 10) / 10 : NaN, h: Number.isFinite(p.alt) ? Math.round(p.alt) : NaN, m: NaN }));
     $('to-h').value = Number.isFinite(pts[0].h) ? String(pts[0].h) : ''; $('to-m').value = '';
     if (r.name && $('fu-route')) $('fu-route').value = r.name.trim();
+    NP.pos = []; NP.placing = !!NP.img; if (NP.img) { npDraw(); npMsg(); }
     renderPts(); renderFuel();
     const tot = pts.reduce((a, p) => a + (Number.isFinite(p.s) ? p.s : 0), 0), nh = pts.filter(p => Number.isFinite(p.h)).length;
     st.textContent = 'Завантажено точок: ' + pts.length + ', довжина ' + String(Math.round(tot * 10) / 10).replace('.', ',') + ' км' + (nh ? ', Hрел є для ' + nh + ' точок (з карти, наближено — перевірте)' : ', висот у файлі немає');
   } catch (err) { st.textContent = 'Помилка: ' + (err && err.message || err); }
+});
+/* штурманський план: скріншот і розстановка точок */
+const NP = { img: null, cv: null, pos: [], placing: false };
+const npGeo = () => pts.length >= 2 && pts.every(q => Number.isFinite(q.lat) && Number.isFinite(q.lon));
+const npDecl = () => { const v = parseNum($('np-decl').value); return Number.isFinite(v) ? v : 7; };
+function npMsg() {
+  const st = $('np-st');
+  if (!NP.img) return;
+  if (NP.placing) st.textContent = 'Торкніться точки ' + (NP.pos.length + 1) + ' з ' + pts.length + ' на скріншоті: «' + (pts[NP.pos.length].name || NP.pos.length + 1) + '».';
+  else if (NP.pos.length === pts.length) st.textContent = 'Точки розставлено. У PDF біля кожної ділянки буде S / t' + (npGeo() ? ' і МК' : '') + '. Щоб почати спочатку, натисніть «Розставити точки».';
+  else st.textContent = 'Точки не розставлено (' + NP.pos.length + ' з ' + pts.length + '). Натисніть «Розставити точки».';
+}
+function npDraw() {
+  const cv = $('np-cv');
+  if (!NP.cv) { cv.hidden = true; return; }
+  const sc = Math.min(1, 900 / NP.cv.width); cv.width = Math.round(NP.cv.width * sc); cv.height = Math.round(NP.cv.height * sc); cv.hidden = false;
+  const c = cv.getContext('2d'); c.drawImage(NP.cv, 0, 0, cv.width, cv.height);
+  const xy = NP.pos.map(q => [q.x * cv.width, q.y * cv.height]);
+  c.lineWidth = 3; c.strokeStyle = '#c62828';
+  c.beginPath(); xy.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke();
+  xy.forEach((q, i) => { c.beginPath(); c.arc(q[0], q[1], 9, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#000'; c.stroke(); c.fillStyle = '#000'; c.font = 'bold 12px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), q[0], q[1]); });
+}
+async function npLoad(f) {
+  const st = $('np-st');
+  try {
+    let bmp;
+    try { bmp = await createImageBitmap(f, { imageOrientation: 'from-image' }); }
+    catch (e) { bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(f); }); }
+    const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight, k = Math.min(1, 1800 / Math.max(W, H));
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+    const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85));
+    if (!blob) throw new Error('Не вдалося обробити зображення.');
+    NP.img = { bytes: new Uint8Array(await blob.arrayBuffer()), w: cv.width, h: cv.height }; NP.cv = cv; NP.pos = []; NP.placing = pts.length >= 2;
+    npDraw(); npMsg();
+  } catch (err) { st.textContent = 'Помилка: ' + (err && err.message || 'не вдалося прочитати зображення.'); }
+}
+$('np-file').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) npLoad(f); });
+$('np-place').addEventListener('click', () => { if (!NP.img) { $('np-st').textContent = 'Спершу додайте скріншот.'; return; } NP.pos = []; NP.placing = true; npDraw(); npMsg(); });
+$('np-undo').addEventListener('click', () => { if (!NP.img || !NP.pos.length) return; NP.pos.pop(); NP.placing = true; npDraw(); npMsg(); });
+$('np-rm').addEventListener('click', () => { NP.img = null; NP.cv = null; NP.pos = []; NP.placing = false; npDraw(); $('np-st').textContent = 'Скріншот прибрано.'; });
+$('np-cv').addEventListener('pointerdown', e => {
+  if (!NP.img || !NP.placing) return;
+  e.preventDefault();
+  const r = e.currentTarget.getBoundingClientRect();
+  NP.pos.push({ x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) });
+  if (NP.pos.length >= pts.length) NP.placing = false;
+  npDraw(); npMsg();
 });
 const splitNames = t => t.split(/[\n;]+/).map(x => x.trim()).filter(Boolean);
 $('pts').addEventListener('paste', e => {
@@ -1653,9 +1873,16 @@ async function exportPdf(kind) {
   try {
     const fb = await loadFonts(), pre = kind === 'fuel' ? 'fu' : 'mo';
     const meta = { date: $(pre + '-date').value.trim(), type: $(pre + '-type').value.trim(), route: $(pre + '-route').value.trim() };
-    const out = kind === 'fuel' ? buildFuelPdf(fb, src.r, src.p, meta) : buildMocPdf(fb, src.a, src.n, src.p, meta);
+    let plan = null;
+    if (kind === 'fuel' && ($('np-on').checked || $('np-memo').checked)) {
+      const geo = npGeo(), hasImg = !!NP.img, wantPage = $('np-on').checked;
+      plan = { page: wantPage && (hasImg || geo), memo: $('np-memo').checked, img: NP.img, pos: NP.pos, geo, pts: pts.map(q => ({ name: q.name, lat: q.lat, lon: q.lon })), decl: npDecl() };
+      if (wantPage && !plan.page) st.textContent = 'Сторінку плану не додано: немає ні скріншота, ні координат точок (завантажте маршрут з файлу).';
+    }
+    const out = kind === 'fuel' ? buildFuelPdf(fb, src.r, src.p, meta, plan) : buildMocPdf(fb, src.a, src.n, src.p, meta);
     const res = await deliver(kind === 'fuel' ? 'palyvo-rozrahunok.pdf' : 'bezpechna-vysota.pdf', out.bytes, 'application/pdf');
-    st.textContent = res === 'cancelled' ? '' : 'Збережено.';
+    if (res !== 'cancelled') st.textContent = 'Збережено.' + (kind === 'fuel' && NP.img && NP.pos.length !== pts.length ? ' Точки на скріншоті не розставлено, підписів на ньому немає.' : '');
+    else st.textContent = '';
   } catch (e) {
     st.textContent = e && e.code === 'unavailable' ? 'Збереження файлів недоступне в цьому вікні. Відкрийте сторінку в браузері.' : e && e.code === 'host_unavailable' ? 'Цей застосунок не вміє зберігати файли. Відкрийте сторінку в браузері.' : 'Не вдалося створити PDF.';
   } finally { btn.disabled = false; }
@@ -2118,7 +2345,7 @@ function snapshot(scope) {
     else if (el.id) v[el.id] = el.value;
   });
   const d = { v, r };
-  if (scope === 'fuel') d.pts = pts.map(x => ({ name: x.name, s: Number.isFinite(x.s) ? x.s : null, h: Number.isFinite(x.h) ? x.h : null, m: Number.isFinite(x.m) ? x.m : null }));
+  if (scope === 'fuel') d.pts = pts.map(x => ({ lat: Number.isFinite(x.lat) ? x.lat : null, lon: Number.isFinite(x.lon) ? x.lon : null, name: x.name, s: Number.isFinite(x.s) ? x.s : null, h: Number.isFinite(x.h) ? x.h : null, m: Number.isFinite(x.m) ? x.m : null }));
   return d;
 }
 function restore(scope, d) {
@@ -2127,7 +2354,7 @@ function restore(scope, d) {
     else if (el.id && d.v && d.v[el.id] != null) { el.value = d.v[el.id]; if (el.value !== '') el.dataset.touched = '1'; else delete el.dataset.touched; }
   });
   if (scope === 'fuel' && Array.isArray(d.pts) && d.pts.length >= 2) {
-    pts = d.pts.map(x => ({ name: x.name || '', s: x.s == null ? NaN : x.s, h: x.h == null ? NaN : x.h, m: x.m == null ? NaN : x.m }));
+    pts = d.pts.map(x => ({ lat: x.lat == null ? undefined : x.lat, lon: x.lon == null ? undefined : x.lon, name: x.name || '', s: x.s == null ? NaN : x.s, h: x.h == null ? NaN : x.h, m: x.m == null ? NaN : x.m }));
     renderPts();
   }
   if (scope === 'moc') { applyTable(); if (d.v && d.v.moc != null) $('moc').value = d.v.moc; }
