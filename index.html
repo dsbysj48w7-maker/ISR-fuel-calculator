@@ -2,6 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d5f7d">
+<script>try{var __t=localStorage.getItem("ishr-theme");if(__t==="light"||__t==="dark")document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Калькулятор ІШР">
@@ -17,18 +18,18 @@
 /* Layout: tabs on top, stacked panels; two result cards side by side on wide screens. Same instrument-chart look as the circle calculator. */
 :root {
   --bg: #eef2f5; --surface: #ffffff; --soft: #e4edf3; --ink: #13232e; --muted: #58697a; --line: #d2dce4;
-  --ok: #2e7d4f; --t-circle: #1d5f7d; --t-moc: #b3541a; --t-fuel: #2c7a4b; --t-cg: #6a4c93; --t-app: #b8325a; --t-log: #8a6a00; --tc-ink: #ffffff; --hero-a: #1d5f7d; --hero-b: #123a50; --hero-ink: #ffffff; --hm1: 100%; --hm2: 55%; --hbase: #000000; --red: #c62828; --accent: #1d5f7d; --accent-ink: #ffffff; --signal: #a85a12; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --ok: #2e7d4f; --t-circle: #1d5f7d; --t-moc: #b3541a; --t-fuel: #2c7a4b; --t-cg: #6a4c93; --t-app: #b8325a; --t-log: #8a6a00; --t-more: #4a5f9a; --tc-ink: #ffffff; --hero-a: #1d5f7d; --hero-b: #123a50; --hero-ink: #ffffff; --hm1: 100%; --hm2: 55%; --hbase: #000000; --red: #c62828; --accent: #1d5f7d; --accent-ink: #ffffff; --signal: #a85a12; --bad: #b3261e; --bad-bg: #fbe9e7;
   --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
-    --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --t-cg: #b8a2e8; --t-app: #f08aa8; --t-log: #e6c75c; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
+    --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --t-cg: #b8a2e8; --t-app: #f08aa8; --t-log: #e6c75c; --t-more: #a9b9ee; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --t-cg: #b8a2e8; --t-app: #f08aa8; --t-log: #e6c75c; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
+  --ok: #6fcf97; --t-circle: #6db8d8; --t-moc: #f0a04b; --t-fuel: #6fcf97; --t-cg: #b8a2e8; --t-app: #f08aa8; --t-log: #e6c75c; --t-more: #a9b9ee; --tc-ink: #0b1a22; --hero-a: #1f5470; --hero-b: #132a38; --hero-ink: #e9f3f8; --hm1: 42%; --hm2: 16%; --hbase: #0e1a22; --red: #ff6b6b; --bg: #0e1a22; --surface: #15252f; --soft: #1b3040; --ink: #e3edf3; --muted: #92a6b4; --line: #27404f;
   --accent: #6db8d8; --accent-ink: #0b1a22; --signal: #e6a35e; --bad: #ff9d94; --bad-bg: #3a1f1e; color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -84,7 +85,7 @@ input[data-warn="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var
 .seg label { text-align: center; padding: 8px 10px; cursor: pointer; font-weight: 500; }
 .seg input:checked + label { background: var(--accent); color: var(--accent-ink); }
 .seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; }
-.tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
 .tabs button { --tc: var(--accent); position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 12px; margin: 0; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: 600 1.02rem/1.2 var(--sans); text-wrap: balance; }
 @supports (background: color-mix(in srgb, red 10%, white)) {
   .tabs button { border-color: color-mix(in srgb, var(--tc) 40%, var(--line)); background: color-mix(in srgb, var(--tc) 10%, var(--surface)); }
@@ -283,9 +284,32 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
   .tabs { gap: 3px; padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
   .tabs button { font-size: 0.6rem; padding: 8px 0; }
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+#tab-more { --tc: var(--t-more); } .hero[data-for="more"] { --tc: var(--t-more); }
+.topbar { display: flex; gap: 8px; align-items: flex-start; justify-content: flex-end; flex-wrap: wrap; }
+.topbar #theme-quick { padding: 5px 10px; font-size: 0.82rem; }
+.remban { display: grid; gap: 6px; flex: 1 1 280px; min-width: 0; }
+.rbn { padding: 8px 12px; border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 10px; background: var(--surface); font-size: 0.88rem; cursor: pointer; }
+.rbn.soon { border-left-color: var(--signal); } .rbn.over { border-left-color: var(--bad); color: var(--bad); }
+.rbx { justify-self: end; padding: 3px 10px; font-size: 0.78rem; }
+.upban { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 10px; background: var(--surface); font-size: 0.9rem; }
+.rmrow, .pfrow { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 10px; background: var(--surface); }
+.rmrow.warn { border-left-color: var(--signal); } .rmrow.over { border-left-color: var(--bad); }
+.rmrow .t, .pfrow .t { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.rmrow .t i { font: 600 1rem var(--mono); font-style: normal; white-space: nowrap; }
+.rmrow small, .pfrow small { color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
+.sbtn { display: flex; gap: 8px; flex-wrap: wrap; } .sbtn button { padding: 5px 10px; font-size: 0.82rem; }
+#p-more .list { display: grid; gap: 8px; }
+.annb { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.annh { margin: 0; font-size: 0.95rem; font-weight: 600; }
+.commrow { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: 6px; }
+button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 </style>
 
 <main class="wrap">
+  <div class="topbar"><div id="remban" class="remban" hidden></div><button type="button" id="theme-quick" aria-label="Змінити тему">◐ Авто</button></div>
+  <div class="upban" id="upban" hidden><span></span><button type="button" class="primary">Перезавантажити</button></div>
   <header class="hero" data-for="circle">
     <svg viewBox="0 0 220 120" aria-hidden="true"><rect x="12" y="14" width="196" height="92" rx="46" fill="none" stroke="currentColor" stroke-width="5"/><rect x="82" y="104" width="56" height="12" rx="3" fill="currentColor"/><path d="M110 40l10 26h-20z" fill="currentColor"/></svg>
     <div>
@@ -338,6 +362,15 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
     </div>
   </header>
 
+  <header class="hero" data-for="more" hidden>
+    <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M60 100V54a50 50 0 0 1 100 0v46l14 14H46zM96 118a14 14 0 0 0 28 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div>
+      <p class="eyebrow">Сервіс</p>
+      <h1>Ще</h1>
+      <p class="lede">Нагадування про перевірки, збережені PDF, повна резервна копія, тема й оновлення додатка.</p>
+    </div>
+  </header>
+
   <div class="tabs" role="tablist" aria-label="Розрахунок">
     <button type="button" role="tab" id="tab-circle" aria-controls="p-circle" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="6"/><path d="M12 9.5l1.6 3.5h-3.2z"/></svg><span>Коло</span></button>
     <button type="button" role="tab" id="tab-moc" aria-controls="p-moc" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5l6.5-11 4 6.5 3-4.5 5.5 9z"/></svg><span>Безпечна висота</span></button>
@@ -345,6 +378,7 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
     <button type="button" role="tab" id="tab-cg" aria-controls="p-cg" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg><span>Центрування</span></button>
     <button type="button" role="tab" id="tab-app" aria-controls="p-app" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5c8 0 13 3.5 14 10"/><path d="M13 12.5l3.5 3.5 3-4"/><path d="M3 21h18"/></svg><span>Захід</span></button>
     <button type="button" role="tab" id="tab-log" aria-controls="p-log" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M5 19a2 2 0 0 1 2-2h12"/><path d="M9 8h6M9 12h6"/></svg><span>Наліт</span></button>
+    <button type="button" role="tab" id="tab-more" aria-controls="p-more" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Ще</span></button>
   </div>
 
   <section id="p-circle" class="stack" role="tabpanel" aria-labelledby="tab-circle">
@@ -602,11 +636,55 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
     <div class="panel stack" id="np-panel">
       <h2 style="margin:0">Штурманський план польоту (у PDF)</h2>
       <label class="fld" style="grid-template-columns:auto 1fr;align-items:center;gap:8px"><input type="checkbox" id="np-on" checked><span>Додати сторінку «Штурманський план польоту»</span></label>
+      <label class="fld" style="grid-template-columns:auto 1fr;align-items:center;gap:8px"><input type="checkbox" id="np-arrows" checked><span>Стрілки напрямку на лінії маршруту</span></label>
       <label class="fld" style="grid-template-columns:auto 1fr;align-items:center;gap:8px"><input type="checkbox" id="np-memo" checked><span>Додати другу сторінку (дії при втраті орієнтування, відмові радіозв’язку, заходи безпеки)</span></label>
       <label class="fld"><span class="lbl">Магнітне схилення δ, ° (східне +, західне −). МК = ІК − δ</span><input type="text" id="np-decl" class="nosave" inputmode="decimal" value="7"></label>
-      <div class="btns"><label class="filebtn">Додати скріншот карти<input type="file" accept="image/*" id="np-file"></label><button type="button" id="np-place">Розставити точки</button><button type="button" id="np-undo">Скасувати останню</button><button type="button" id="np-rm">Прибрати скріншот</button></div>
-      <canvas id="np-cv" hidden style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;touch-action:manipulation"></canvas>
-      <p class="note" id="np-st" aria-live="polite">Скріншот зберігається лише на час роботи сторінки й потрапляє тільки в PDF. Без скріншота, якщо маршрут завантажено з файлу, сторінка буде зі схемою за координатами.</p>
+      <div class="annb">
+        <h3 class="annh">Розкладка сторінки</h3>
+        <label class="fld"><span class="lbl">Шаблон</span><select id="np-lay"><option value="A">Карта + колонка праворуч</option><option value="B">Карта зверху + ряд знизу</option><option value="D">Карта + друга сторінка з додатками</option><option value="C">Лише карта</option></select></label>
+        <div class="row"><label class="fld"><span class="lbl">Місце 1</span><select id="np-s1"><option value="">— порожньо —</option><option value="comm">План зв’язку</option><option value="notes">Примітки</option><option value="af1">Аеродром 1</option><option value="af2">Аеродром 2</option></select></label><label class="fld"><span class="lbl">Місце 2</span><select id="np-s2"><option value="">— порожньо —</option><option value="comm">План зв’язку</option><option value="notes">Примітки</option><option value="af1">Аеродром 1</option><option value="af2">Аеродром 2</option></select></label><label class="fld"><span class="lbl">Місце 3</span><select id="np-s3"><option value="">— порожньо —</option><option value="comm">План зв’язку</option><option value="notes">Примітки</option><option value="af1">Аеродром 1</option><option value="af2">Аеродром 2</option></select></label><label class="fld"><span class="lbl">Місце 4</span><select id="np-s4"><option value="">— порожньо —</option><option value="comm">План зв’язку</option><option value="notes">Примітки</option><option value="af1">Аеродром 1</option><option value="af2">Аеродром 2</option></select></label></div>
+        <div id="np-prev"></div>
+        <p class="note">Нумерація місць: у колонці зверху вниз, у ряду зліва направо, на сторінці додатків зліва направо й зверху вниз. Порожні місця не займають площі: решта розтягується. Один елемент можна поставити лише в одне місце.</p>
+      </div>
+      <div class="annb">
+        <h3 class="annh">План зв’язку</h3>
+        <div id="np-comm" class="stack" style="gap:6px"></div>
+        <div class="btns"><button type="button" id="np-commadd">+ Рядок</button></div>
+        <p class="note">Таблиця й примітки запам’ятовуються на цьому пристрої й копіюються в повну резервну копію.</p>
+      </div>
+      <div class="annb">
+        <h3 class="annh">Примітки</h3>
+        <textarea id="np-notes" class="nosave" rows="4" style="font:inherit;width:100%;box-sizing:border-box" placeholder="Додаткова інформація: запасні майданчики, обмеження, нагадування"></textarea>
+      </div>
+      <div class="annb">
+        <h3 class="annh">Скріншот маршруту</h3>
+        <div class="btns"><label class="filebtn">Додати скріншот<input type="file" accept="image/*" id="np-file"></label><button type="button" id="np-place">Розставити точки</button><button type="button" id="np-undo">Скасувати останню</button><button type="button" id="np-rm">Прибрати</button></div>
+        <div class="btns" id="np-modes" hidden><button type="button" data-m="move">Пересувати</button><button type="button" data-m="label">+ Напис</button><button type="button" data-m="pen">Лінія</button><button type="button" data-m="arrow">Стрілка</button><button type="button" data-m="rect">Рамка</button><button type="button" data-m="oval">Коло</button><button type="button" data-a="undopen">Скасувати останню фігуру</button><button type="button" data-a="delsel">Видалити напис</button><button type="button" data-m="crop">Обрізати</button><button type="button" data-a="applycrop">Застосувати обрізання</button></div>
+        <div class="row" id="np-style" hidden><label class="fld"><span class="lbl">Колір</span><select id="np-col"><option value="r">Червоний</option><option value="k">Чорний</option><option value="b">Синій</option><option value="g">Зелений</option></select></label><label class="fld"><span class="lbl">Розмір напису</span><select id="np-sz"><option value="s">Дрібний</option><option value="m" selected>Середній</option><option value="l">Великий</option></select></label></div>
+        <label class="fld" id="np-txtw" hidden><span class="lbl">Текст напису: введіть, потім «+ Напис» і торкніться місця на скріншоті. Щоб виправити, у режимі «Пересувати» торкніться напису.</span><input type="text" class="txt nosave" id="np-txt"></label>
+        <canvas id="np-cv" hidden style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;touch-action:pan-y pinch-zoom"></canvas>
+        <p class="note" id="np-st" aria-live="polite">Скріншот зберігається лише на час роботи сторінки й потрапляє тільки в PDF. Без скріншота, якщо маршрут завантажено з файлу, сторінка буде зі схемою за координатами.</p>
+      </div>
+      <div class="annb">
+        <h3 class="annh">Скріншот аеродрому 1</h3>
+        <label class="fld"><span class="lbl">Підпис над скріншотом</span><input type="text" class="txt nosave" id="np-cap1" placeholder="напр. Аеродром Х, схема руління"></label>
+        <div class="btns"><label class="filebtn">Додати скріншот<input type="file" accept="image/*" id="a1-file"></label><button type="button" id="a1-rm">Прибрати</button></div>
+        <div class="btns" id="a1-modes" hidden><button type="button" data-m="move">Пересувати</button><button type="button" data-m="label">+ Напис</button><button type="button" data-m="pen">Лінія</button><button type="button" data-m="arrow">Стрілка</button><button type="button" data-m="rect">Рамка</button><button type="button" data-m="oval">Коло</button><button type="button" data-a="undopen">Скасувати останню фігуру</button><button type="button" data-a="delsel">Видалити напис</button><button type="button" data-m="crop">Обрізати</button><button type="button" data-a="applycrop">Застосувати обрізання</button></div>
+        <div class="row" id="a1-style" hidden><label class="fld"><span class="lbl">Колір</span><select id="a1-col"><option value="r">Червоний</option><option value="k">Чорний</option><option value="b">Синій</option><option value="g">Зелений</option></select></label><label class="fld"><span class="lbl">Розмір напису</span><select id="a1-sz"><option value="s">Дрібний</option><option value="m" selected>Середній</option><option value="l">Великий</option></select></label></div>
+        <label class="fld" id="a1-txtw" hidden><span class="lbl">Текст напису: введіть, потім «+ Напис» і торкніться місця на скріншоті. Щоб виправити, у режимі «Пересувати» торкніться напису.</span><input type="text" class="txt nosave" id="a1-txt"></label>
+        <canvas id="a1-cv" hidden style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;touch-action:pan-y pinch-zoom"></canvas>
+        <p class="note" id="a1-st" aria-live="polite"></p>
+      </div>
+      <div class="annb">
+        <h3 class="annh">Скріншот аеродрому 2</h3>
+        <label class="fld"><span class="lbl">Підпис над скріншотом</span><input type="text" class="txt nosave" id="np-cap2" placeholder="напр. Аеродром Х, схема руління"></label>
+        <div class="btns"><label class="filebtn">Додати скріншот<input type="file" accept="image/*" id="a2-file"></label><button type="button" id="a2-rm">Прибрати</button></div>
+        <div class="btns" id="a2-modes" hidden><button type="button" data-m="move">Пересувати</button><button type="button" data-m="label">+ Напис</button><button type="button" data-m="pen">Лінія</button><button type="button" data-m="arrow">Стрілка</button><button type="button" data-m="rect">Рамка</button><button type="button" data-m="oval">Коло</button><button type="button" data-a="undopen">Скасувати останню фігуру</button><button type="button" data-a="delsel">Видалити напис</button><button type="button" data-m="crop">Обрізати</button><button type="button" data-a="applycrop">Застосувати обрізання</button></div>
+        <div class="row" id="a2-style" hidden><label class="fld"><span class="lbl">Колір</span><select id="a2-col"><option value="r">Червоний</option><option value="k">Чорний</option><option value="b">Синій</option><option value="g">Зелений</option></select></label><label class="fld"><span class="lbl">Розмір напису</span><select id="a2-sz"><option value="s">Дрібний</option><option value="m" selected>Середній</option><option value="l">Великий</option></select></label></div>
+        <label class="fld" id="a2-txtw" hidden><span class="lbl">Текст напису: введіть, потім «+ Напис» і торкніться місця на скріншоті. Щоб виправити, у режимі «Пересувати» торкніться напису.</span><input type="text" class="txt nosave" id="a2-txt"></label>
+        <canvas id="a2-cv" hidden style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;touch-action:pan-y pinch-zoom"></canvas>
+        <p class="note" id="a2-st" aria-live="polite"></p>
+      </div>
     </div>
     <div id="rf" class="stack"></div>
     <div class="panel"><details><summary>Формули</summary><ul>
@@ -849,6 +927,20 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
       <div class="btns"><button type="button" id="lg-pdf-m">PDF місяця (журнал і підсумок)</button><span class="note" id="lg-st-m" aria-live="polite"></span></div>
     </div>
 
+    <div class="panel stack" id="lg-sp">
+      <h2 style="margin:0">Пошук польотів</h2>
+      <p class="note">За всі роки: за номером вправи (точний збіг), типом ПС, видом польоту й часом доби. Торкніться запису, щоб відкрити його для виправлення.</p>
+      <div class="row3">
+        <label class="fld"><span class="lbl">Вправа №</span><input type="text" class="txt nosave" id="lg-sx" list="lg-exdl" placeholder="напр. 251" autocomplete="off"></label>
+        <label class="fld"><span class="lbl">Тип ПС</span><select id="lg-sac"></select></label>
+        <label class="fld"><span class="lbl">Вид польоту</span><select id="lg-sk"><option value="">Усі види</option><option value="crew">У складі екіпажу</option><option value="onb">У складі екіпажу ОНБ</option><option value="ctrl">Контрольні</option></select></label>
+        <label class="fld"><span class="lbl">Час доби</span><select id="lg-sd"><option value="">День і ніч</option><option value="Д">Д — день</option><option value="Н">Н — ніч</option></select></label>
+      </div>
+      <p class="note" id="lg-ssum" aria-live="polite"></p>
+      <div class="lglist" id="lg-sres"></div>
+      <div class="btns"><button type="button" id="lg-smore" hidden>Показати ще</button><button type="button" id="lg-sclr">Скинути пошук</button></div>
+    </div>
+
     <div class="panel stack">
       <h2 style="margin:0" id="lg-ytitle"></h2>
       <p class="note">Підсумок за обраний рік і тип ПС. Прокрутіть таблицю вбік, якщо вона не вміщується.</p>
@@ -885,11 +977,58 @@ table.lgt tr.all td { font-weight: 700; background: var(--accent); color: var(--
       <li>ОНБ — лише вночі. День: екіпаж + контрольні. Ніч: екіпаж + ОНБ + контрольні. «Загальне місяць» = день + ніч.</li>
     </ul></details></div>
   </section>
+  <section id="p-more" class="stack" role="tabpanel" aria-labelledby="tab-more" hidden>
+    <div class="panel stack">
+      <h2 style="margin:0">Нагадування про перевірки й строки</h2>
+      <p class="note">Занесіть дату перевірки або строк дії (ВЛК, УМО, перевірки техніки пілотування, навігації, спеціального застосування). За вибрану кількість днів у верхній частині кожної вкладки з’явиться червоний або жовтий рядок. Щоб iPhone нагадав і тоді, коли додаток закритий, натисніть «У календар»: сигнали прийдуть о 09:00 за вибраний строк, за 7 днів, за 1 день і в день строку.</p>
+      <form id="rmf" class="stack" autocomplete="off" onsubmit="return false">
+        <fieldset>
+          <legend id="rm-legend">Нове нагадування</legend>
+          <div class="row3">
+            <label class="fld"><span class="lbl">Вид</span><select id="rm-kind"></select></label>
+            <label class="fld" id="rm-ownw" hidden><span class="lbl">Своя назва</span><input type="text" class="txt nosave" id="rm-own"></label>
+            <label class="fld"><span class="lbl">Дата перевірки / строк дії</span><input type="date" id="rm-date"></label>
+            <label class="fld"><span class="lbl">Нагадати за</span><select id="rm-lead"></select></label>
+          </div>
+          <label class="fld"><span class="lbl">Примітка (необов’язково)</span><input type="text" class="txt nosave" id="rm-note"></label>
+        </fieldset>
+        <div class="btns"><button type="button" class="primary" id="rm-add">Додати</button><button type="button" id="rm-cancel" hidden>Скасувати</button><span class="note" id="rm-st" aria-live="polite"></span></div>
+      </form>
+      <div class="list" id="rm-list"></div>
+      <div class="btns"><button type="button" id="rm-all">Усі нагадування в календар (.ics)</button></div>
+    </div>
+
+    <div class="panel stack">
+      <h2 style="margin:0">Збережені PDF</h2>
+      <p class="note">Кожен створений PDF (безпечна висота, паливо, наліт) зберігається тут автоматично. Звідси його можна знову надіслати чи зберегти у «Файли», не створюючи наново.</p>
+      <p class="note" id="pf-sum"></p>
+      <div class="list" id="pf-list"></div>
+      <div class="btns"><button type="button" id="pf-clear">Видалити всі</button><span class="note" id="pf-st" aria-live="polite"></span></div>
+    </div>
+
+    <div class="panel stack">
+      <h2 style="margin:0">Резервна копія</h2>
+      <p class="note">Один файл містить наліт, списки й попередній наліт, збережені розрахунки й маршрути, нагадування, тему і, за бажанням, PDF. Завантаження копії додає відсутнє й нічого не стирає. Дані живуть у пам’яті цього значка на головному екрані: якщо значок видалити й додати знову або очистити дані Safari, вони зникнуть. Тому зробіть копію перед будь-якими такими діями.</p>
+      <label class="fld" style="grid-auto-flow:column;justify-content:start;align-items:center;gap:8px"><input type="checkbox" id="bk-pdf" checked><span class="lbl" style="margin:0">Включити збережені PDF (файл буде більшим)</span></label>
+      <div class="btns"><button type="button" class="primary" id="bk-save">Зберегти повну копію</button><label class="filebtn">Завантажити з файлу<input type="file" accept=".json,application/json" id="bk-file"></label></div>
+      <p class="note" id="bk-last"></p>
+      <p class="note" id="bk-st" aria-live="polite"></p>
+    </div>
+
+    <div class="panel stack">
+      <h2 style="margin:0">Вигляд і оновлення</h2>
+      <label class="fld"><span class="lbl">Тема</span><select id="th-sel"><option value="auto">Авто (як на телефоні)</option><option value="light">Світла</option><option value="dark">Темна</option></select></label>
+      <p class="note" id="app-ver"></p>
+      <div class="btns"><button type="button" id="up-check">Перевірити оновлення</button><button type="button" class="primary" id="up-go" hidden>Оновити зараз</button></div>
+      <p class="note" id="up-st" aria-live="polite"></p>
+      <p class="note" id="st-info"></p>
+    </div>
+  </section>
   <p class="ver" id="ver"></p>
 </main>
 
 <script>
-const APP_VERSION = '3.11 · 18.12.2026';
+const APP_VERSION = '3.14 · 21.12.2026';
 document.addEventListener('input', e => { const t = e.target; if (t && t.tagName === 'INPUT') t.dataset.touched = '1'; }, true);
 /*CALC*/
 const fm = n => String(Math.round(n * 100) / 100).replace('.', ',').replace('-', '−');
@@ -1203,20 +1342,120 @@ const bearingDeg = (a, b) => {
   const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lon - a.lon) * r;
   return (Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / r + 360) % 360;
 };
+function planRects(layout, k) {
+  const X0 = 10, Y0 = 22.5, W0 = 277, H0 = 170, G = 3;
+  const map = { x: X0, y: Y0, w: W0, h: H0 }, rects = []; let page2 = false;
+  if (k > 0) {
+    if (layout === 'A') {
+      const cw = 84, h = (H0 - G * (k - 1)) / k; map.w = W0 - cw - G;
+      for (let i = 0; i < k; i++) rects.push({ x: X0 + map.w + G, y: Y0 + i * (h + G), w: cw, h });
+    } else if (layout === 'B') {
+      const rh = 58, w = (W0 - G * (k - 1)) / k; map.h = H0 - rh - G;
+      for (let i = 0; i < k; i++) rects.push({ x: X0 + i * (w + G), y: Y0 + map.h + G, w, h: rh });
+    } else if (layout === 'D') {
+      page2 = true;
+      const hw = (W0 - G) / 2, hh = (H0 - G) / 2;
+      if (k === 1) rects.push({ x: X0, y: Y0, w: W0, h: H0 });
+      else if (k === 2) { rects.push({ x: X0, y: Y0, w: hw, h: H0 }, { x: X0 + hw + G, y: Y0, w: hw, h: H0 }); }
+      else if (k === 3) { rects.push({ x: X0, y: Y0, w: hw, h: hh }, { x: X0 + hw + G, y: Y0, w: hw, h: hh }, { x: X0, y: Y0 + hh + G, w: W0, h: hh }); }
+      else { for (let i = 0; i < 4; i++) rects.push({ x: X0 + (i % 2) * (hw + G), y: Y0 + Math.floor(i / 2) * (hh + G), w: hw, h: hh }); }
+    }
+  }
+  return { map, rects, page2 };
+}
+const ANN_RED = '0.78 0.06 0.06 RG';
+function annLabels(pg, box, labels) {
+  const base = Math.max(7.5, Math.min(9.5, box.w * 0.045));
+  return (labels || []).filter(l => l.t).map(l => {
+    const size = base * (ASZ[l.s || 'm'] || 1), hh = size * 0.3528, w = pg.tw(l.t, size, true);
+    const x0 = Math.max(box.x + 0.5, Math.min(box.x + l.x * box.w, box.x + box.w - w - 0.5)), cy = box.y + l.y * box.h;
+    return { t: l.t, x: x0, y: cy + hh * 0.36, size, col: (ACOL[l.c || 'r'] || ACOL.r)[1] + ' rg', rc: [x0 - 0.5, cy - hh * 0.6, x0 + w + 0.5, cy + hh * 0.6] };
+  });
+}
+function annDraw(pg, box, strokes, lbl) {
+  const lw = Math.max(0.6, box.w * 0.0045);
+  (strokes || []).forEach(m => {
+    const col = '1 J 1 j ' + (ACOL[m.c || 'r'] || ACOL.r)[1] + ' RG', P = m.p.map(q => [box.x + q[0] * box.w, box.y + q[1] * box.h]);
+    const seg = (a, b) => pg.line(a[0], a[1], b[0], b[1], lw, col);
+    if (m.t === 'pen') {
+      if (P.length === 1) pg.circle(P[0][0], P[0][1], lw / 2, { fill: (ACOL[m.c || 'r'] || ACOL.r)[1].split(' ').map(Number) });
+      for (let i = 1; i < P.length; i++) seg(P[i - 1], P[i]);
+    } else if (m.t === 'arrow') {
+      const a = P[0], b = P[1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), hl = Math.max(2.4, box.w * 0.022);
+      seg(a, b); seg(b, [b[0] - hl * Math.cos(ang - 0.45), b[1] - hl * Math.sin(ang - 0.45)]); seg(b, [b[0] - hl * Math.cos(ang + 0.45), b[1] - hl * Math.sin(ang + 0.45)]);
+    } else if (m.t === 'rect') {
+      const x0 = Math.min(P[0][0], P[1][0]), x1 = Math.max(P[0][0], P[1][0]), y0 = Math.min(P[0][1], P[1][1]), y1 = Math.max(P[0][1], P[1][1]);
+      seg([x0, y0], [x1, y0]); seg([x1, y0], [x1, y1]); seg([x1, y1], [x0, y1]); seg([x0, y1], [x0, y0]);
+    } else if (m.t === 'oval') {
+      const cx = (P[0][0] + P[1][0]) / 2, cy = (P[0][1] + P[1][1]) / 2, rx = Math.abs(P[1][0] - P[0][0]) / 2, ry = Math.abs(P[1][1] - P[0][1]) / 2;
+      let prev = [cx + rx, cy]; for (let k = 1; k <= 48; k++) { const t = k / 48 * 2 * Math.PI, q = [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; seg(prev, q); prev = q; }
+    }
+  });
+  lbl.forEach(l => pg.text(l.t, l.x, l.y, l.size, { bold: true, halo: 0.9, col: l.col }));
+}
+function fitText(pg, s, size, maxW, bold) {
+  if (pg.tw(s, size, bold) <= maxW) return s;
+  let t = s; while (t.length > 1 && pg.tw(t + '…', size, bold) > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+function wrapLines(pg, text, size, maxW) {
+  const out = [];
+  String(text).split(/\n/).forEach(par => {
+    const words = par.split(/\s+/).filter(Boolean);
+    if (!words.length) { out.push(''); return; }
+    let cur = '';
+    words.forEach(w => {
+      const t = cur ? cur + ' ' + w : w;
+      if (pg.tw(t, size, false) <= maxW) cur = t;
+      else { if (cur) out.push(cur); cur = w; while (pg.tw(cur, size, false) > maxW && cur.length > 1) { let k = cur.length - 1; while (k > 1 && pg.tw(cur.slice(0, k), size, false) > maxW) k--; out.push(cur.slice(0, k)); cur = cur.slice(k); } }
+    });
+    if (cur) out.push(cur);
+  });
+  return out;
+}
+function drawSlot(pg, rc, it) {
+  const RED = '0.78 0.06 0.06 rg';
+  pg.rect(rc.x, rc.y, rc.w, rc.h, { stroke: true, lw: 0.3 });
+  pg.text(fitText(pg, it.title, 7.5, rc.w - 4, true), rc.x + 2, rc.y + 4.2, 7.5, { bold: true, col: RED });
+  const top = rc.y + 6.2, ah = rc.h - 6.2 - 1;
+  if (it.key === 'comm') {
+    const n = it.rows.length, rh = Math.min(6.5, ah / Math.max(n, 1)), size = Math.max(5, Math.min(9, rh * 1.45));
+    it.rows.forEach((r, i) => {
+      const y = top + i * rh;
+      pg.line(rc.x + 0.5, y, rc.x + rc.w - 0.5, y, 0.15, '0.6 G');
+      const f = r.f.trim(), fw = f ? pg.tw(f, size, true) : 0;
+      pg.text(fitText(pg, r.n.trim(), size, rc.w - 5 - fw - 1, false), rc.x + 2, y + rh * 0.72, size, {});
+      if (f) pg.text(f, rc.x + rc.w - 2, y + rh * 0.72, size, { bold: true, align: 'r' });
+    });
+    pg.line(rc.x + 0.5, top + n * rh, rc.x + rc.w - 0.5, top + n * rh, 0.15, '0.6 G');
+  } else if (it.key === 'notes') {
+    let size = 9, lines;
+    for (; size >= 5; size -= 0.25) { lines = wrapLines(pg, it.text, size, rc.w - 4); if (lines.length * size * 0.3528 * 1.25 <= ah) break; }
+    const lh = size * 0.3528 * 1.25;
+    lines.forEach((ln, i) => { if (top + (i + 1) * lh <= rc.y + rc.h - 0.5) pg.text(ln, rc.x + 2, top + (i + 0.85) * lh, size, {}); });
+  } else if (it.img) {
+    const sc = Math.min((rc.w - 2) / it.img.w, ah / it.img.h), w = it.img.w * sc, h = it.img.h * sc;
+    const box = { x: rc.x + (rc.w - w) / 2, y: top + (ah - h) / 2, w, h };
+    pg.image(it.img, box.x, box.y, w, h); pg.rect(box.x, box.y, w, h, { stroke: true, lw: 0.15 });
+    annDraw(pg, box, it.strokes, annLabels(pg, box, it.labels));
+  }
+}
 function buildPlanPage(pdf, r, p, meta, plan) {
   const pg = pdf.addPage(297, 210), RED = '0.78 0.06 0.06 rg', REDS = '0.78 0.06 0.06 RG';
   pg.rect(6, 6, 285, 198, { stroke: true, lw: 0.6 });
   pg.text('ШТУРМАНСЬКИЙ ПЛАН ПОЛЬОТУ', 148.5, 14, 15, { bold: true, align: 'c', col: RED });
   const hd = [meta.date, meta.type, meta.route].filter(Boolean).join('   ·   ');
   if (hd) pg.text(hd, 148.5, 19.6, 8.5, { align: 'c' });
-  const BX = 10, BY = 22.5, BW = 277, BH = 170, P = plan.pts, n = P.length;
+  const items = plan.items || [], RC = planRects(plan.layout || 'C', items.length), mapR = RC.map;
+  const BX = mapR.x, BY = mapR.y, BW = mapR.w, BH = mapR.h, P = plan.pts, n = P.length;
   const hasXY = plan.img && plan.pos && plan.pos.length === n;
-  let xy = null, box = { x: BX, y: BY, w: BW, h: BH };
+  let xy = null, box = { x: BX, y: BY, w: BW, h: BH }, lbl = [];
   if (plan.img) {
     const sc = Math.min(BW / plan.img.w, BH / plan.img.h), w = plan.img.w * sc, h = plan.img.h * sc;
     box = { x: BX + (BW - w) / 2, y: BY + (BH - h) / 2, w, h };
     pg.image(plan.img, box.x, box.y, w, h); pg.rect(box.x, box.y, w, h, { stroke: true, lw: 0.2 });
     if (hasXY) xy = plan.pos.map(q => [box.x + q.x * w, box.y + q.y * h]);
+    lbl = annLabels(pg, box, plan.labels);
   } else if (plan.geo) {
     pg.rect(BX, BY, BW, BH, { fill: [0.965, 0.965, 0.965], stroke: true, lw: 0.2 });
     const la0 = P.reduce((a, q) => a + q.lat, 0) / n, kx = Math.cos(la0 * Math.PI / 180) * 111.32, ky = 110.57;
@@ -1236,7 +1475,16 @@ function buildPlanPage(pdf, r, p, meta, plan) {
     const rows = r.rows, occ = [], segs = [];
     for (let i = 1; i < n; i++) segs.push([xy[i - 1], xy[i]]);
     for (let i = 1; i < n; i++) { pg.line(xy[i - 1][0], xy[i - 1][1], xy[i][0], xy[i][1], 1.5, '1 G'); pg.line(xy[i - 1][0], xy[i - 1][1], xy[i][0], xy[i][1], 0.55, '0 G'); }
+    if (plan.arrows) for (let i = 1; i < n; i++) {
+      const a = xy[i - 1], b = xy[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      if (L < 14) continue;
+      const ux = dx / L, uy = dy / L, nx = -uy, ny = ux, cx = a[0] + dx * 0.62, cy = a[1] + dy * 0.62, tip = [cx + ux * 1.5, cy + uy * 1.5], w1 = [cx - ux * 1.3 + nx * 1.5, cy - uy * 1.3 + ny * 1.5], w2 = [cx - ux * 1.3 - nx * 1.5, cy - uy * 1.3 - ny * 1.5];
+      pg.line(w1[0], w1[1], tip[0], tip[1], 1.5, '1 J 1 j 1 G'); pg.line(w2[0], w2[1], tip[0], tip[1], 1.5, '1 J 1 j 1 G');
+      pg.line(w1[0], w1[1], tip[0], tip[1], 0.55, '1 J 1 j 0 G'); pg.line(w2[0], w2[1], tip[0], tip[1], 0.55, '1 J 1 j 0 G');
+      occ.push([cx - 2.6, cy - 2.6, cx + 2.6, cy + 2.6]);
+    }
     xy.forEach(q => occ.push([q[0] - 2.6, q[1] - 2.6, q[0] + 2.6, q[1] + 2.6]));
+    lbl.forEach(l => occ.push(l.rc));
     const inter = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
     const segHit = rc => { let c = 0; segs.forEach(([a, b]) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(2, Math.ceil(L / 0.8)); for (let k = 0; k <= m; k++) { const x = a[0] + (b[0] - a[0]) * k / m, y = a[1] + (b[1] - a[1]) * k / m; if (x > rc[0] && x < rc[2] && y > rc[1] && y < rc[3]) c++; } }); return c; };
     const outside = rc => Math.max(0, box.x - rc[0]) + Math.max(0, rc[2] - (box.x + box.w)) + Math.max(0, box.y - rc[1]) + Math.max(0, rc[3] - (box.y + box.h));
@@ -1271,8 +1519,17 @@ function buildPlanPage(pdf, r, p, meta, plan) {
     for (let i = 0; i < n; i++) pg.circle(xy[i][0], xy[i][1], 1.9, { fill: [1, 1, 1], stroke: '0 G', lw: 0.5 });
     names.forEach(([nm, rc]) => pg.text(nm, rc[0] + 0.5, rc[1] + 2.9, 7.5, { bold: true, halo: 0.9 }));
   }
+  if (plan.img) annDraw(pg, box, plan.strokes, lbl);
   const dtxt = plan.geo ? 'МК = ІК − δ, δ = ' + (plan.decl >= 0 ? '+' : '−') + nf(Math.abs(plan.decl)) + '° (східне +). ' : '';
-  pg.text('Біля ділянки: над рискою S, км; під рискою t, хв:с' + (plan.geo ? '; праворуч червоним — МК, град. ' : '. ') + dtxt + 'V пр ' + nf(p.v) + ' км/год.' + (plan.img && !hasXY ? ' Точки на скріншоті не розставлено.' : ''), 148.5, 199, 7.5, { align: 'c' });
+  pg.text('Біля ділянки: над рискою S, км; під рискою t, хв:с' + (plan.geo ? '; праворуч червоним — МК, град. ' : '. ') + dtxt + (plan.arrows ? 'Стрілка — напрям польоту. ' : '') + 'V пр ' + nf(p.v) + ' км/год.' + (plan.img && !hasXY ? ' Точки на скріншоті не розставлено.' : ''), 148.5, 199, 7.5, { align: 'c' });
+  if (!RC.page2) items.forEach((it, i) => drawSlot(pg, RC.rects[i], it));
+  else if (items.length) {
+    const p2 = pdf.addPage(297, 210);
+    p2.rect(6, 6, 285, 198, { stroke: true, lw: 0.6 });
+    p2.text('ШТУРМАНСЬКИЙ ПЛАН ПОЛЬОТУ — ДОДАТКИ', 148.5, 14, 15, { bold: true, align: 'c', col: RED });
+    if (hd) p2.text(hd, 148.5, 19.6, 8.5, { align: 'c' });
+    items.forEach((it, i) => drawSlot(p2, RC.rects[i], it));
+  }
 }
 function buildFuelPdf(fb, r, p, meta, plan) {
   const pdf = createPdf(fb, 'Інженерно-штурманський розрахунок польоту');
@@ -1403,7 +1660,7 @@ const parseNum = v => parseFloat(String(v).replace(',', '.').trim());
 let lastMoc = null, lastFuel = null;
 
 /* tabs */
-const TABS = ['circle', 'moc', 'fuel', 'cg', 'app', 'log'];
+const TABS = ['circle', 'moc', 'fuel', 'cg', 'app', 'log', 'more'];
 function showTab(name) {
   if (!TABS.includes(name)) name = 'circle';
   TABS.forEach(k => {
@@ -1416,7 +1673,7 @@ function showTab(name) {
   document.querySelectorAll('.hero').forEach(h => { h.hidden = h.dataset.for !== name; });
   try { localStorage.setItem('ishr-tab', name); } catch (e) {}
 }
-const HASH = { circle: 'circle', moc: 'altitude', fuel: 'fuel', cg: 'balance', app: 'approach', log: 'log' };
+const HASH = { circle: 'circle', moc: 'altitude', fuel: 'fuel', cg: 'balance', app: 'approach', log: 'log', more: 'more' };
 function startTab() {
   const h = location.hash.slice(1), k = Object.keys(HASH).find(x => HASH[x] === h || x === h);
   if (k) return k;
@@ -1431,7 +1688,7 @@ $('mo-date').value = $('fu-date').value = new Date().toLocaleDateString('uk-UA')
 
 /* checks: errors (block = no calculation) and warnings, shown as a badge + per-field marks */
 const plural = (n, a, b, c) => { const m = n % 100, d = n % 10; return m > 10 && m < 20 ? c : d === 1 ? a : d > 1 && d < 5 ? b : c; };
-const chkState = { circle: { open: false, cls: 'ok' }, moc: { open: false, cls: 'ok' }, fuel: { open: false, cls: 'ok' }, cg: { open: false, cls: 'ok' }, app: { open: false, cls: 'ok' }, log: { open: false, cls: 'ok' } };
+const chkState = { circle: { open: false, cls: 'ok' }, moc: { open: false, cls: 'ok' }, fuel: { open: false, cls: 'ok' }, cg: { open: false, cls: 'ok' }, app: { open: false, cls: 'ok' }, log: { open: false, cls: 'ok' }, more: { open: false, cls: 'ok' } };
 function mkChecker() {
   const I = [];
   const err = (id, msg, block = true) => I.push({ lvl: 'err', block, id, msg });
@@ -1649,54 +1906,275 @@ $('rt-file').addEventListener('change', async e => {
     st.textContent = 'Завантажено точок: ' + pts.length + ', довжина ' + String(Math.round(tot * 10) / 10).replace('.', ',') + ' км' + (nh ? ', Hрел є для ' + nh + ' точок (з карти, наближено — перевірте)' : ', висот у файлі немає');
   } catch (err) { st.textContent = 'Помилка: ' + (err && err.message || err); }
 });
-/* штурманський план: скріншот і розстановка точок */
-const NP = { img: null, cv: null, pos: [], placing: false };
-const npGeo = () => pts.length >= 2 && pts.every(q => Number.isFinite(q.lat) && Number.isFinite(q.lon));
-const npDecl = () => { const v = parseNum($('np-decl').value); return Number.isFinite(v) ? v : 7; };
-function npMsg() {
-  const st = $('np-st');
-  if (!NP.img) return;
-  if (NP.placing) st.textContent = 'Торкніться точки ' + (NP.pos.length + 1) + ' з ' + pts.length + ' на скріншоті: «' + (pts[NP.pos.length].name || NP.pos.length + 1) + '».';
-  else if (NP.pos.length === pts.length) st.textContent = 'Точки розставлено. У PDF біля кожної ділянки буде S / t' + (npGeo() ? ' і МК' : '') + '. Щоб почати спочатку, натисніть «Розставити точки».';
-  else st.textContent = 'Точки не розставлено (' + NP.pos.length + ' з ' + pts.length + '). Натисніть «Розставити точки».';
-}
-function npDraw() {
-  const cv = $('np-cv');
-  if (!NP.cv) { cv.hidden = true; return; }
-  const sc = Math.min(1, 900 / NP.cv.width); cv.width = Math.round(NP.cv.width * sc); cv.height = Math.round(NP.cv.height * sc); cv.hidden = false;
-  const c = cv.getContext('2d'); c.drawImage(NP.cv, 0, 0, cv.width, cv.height);
-  const xy = NP.pos.map(q => [q.x * cv.width, q.y * cv.height]);
-  c.lineWidth = 3; c.strokeStyle = '#c62828';
-  c.beginPath(); xy.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke();
-  xy.forEach((q, i) => { c.beginPath(); c.arc(q[0], q[1], 9, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#000'; c.stroke(); c.fillStyle = '#000'; c.font = 'bold 12px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), q[0], q[1]); });
-}
-async function npLoad(f) {
-  const st = $('np-st');
+/* штурманський план: скріншоти, точки, підписи, лінії, план зв'язку, примітки, розкладка */
+const PLAN_KEY = 'ishr-plan-v1';
+const PLAN = { layout: 'A', slots: ['comm', 'notes', 'af1', 'af2'], comm: [{ n: '', f: '' }, { n: '', f: '' }, { n: '', f: '' }, { n: '', f: '' }], notes: '', cap1: '', cap2: '' };
+(function () {
   try {
-    let bmp;
-    try { bmp = await createImageBitmap(f, { imageOrientation: 'from-image' }); }
-    catch (e) { bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(f); }); }
-    const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight, k = Math.min(1, 1800 / Math.max(W, H));
-    const cv = document.createElement('canvas'); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
-    const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const o = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null');
+    if (o && typeof o === 'object') {
+      if (['A', 'B', 'C', 'D'].includes(o.layout)) PLAN.layout = o.layout;
+      if (Array.isArray(o.slots) && o.slots.length === 4) PLAN.slots = o.slots.map(x => ['comm', 'notes', 'af1', 'af2'].includes(x) ? x : '');
+      if (Array.isArray(o.comm) && o.comm.length) PLAN.comm = o.comm.map(r => ({ n: String(r && r.n || ''), f: String(r && r.f || '') }));
+      PLAN.notes = String(o.notes || ''); PLAN.cap1 = String(o.cap1 || ''); PLAN.cap2 = String(o.cap2 || '');
+    }
+  } catch (e) {}
+})();
+const planSave = () => { try { localStorage.setItem(PLAN_KEY, JSON.stringify(PLAN)); } catch (e) {} };
+const SLOTNAME = { comm: 'План зв’язку', notes: 'Примітки', af1: 'Аеродром 1', af2: 'Аеродром 2' };
+
+const ACOL = { r: ['#c62828', '0.78 0.06 0.06'], k: ['#000000', '0 0 0'], b: ['#1565c0', '0.08 0.4 0.75'], g: ['#2e7d32', '0.18 0.49 0.2'] };
+const ASZ = { s: 0.75, m: 1, l: 1.5 };
+const ASHAPE = ['arrow', 'rect', 'oval'];
+function mkAnn(X, isMap) {
+  const A = { X, isMap, img: null, cv: null, pos: [], placing: false, labels: [], strokes: [], mode: '', sel: -1, drag: null, cur: null, raf: 0, crop: null, k: 1 };
+  const el = s => $(X + '-' + s);
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const colV = () => (ACOL[el('col').value] ? el('col').value : 'r'), szV = () => (ASZ[el('sz').value] ? el('sz').value : 'm');
+  A.status = t => { el('st').textContent = t; };
+  A.sync = () => {
+    ['modes', 'style', 'txtw'].forEach(n => { el(n).hidden = !A.img; });
+    el('modes').querySelectorAll('button[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === A.mode));
+    el('cv').style.touchAction = (A.placing || A.mode) ? 'none' : 'pan-y pinch-zoom';
+  };
+  A.msg = () => {
+    if (!A.img) return;
+    let t;
+    if (A.placing) t = 'Торкніться точки ' + (A.pos.length + 1) + ' з ' + pts.length + ' на скріншоті: «' + (pts[A.pos.length].name || (A.pos.length + 1)) + '».';
+    else if (A.mode === 'move') t = 'Тягніть точку або напис пальцем, над пальцем з’явиться збільшення. Щоб знову прокручувати сторінку, натисніть «Пересувати» ще раз.';
+    else if (A.mode === 'label') t = 'Введіть текст напису вище й торкніться місця на скріншоті.';
+    else if (A.mode === 'pen') t = 'Проведіть пальцем по скріншоту, щоб намалювати лінію.';
+    else if (ASHAPE.includes(A.mode)) t = 'Проведіть пальцем від початку до кінця: ' + (A.mode === 'arrow' ? 'стрілка' : A.mode === 'rect' ? 'рамка' : 'коло') + ' намалюється за вашим рухом.';
+    else if (A.mode === 'crop') t = 'Проведіть пальцем рамку, яку треба залишити, потім натисніть «Застосувати обрізання».';
+    else if (A.isMap && A.pos.length === pts.length) t = 'Точки розставлено. У PDF біля кожної ділянки буде S / t' + (npGeo() ? ' і МК' : '') + '. Щоб підправити, натисніть «Пересувати» й потягніть точку.';
+    else if (A.isMap) t = 'Точки не розставлено (' + A.pos.length + ' з ' + pts.length + '). Натисніть «Розставити точки».';
+    else t = 'Скріншот додано. «+ Напис», «Лінія», «Стрілка», «Рамка», «Коло» дозволяють позначити на ньому потрібне.';
+    A.status(t);
+  };
+  const labelFs = (W, l) => Math.max(10, Math.round(W * 0.017 * ASZ[l.s || 'm']));
+  let loupeCv = null;
+  function loupe(c, W, H) {
+    const d = A.drag; if (!d) return;
+    const o = d.h.t === 'p' ? A.pos[d.h.i] : A.labels[d.h.i]; if (!o) return;
+    const cx = o.x * W, cy = o.y * H, R = Math.round(W * 0.09), z = 2.5, off = R + 44 * A.k;
+    let lx = Math.min(W - R - 4, Math.max(R + 4, cx)), ly = cy - off; if (ly - R < 4) ly = cy + off;
+    const sw = 2 * R / z; loupeCv = loupeCv || document.createElement('canvas'); loupeCv.width = loupeCv.height = 2 * R;
+    loupeCv.getContext('2d').drawImage(c.canvas, cx - sw / 2, cy - sw / 2, sw, sw, 0, 0, 2 * R, 2 * R);
+    c.save(); c.beginPath(); c.arc(lx, ly, R, 0, 7); c.clip(); c.drawImage(loupeCv, lx - R, ly - R); c.restore();
+    c.lineWidth = 4; c.strokeStyle = '#fff'; c.beginPath(); c.arc(lx, ly, R, 0, 7); c.stroke(); c.lineWidth = 1.5; c.strokeStyle = '#000'; c.stroke();
+    c.lineWidth = 1.5; c.strokeStyle = '#1d5f7d'; const g = 5;
+    c.beginPath(); c.moveTo(lx - 14, ly); c.lineTo(lx - g, ly); c.moveTo(lx + g, ly); c.lineTo(lx + 14, ly); c.moveTo(lx, ly - 14); c.lineTo(lx, ly - g); c.moveTo(lx, ly + g); c.lineTo(lx, ly + 14); c.stroke();
+  }
+  A.draw = () => {
+    const cv = el('cv');
+    if (!A.cv) { cv.hidden = true; return; }
+    const sc = Math.min(1, 900 / A.cv.width); cv.width = Math.round(A.cv.width * sc); cv.height = Math.round(A.cv.height * sc); cv.hidden = false;
+    const c = cv.getContext('2d'), W = cv.width, H = cv.height, lw = Math.max(3, W * 0.0045);
+    c.drawImage(A.cv, 0, 0, W, H);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    A.strokes.forEach(m => {
+      c.strokeStyle = ACOL[m.c || 'r'][0]; c.lineWidth = lw; c.beginPath();
+      const q = m.p.map(a => [a[0] * W, a[1] * H]);
+      if (m.t === 'pen') { q.forEach((a, i) => (i ? c.lineTo(a[0], a[1]) : c.moveTo(a[0], a[1]))); if (q.length === 1) c.lineTo(q[0][0] + 0.1, q[0][1]); }
+      else if (m.t === 'arrow') {
+        const [a, b] = q, ang = Math.atan2(b[1] - a[1], b[0] - a[0]), hl = Math.max(12, W * 0.022);
+        c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]);
+        c.moveTo(b[0] - hl * Math.cos(ang - 0.45), b[1] - hl * Math.sin(ang - 0.45)); c.lineTo(b[0], b[1]); c.lineTo(b[0] - hl * Math.cos(ang + 0.45), b[1] - hl * Math.sin(ang + 0.45));
+      } else if (m.t === 'rect') c.rect(Math.min(q[0][0], q[1][0]), Math.min(q[0][1], q[1][1]), Math.abs(q[1][0] - q[0][0]), Math.abs(q[1][1] - q[0][1]));
+      else if (m.t === 'oval') c.ellipse((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2, Math.max(1, Math.abs(q[1][0] - q[0][0]) / 2), Math.max(1, Math.abs(q[1][1] - q[0][1]) / 2), 0, 0, 7);
+      c.stroke();
+    });
+    if (A.isMap) {
+      const xy = A.pos.map(q => [q.x * W, q.y * H]);
+      c.lineWidth = 3; c.strokeStyle = '#c62828';
+      c.beginPath(); xy.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke();
+      xy.forEach((q, i) => { c.beginPath(); c.arc(q[0], q[1], 9, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#000'; c.stroke(); c.fillStyle = '#000'; c.font = 'bold 12px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), q[0], q[1]); });
+    }
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    A.labels.forEach((l, i) => {
+      const fs = labelFs(W, l), x = l.x * W, y = l.y * H; c.font = 'bold ' + fs + 'px sans-serif';
+      c.lineWidth = 4; c.strokeStyle = '#fff'; c.strokeText(l.t, x, y); c.fillStyle = ACOL[l.c || 'r'][0]; c.fillText(l.t, x, y);
+      if (i === A.sel) { const w = c.measureText(l.t).width; c.lineWidth = 2; c.strokeStyle = '#1d5f7d'; c.strokeRect(x - 3, y - fs / 2 - 3, w + 6, fs + 6); }
+    });
+    if (A.mode === 'crop' && A.crop) {
+      const r = A.crop, x0 = Math.min(r.x1, r.x2) * W, y0 = Math.min(r.y1, r.y2) * H, x1 = Math.max(r.x1, r.x2) * W, y1 = Math.max(r.y1, r.y2) * H;
+      c.fillStyle = 'rgba(0,0,0,0.45)'; c.fillRect(0, 0, W, y0); c.fillRect(0, y1, W, H - y1); c.fillRect(0, y0, x0, y1 - y0); c.fillRect(x1, y0, W - x1, y1 - y0);
+      c.lineWidth = 2; c.strokeStyle = '#fff'; c.setLineDash([8, 6]); c.strokeRect(x0, y0, x1 - x0, y1 - y0); c.setLineDash([]);
+    }
+    loupe(c, W, H);
+  };
+  A.redraw = () => { if (A.raf) return; A.raf = requestAnimationFrame(() => { A.raf = 0; A.draw(); }); };
+  A.setMode = m => {
+    if (A.placing) A.placing = false;
+    A.mode = A.mode === m ? '' : m;
+    if (A.mode === 'label') A.sel = -1;
+    if (A.mode !== 'crop') A.crop = null;
+    A.sync(); A.draw(); A.msg();
+  };
+  A.reset = () => { A.img = null; A.cv = null; A.pos = []; A.placing = false; A.labels = []; A.strokes = []; A.mode = ''; A.sel = -1; A.crop = null; A.sync(); A.draw(); };
+  const toImg = async cv => {
     const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85));
     if (!blob) throw new Error('Не вдалося обробити зображення.');
-    NP.img = { bytes: new Uint8Array(await blob.arrayBuffer()), w: cv.width, h: cv.height }; NP.cv = cv; NP.pos = []; NP.placing = pts.length >= 2;
-    npDraw(); npMsg();
-  } catch (err) { st.textContent = 'Помилка: ' + (err && err.message || 'не вдалося прочитати зображення.'); }
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), w: cv.width, h: cv.height };
+  };
+  A.load = async f => {
+    try {
+      let bmp;
+      try { bmp = await createImageBitmap(f, { imageOrientation: 'from-image' }); }
+      catch (e) { bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(f); }); }
+      const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight, k = Math.min(1, 1800 / Math.max(W, H));
+      const cv = document.createElement('canvas'); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+      const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(bmp, 0, 0, cv.width, cv.height);
+      A.img = await toImg(cv); A.cv = cv;
+      A.pos = []; A.labels = []; A.strokes = []; A.mode = ''; A.sel = -1; A.crop = null; A.placing = A.isMap && pts.length >= 2;
+      A.sync(); A.draw(); A.msg();
+    } catch (err) { A.status('Помилка: ' + (err && err.message || 'не вдалося прочитати зображення.')); }
+  };
+  A.applyCrop = async () => {
+    const r = A.crop;
+    if (!A.img || !r || Math.abs(r.x2 - r.x1) < 0.05 || Math.abs(r.y2 - r.y1) < 0.05) { A.status('Спершу проведіть пальцем рамку в режимі «Обрізати».'); return; }
+    try {
+      const x0 = Math.min(r.x1, r.x2), x1 = Math.max(r.x1, r.x2), y0 = Math.min(r.y1, r.y2), y1 = Math.max(r.y1, r.y2);
+      const nc = document.createElement('canvas'); nc.width = Math.max(10, Math.round((x1 - x0) * A.cv.width)); nc.height = Math.max(10, Math.round((y1 - y0) * A.cv.height));
+      nc.getContext('2d').drawImage(A.cv, x0 * A.cv.width, y0 * A.cv.height, (x1 - x0) * A.cv.width, (y1 - y0) * A.cv.height, 0, 0, nc.width, nc.height);
+      A.img = await toImg(nc); A.cv = nc;
+      const fx = v => clamp((v - x0) / (x1 - x0)), fy = v => clamp((v - y0) / (y1 - y0));
+      A.pos.forEach(q => { q.x = fx(q.x); q.y = fy(q.y); }); A.labels.forEach(q => { q.x = fx(q.x); q.y = fy(q.y); });
+      A.strokes.forEach(m => m.p.forEach(a => { a[0] = fx(a[0]); a[1] = fy(a[1]); }));
+      A.crop = null; A.mode = ''; A.sync(); A.draw(); A.status('Скріншот обрізано.');
+    } catch (err) { A.status('Помилка: ' + (err && err.message || err)); }
+  };
+  const P = e => { const r = el('cv').getBoundingClientRect(); A.k = el('cv').width / r.width; return { x: clamp((e.clientX - r.left) / r.width), y: clamp((e.clientY - r.top) / r.height), k: A.k }; };
+  const hit = p => {
+    const cv = el('cv'), W = cv.width, H = cv.height, thr = 24 * p.k, c = cv.getContext('2d');
+    let best = null, bd = thr;
+    A.pos.forEach((q, i) => { const d = Math.hypot(q.x * W - p.x * W, q.y * H - p.y * H); if (d < bd) { bd = d; best = { t: 'p', i }; } });
+    if (best) return best;
+    for (let i = A.labels.length - 1; i >= 0; i--) {
+      const l = A.labels[i], fs = labelFs(W, l); c.font = 'bold ' + fs + 'px sans-serif';
+      const w = c.measureText(l.t).width, x = l.x * W, y = l.y * H, m = 10 * p.k;
+      if (p.x * W >= x - m && p.x * W <= x + w + m && p.y * H >= y - fs / 2 - m && p.y * H <= y + fs / 2 + m) return { t: 'l', i };
+    }
+    return null;
+  };
+  const cvEl = el('cv');
+  cvEl.addEventListener('pointerdown', e => {
+    if (!A.img) return;
+    const p = P(e);
+    if (A.placing) {
+      e.preventDefault();
+      A.pos.push({ x: p.x, y: p.y });
+      if (A.pos.length >= pts.length) { A.placing = false; A.mode = 'move'; A.sync(); }
+      A.draw(); A.msg(); return;
+    }
+    if (!A.mode) return;
+    e.preventDefault();
+    try { cvEl.setPointerCapture(e.pointerId); } catch (x) {}
+    if (A.mode === 'label') {
+      const t = el('txt').value.trim();
+      if (!t) { A.status('Спершу введіть текст напису в полі вище.'); return; }
+      A.labels.push({ t, x: p.x, y: p.y, c: colV(), s: szV() }); A.sel = A.labels.length - 1; A.mode = 'move'; A.sync(); A.draw(); A.msg(); return;
+    }
+    if (A.mode === 'pen') { A.cur = { t: 'pen', c: colV(), p: [[p.x, p.y]] }; A.strokes.push(A.cur); A.draw(); return; }
+    if (ASHAPE.includes(A.mode)) { A.cur = { t: A.mode, c: colV(), p: [[p.x, p.y], [p.x, p.y]] }; A.strokes.push(A.cur); A.draw(); return; }
+    if (A.mode === 'crop') { A.crop = { x1: p.x, y1: p.y, x2: p.x, y2: p.y }; A.cropping = true; A.draw(); return; }
+    if (A.mode === 'move') {
+      const h = hit(p);
+      if (h) {
+        const o = h.t === 'p' ? A.pos[h.i] : A.labels[h.i];
+        A.drag = { h, dx: o.x - p.x, dy: o.y - p.y };
+        A.sel = h.t === 'l' ? h.i : -1;
+        if (h.t === 'l') { const l = A.labels[h.i]; el('txt').value = l.t; el('col').value = l.c || 'r'; el('sz').value = l.s || 'm'; }
+        A.draw();
+      } else { A.sel = -1; A.draw(); }
+    }
+  });
+  cvEl.addEventListener('pointermove', e => {
+    if (A.cur) {
+      const p = P(e), m = A.cur;
+      if (m.t === 'pen') { const q = m.p[m.p.length - 1]; if (Math.hypot(p.x - q[0], p.y - q[1]) > 0.004) { m.p.push([p.x, p.y]); A.redraw(); } }
+      else { m.p[1] = [p.x, p.y]; A.redraw(); }
+      return;
+    }
+    if (A.mode === 'crop' && A.cropping && A.crop) { const p = P(e); A.crop.x2 = p.x; A.crop.y2 = p.y; A.redraw(); return; }
+    if (A.mode === 'move' && A.drag) {
+      const p = P(e), o = A.drag.h.t === 'p' ? A.pos[A.drag.h.i] : A.labels[A.drag.h.i];
+      o.x = clamp(p.x + A.drag.dx); o.y = clamp(p.y + A.drag.dy); A.redraw();
+    }
+  });
+  const end = () => {
+    if (A.cur && A.cur.t !== 'pen') { const a = A.cur.p[0], b = A.cur.p[1]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.012) A.strokes.pop(); }
+    const had = A.drag || A.cur; A.drag = null; A.cur = null; A.cropping = false; if (had) A.draw();
+  };
+  cvEl.addEventListener('pointerup', end); cvEl.addEventListener('pointercancel', end);
+  el('file').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) A.load(f); });
+  el('rm').addEventListener('click', () => { A.reset(); A.status('Скріншот прибрано.'); });
+  el('modes').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.m) A.setMode(b.dataset.m);
+    else if (b.dataset.a === 'undopen') { A.strokes.pop(); A.draw(); }
+    else if (b.dataset.a === 'delsel') { if (A.sel >= 0) { A.labels.splice(A.sel, 1); A.sel = -1; A.draw(); } else A.status('Спершу торкніться напису в режимі «Пересувати».'); }
+    else if (b.dataset.a === 'applycrop') A.applyCrop();
+  });
+  el('txt').addEventListener('input', () => { if (A.mode !== 'label' && A.sel >= 0 && A.labels[A.sel]) { A.labels[A.sel].t = el('txt').value; A.draw(); } });
+  ['col', 'sz'].forEach(n => el(n).addEventListener('change', () => { if (A.mode !== 'label' && A.sel >= 0 && A.labels[A.sel]) { A.labels[A.sel].c = colV(); A.labels[A.sel].s = szV(); A.draw(); } }));
+  if (isMap) {
+    el('place').addEventListener('click', () => { if (!A.img) { A.status('Спершу додайте скріншот.'); return; } A.pos = []; A.mode = ''; A.placing = true; A.sync(); A.draw(); A.msg(); });
+    el('undo').addEventListener('click', () => { if (!A.img || !A.pos.length) return; A.pos.pop(); A.mode = ''; A.placing = true; A.sync(); A.draw(); A.msg(); });
+  }
+  return A;
 }
-$('np-file').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) npLoad(f); });
-$('np-place').addEventListener('click', () => { if (!NP.img) { $('np-st').textContent = 'Спершу додайте скріншот.'; return; } NP.pos = []; NP.placing = true; npDraw(); npMsg(); });
-$('np-undo').addEventListener('click', () => { if (!NP.img || !NP.pos.length) return; NP.pos.pop(); NP.placing = true; npDraw(); npMsg(); });
-$('np-rm').addEventListener('click', () => { NP.img = null; NP.cv = null; NP.pos = []; NP.placing = false; npDraw(); $('np-st').textContent = 'Скріншот прибрано.'; });
-$('np-cv').addEventListener('pointerdown', e => {
-  if (!NP.img || !NP.placing) return;
-  e.preventDefault();
-  const r = e.currentTarget.getBoundingClientRect();
-  NP.pos.push({ x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) });
-  if (NP.pos.length >= pts.length) NP.placing = false;
-  npDraw(); npMsg();
-});
+const NP = mkAnn('np', true), AF = { af1: mkAnn('a1', false), af2: mkAnn('a2', false) };
+const npGeo = () => pts.length >= 2 && pts.every(q => Number.isFinite(q.lat) && Number.isFinite(q.lon));
+const npDecl = () => { const v = parseNum($('np-decl').value); return Number.isFinite(v) ? v : 7; };
+const npMsg = () => NP.msg(), npDraw = () => NP.draw();
+
+/* розкладка, слоти, план зв'язку, примітки */
+function npItems() {
+  const out = [];
+  PLAN.slots.forEach(k => {
+    if (!k || (PLAN.layout === 'C')) return;
+    if (k === 'comm') { const rows = PLAN.comm.filter(r => r.n.trim() || r.f.trim()); if (rows.length) out.push({ key: k, title: 'ПЛАН ЗВ’ЯЗКУ', rows }); }
+    else if (k === 'notes') { if (PLAN.notes.trim()) out.push({ key: k, title: 'ПРИМІТКИ', text: PLAN.notes }); }
+    else { const a = AF[k]; if (a.img) out.push({ key: k, title: (k === 'af1' ? PLAN.cap1 : PLAN.cap2).trim() || SLOTNAME[k], img: a.img, labels: a.labels, strokes: a.strokes }); }
+  });
+  return out;
+}
+function renderComm() {
+  $('np-comm').innerHTML = PLAN.comm.map((r, i) => '<div class="commrow"><input type="text" class="txt nosave" data-i="' + i + '" data-k="n" value="' + esc(r.n) + '" placeholder="Назва (позивний, пункт)" aria-label="Назва"><input type="text" class="txt nosave" data-i="' + i + '" data-k="f" value="' + esc(r.f) + '" placeholder="Частота" inputmode="decimal" aria-label="Частота"><button type="button" data-del="' + i + '" aria-label="Видалити рядок">×</button></div>').join('');
+}
+function renderPrev() {
+  const items = PLAN.slots.filter(Boolean), k = PLAN.layout === 'C' ? 0 : items.length, R = planRects(PLAN.layout, k);
+  const rc = (r, t, fill) => '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" rx="2" style="fill:' + (fill || 'var(--soft)') + ';stroke:var(--muted);stroke-width:0.8"/><text x="' + (r.x + r.w / 2) + '" y="' + (r.y + r.h / 2 + 4) + '" text-anchor="middle" style="fill:var(--ink);font:500 11px var(--sans)">' + esc(t) + '</text>';
+  let g = '<rect x="2" y="2" width="293" height="206" rx="3" style="fill:var(--surface);stroke:var(--line)"/>' + rc(R.map, 'Маршрут', 'color-mix(in srgb, var(--accent) 22%, var(--surface))');
+  if (!R.page2) items.slice(0, k).forEach((s, i) => { g += rc(R.rects[i], SLOTNAME[s]); });
+  let w = 297;
+  if (R.page2) {
+    w = 624; g += '<rect x="327" y="2" width="293" height="206" rx="3" style="fill:var(--surface);stroke:var(--line)"/>';
+    items.slice(0, k).forEach((s, i) => { const r = R.rects[i]; g += rc({ x: r.x + 325, y: r.y, w: r.w, h: r.h }, SLOTNAME[s]); });
+  }
+  $('np-prev').innerHTML = '<svg viewBox="0 0 ' + w + ' 210" role="img" aria-label="Схема розкладки сторінки" style="width:100%;max-width:' + (R.page2 ? 520 : 300) + 'px;height:auto">' + g + '</svg>';
+}
+function syncPlanUi() {
+  $('np-lay').value = PLAN.layout;
+  for (let i = 0; i < 4; i++) { $('np-s' + (i + 1)).value = PLAN.slots[i] || ''; $('np-s' + (i + 1)).closest('label').hidden = PLAN.layout === 'C'; }
+  $('np-cap1').value = PLAN.cap1; $('np-cap2').value = PLAN.cap2; $('np-notes').value = PLAN.notes;
+  renderPrev();
+}
+$('np-lay').addEventListener('change', () => { PLAN.layout = $('np-lay').value; planSave(); syncPlanUi(); });
+[1, 2, 3, 4].forEach(n => $('np-s' + n).addEventListener('change', () => {
+  const v = $('np-s' + n).value;
+  PLAN.slots[n - 1] = v;
+  if (v) PLAN.slots = PLAN.slots.map((x, i) => (i !== n - 1 && x === v ? '' : x));
+  planSave(); syncPlanUi();
+}));
+$('np-cap1').addEventListener('input', () => { PLAN.cap1 = $('np-cap1').value; planSave(); });
+$('np-cap2').addEventListener('input', () => { PLAN.cap2 = $('np-cap2').value; planSave(); });
+$('np-notes').addEventListener('input', () => { PLAN.notes = $('np-notes').value; planSave(); });
+$('np-comm').addEventListener('input', e => { const t = e.target; if (t.dataset && t.dataset.k) { PLAN.comm[+t.dataset.i][t.dataset.k] = t.value; planSave(); } });
+$('np-comm').addEventListener('click', e => { const b = e.target.closest('button[data-del]'); if (!b) return; PLAN.comm.splice(+b.dataset.del, 1); if (!PLAN.comm.length) PLAN.comm.push({ n: '', f: '' }); planSave(); renderComm(); });
+$('np-commadd').addEventListener('click', () => { PLAN.comm.push({ n: '', f: '' }); planSave(); renderComm(); const ins = $('np-comm').querySelectorAll('input'); if (ins.length) ins[ins.length - 2].focus(); });
+renderComm(); syncPlanUi();
 const splitNames = t => t.split(/[\n;]+/).map(x => x.trim()).filter(Boolean);
 $('pts').addEventListener('paste', e => {
   const t = e.target;
@@ -1852,7 +2330,8 @@ function loadFonts() {
   return fontsP;
 }
 /*DELIVER*/
-async function deliver(filename, bytes, mime) {
+async function deliver(filename, bytes, mime, label) {
+  if (mime === 'application/pdf' && label !== false && window.pdfSave) { try { window.pdfSave(filename, bytes, label); } catch (e) {} }
   const file = new File([bytes], filename, { type: mime });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: filename }); }
@@ -1876,11 +2355,11 @@ async function exportPdf(kind) {
     let plan = null;
     if (kind === 'fuel' && ($('np-on').checked || $('np-memo').checked)) {
       const geo = npGeo(), hasImg = !!NP.img, wantPage = $('np-on').checked;
-      plan = { page: wantPage && (hasImg || geo), memo: $('np-memo').checked, img: NP.img, pos: NP.pos, geo, pts: pts.map(q => ({ name: q.name, lat: q.lat, lon: q.lon })), decl: npDecl() };
+      plan = { page: wantPage && (hasImg || geo), memo: $('np-memo').checked, img: NP.img, pos: NP.pos, labels: NP.labels, strokes: NP.strokes, arrows: $('np-arrows').checked, layout: PLAN.layout, items: npItems(), geo, pts: pts.map(q => ({ name: q.name, lat: q.lat, lon: q.lon })), decl: npDecl() };
       if (wantPage && !plan.page) st.textContent = 'Сторінку плану не додано: немає ні скріншота, ні координат точок (завантажте маршрут з файлу).';
     }
     const out = kind === 'fuel' ? buildFuelPdf(fb, src.r, src.p, meta, plan) : buildMocPdf(fb, src.a, src.n, src.p, meta);
-    const res = await deliver(kind === 'fuel' ? 'palyvo-rozrahunok.pdf' : 'bezpechna-vysota.pdf', out.bytes, 'application/pdf');
+    const res = await deliver(kind === 'fuel' ? 'palyvo-rozrahunok.pdf' : 'bezpechna-vysota.pdf', out.bytes, 'application/pdf', (kind === 'fuel' ? 'Паливо' : 'Безпечна висота') + (meta.route ? ' · ' + meta.route : '') + (meta.date ? ' · ' + meta.date : ''));
     if (res !== 'cancelled') st.textContent = 'Збережено.' + (kind === 'fuel' && NP.img && NP.pos.length !== pts.length ? ' Точки на скріншоті не розставлено, підписів на ньому немає.' : '');
     else st.textContent = '';
   } catch (e) {
@@ -2685,8 +3164,36 @@ function render() {
     T.map(r => '<tr><td class="l">' + esc(r.t) + '</td><td>' + fT(r.p) + '</td><td>' + fT(r.m) + '</td><td>' + fT(r.tot) + '</td></tr>').join('') +
     '<tr class="all"><td class="l">Разом</td><td>' + fT(T.reduce((s, r) => s + r.p, 0)) + '</td><td>' + fT(T.reduce((s, r) => s + r.m, 0)) + '</td><td>' + fT(T.reduce((s, r) => s + r.tot, 0)) + '</td></tr>';
   F('prevlist').innerHTML = S.prev.length ? '<tr><th>Період</th><th>Тип ПС</th><th>Наліт</th><th></th></tr>' + S.prev.map(r => '<tr><td class="l">' + esc(r.label || '—') + '</td><td class="l">' + esc(r.ac) + '</td><td>' + fT(r.m) + '</td><td><button type="button" data-pdel="' + esc(r.id) + '" aria-label="Видалити рядок">×</button></td></tr>').join('') : '';
+  renderSearch();
   updBk();
 }
+
+/* search */
+let sLim = 40;
+const sTok = x => String(x).toLowerCase().split(/[;,\s\/+]+/).filter(Boolean);
+function renderSearch() {
+  const t = types(), cur = F('sac').value;
+  F('sac').innerHTML = '<option value="">Усі типи</option>' + t.map(x => '<option>' + esc(x) + '</option>').join('');
+  F('sac').value = t.includes(cur) ? cur : '';
+  const q = F('sx').value.trim().toLowerCase(), ac = F('sac').value, k = F('sk').value, td = F('sd').value;
+  const L = S.flights.filter(f => (!q || sTok(f.ex).includes(q)) && (!ac || f.ac === ac) && (!k || f.kind === k) && (!td || f.tod === td)).sort((a, b) => sorter(b, a));
+  const n = L.reduce((s0, f) => s0 + f.n, 0), m = L.reduce((s0, f) => s0 + f.m, 0);
+  F('ssum').textContent = L.length ? 'Знайдено записів: ' + L.length + ' · польотів: ' + n + ' · наліт: ' + fT(m) + ' · з ' + fD(L[L.length - 1].date) + ' по ' + fD(L[0].date) : 'Нічого не знайдено.';
+  F('sres').innerHTML = L.slice(0, sLim).map(f => {
+    const bits = [KINDS[f.kind], f.ex ? 'вправа ' + f.ex : '', f.dep != null ? fT(f.dep) + '–' + fT(f.arr) : 'наліт вручну', f.n > 1 ? '×' + f.n : '', f.place ? 'місце ' + f.place : '', f.np ? 'Нп ' + f.np + ' ' + (f.npu || 'м') : '', f.note].filter(Boolean);
+    return '<button type="button" class="lgrow ' + (f.tod === 'Н' ? 'n' : '') + '" data-id="' + esc(f.id) + '"><span class="t"><b>' + fD(f.date) + ' · ' + f.tod + ' · ' + esc(f.ac) + '</b><i>' + fT(f.m) + '</i></span><small>' + esc(bits.join(' · ')) + '</small></button>';
+  }).join('');
+  F('smore').hidden = L.length <= sLim;
+}
+['sx', 'sac', 'sk', 'sd'].forEach(id => { F(id).addEventListener('input', () => { sLim = 40; renderSearch(); }); F(id).addEventListener('change', () => { sLim = 40; renderSearch(); }); });
+F('smore').addEventListener('click', () => { sLim += 40; renderSearch(); });
+F('sclr').addEventListener('click', () => { F('sx').value = ''; F('sac').value = ''; F('sk').value = ''; F('sd').value = ''; sLim = 40; renderSearch(); });
+F('sres').addEventListener('click', e => {
+  const b = e.target.closest('.lgrow'); if (!b) return;
+  const f = S.flights.find(x => x.id === b.dataset.id); if (!f) return;
+  view.y = +f.date.slice(0, 4); view.m = +f.date.slice(5, 7) - 1;
+  setEdit(f); F('legend').scrollIntoView({ block: 'start', behavior: 'smooth' });
+});
 
 /* PDF */
 const PDFCOL = { d: rgb('#e2efd9'), n: rgb('#d9d9d9'), a: rgb('#c9daf8'), t: rgb('#f4cccc'), h: rgb('#efefef') };
@@ -2781,7 +3288,7 @@ async function doPdf(kind) {
     const fb = await loadFonts();
     const out = kind === 'y' ? buildYearPdf(fb, view.y, sumAc) : buildMonthPdf(fb, view.y, view.m, sumAc);
     const name = kind === 'y' ? 'oblik-nalotu-' + view.y + '.pdf' : 'oblik-nalotu-' + view.y + '-' + p2(view.m + 1) + '.pdf';
-    const res = await deliver(name, out.bytes, 'application/pdf');
+    const res = await deliver(name, out.bytes, 'application/pdf', 'Облік нальоту: ' + (kind === 'y' ? view.y + ' рік' : MONTHS[view.m] + ' ' + view.y) + (sumAc ? ' · ' + sumAc : ''));
     st.textContent = res === 'cancelled' ? '' : 'Збережено.';
   } catch (e) {
     st.textContent = e && e.code === 'unavailable' ? 'Збереження файлів недоступне в цьому вікні. Відкрийте сторінку в браузері.' : 'Не вдалося створити PDF: ' + (e && e.message ? e.message : e);
@@ -2851,21 +3358,26 @@ F('exp').addEventListener('click', async () => {
     st.textContent = res === 'cancelled' ? '' : 'Копію збережено.';
   } catch (e) { st.textContent = e && e.code === 'unavailable' ? 'Збереження файлів недоступне в цьому вікні. Відкрийте сторінку в браузері.' : 'Не вдалося зберегти: ' + (e && e.message ? e.message : e); }
 });
+function mergeLog(j) {
+  const o = norm(j), have = new Set(S.flights.map(f => f.id));
+  const add = o.flights.filter(f => !have.has(f.id));
+  S.flights = S.flights.concat(add);
+  o.ac.forEach(x => { if (!S.ac.includes(x)) S.ac.push(x); }); o.ex.forEach(x => { if (!S.ex.includes(x)) S.ex.push(x); });
+  const hp = new Set(S.prev.map(r => r.id)); o.prev.forEach(r => { if (!hp.has(r.id)) S.prev.push(r); });
+  save(); fillTypes(); F('aclist').value = S.ac.join('; '); F('exlist').value = S.ex.join('; ');
+  if (add.length) { const last = add.slice().sort(sorter).pop(); view.y = +last.date.slice(0, 4); view.m = +last.date.slice(5, 7) - 1; }
+  render();
+  return add.length;
+}
+window.__logMerge = mergeLog;
 F('file').addEventListener('change', async e => {
   const st = F('st-s'), file = e.target.files && e.target.files[0]; e.target.value = '';
   if (!file) return;
   try {
     const j = JSON.parse(await file.text());
     if (!j || !Array.isArray(j.flights)) throw new Error('Це не файл копії обліку нальоту.');
-    const o = norm(j), have = new Set(S.flights.map(f => f.id));
-    const add = o.flights.filter(f => !have.has(f.id));
-    S.flights = S.flights.concat(add);
-    o.ac.forEach(x => { if (!S.ac.includes(x)) S.ac.push(x); }); o.ex.forEach(x => { if (!S.ex.includes(x)) S.ex.push(x); });
-    const hp = new Set(S.prev.map(r => r.id)); o.prev.forEach(r => { if (!hp.has(r.id)) S.prev.push(r); });
-    save(); fillTypes(); F('aclist').value = S.ac.join('; '); F('exlist').value = S.ex.join('; ');
-    if (add.length) { const last = add.slice().sort(sorter).pop(); view.y = +last.date.slice(0, 4); view.m = +last.date.slice(5, 7) - 1; }
-    render();
-    st.textContent = 'Завантажено. Нових записів: ' + add.length + '.';
+    const added = mergeLog(j);
+    st.textContent = 'Завантажено. Нових записів: ' + added + '.';
   } catch (err) { st.textContent = 'Не вдалося завантажити: ' + (err && err.message ? err.message : err); }
 });
 
@@ -3144,6 +3656,343 @@ $('c-f').addEventListener('submit', e => e.preventDefault());
 render();
 
 })();
+
+/* ---------- Ще: нагадування, збережені PDF, копія, вигляд, оновлення ---------- */
+(function () {
+const LS = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+};
+const p2 = n => String(n).padStart(2, '0');
+const fD = iso => iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4);
+const dayNo = iso => Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
+const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const dayWord = n => plural(n, 'день', 'дні', 'днів');
+const fmtDT = ts => new Date(ts).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const fmtSize = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(n / 1024)) + ' КБ';
+const isStandalone = () => { try { return !!navigator.standalone || matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } };
+const errText = e => e && e.code === 'unavailable' ? 'Збереження файлів недоступне в цьому вікні. Відкрийте сторінку в браузері.' : (e && e.message ? e.message : String(e));
+
+/* ---------- тема ---------- */
+const THEMES = ['auto', 'light', 'dark'], TNAME = { auto: 'Авто', light: 'Світла', dark: 'Темна' }, TICON = { auto: '◐', light: '☀', dark: '☾' };
+let theme = LS.get('ishr-theme'); if (!THEMES.includes(theme)) theme = 'auto';
+function applyTheme(t, persist) {
+  theme = t;
+  const root = document.documentElement;
+  if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+  if (persist) LS.set('ishr-theme', t);
+  let dark = t === 'dark';
+  if (t === 'auto') { try { dark = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {} }
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#0e1a22' : '#1d5f7d');
+  $('theme-quick').textContent = TICON[t] + ' ' + TNAME[t];
+  $('th-sel').value = t;
+}
+$('theme-quick').addEventListener('click', () => applyTheme(THEMES[(THEMES.indexOf(theme) + 1) % 3], true));
+$('th-sel').addEventListener('change', () => applyTheme($('th-sel').value, true));
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (theme === 'auto') applyTheme('auto', false); }); } catch (e) {}
+applyTheme(theme, false);
+
+/* ---------- нагадування ---------- */
+const RKINDS = ['Перевірка техніки пілотування', 'Перевірка з навігації', 'Перевірка спеціального застосування', 'ВЛК', 'УМО', 'Інше'];
+const LEADS = [60, 30, 21, 14, 7, 3, 1];
+function loadRem() {
+  try {
+    const a = JSON.parse(LS.get('ishr-rem-v1') || '[]');
+    return (Array.isArray(a) ? a : []).filter(r => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date)).map(r => ({
+      id: String(r.id || uid()), kind: RKINDS.includes(r.kind) ? r.kind : 'Інше', own: String(r.own || ''), date: r.date,
+      lead: LEADS.includes(+r.lead) ? +r.lead : 14, note: String(r.note || '') }));
+  } catch (e) { return []; }
+}
+let REM = loadRem(), remEdit = null, remDel = null, bannerOff = false;
+const saveRem = () => LS.set('ishr-rem-v1', JSON.stringify(REM));
+const rtitle = r => r.kind === 'Інше' ? (r.own || 'Інше') : r.kind;
+const left = r => dayNo(r.date) - dayNo(todayIso());
+const leftText = n => n < 0 ? 'прострочено на ' + (-n) + ' ' + dayWord(-n) : n === 0 ? 'сьогодні' : 'через ' + n + ' ' + dayWord(n);
+
+$('rm-kind').innerHTML = RKINDS.map(k => '<option>' + esc(k) + '</option>').join('');
+$('rm-lead').innerHTML = LEADS.map(n => '<option value="' + n + '"' + (n === 14 ? ' selected' : '') + '>' + n + ' ' + dayWord(n) + '</option>').join('');
+const syncOwn = () => { $('rm-ownw').hidden = $('rm-kind').value !== 'Інше'; };
+$('rm-kind').addEventListener('change', syncOwn); syncOwn();
+
+function renderRem() {
+  const list = REM.slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  $('rm-list').innerHTML = list.length ? list.map(r => {
+    const n = left(r), cls = n < 0 ? 'over' : n <= r.lead ? 'warn' : '';
+    const del = remDel === r.id;
+    return '<div class="rmrow ' + cls + '" data-id="' + esc(r.id) + '"><span class="t"><b>' + esc(rtitle(r)) + '</b><i>' + fD(r.date) + '</i></span>' +
+      '<small>' + cap(leftText(n)) + ' · нагадувати за ' + r.lead + ' ' + dayWord(r.lead) + (r.note ? ' · ' + esc(r.note) : '') + '</small>' +
+      '<span class="sbtn"><button type="button" data-a="ics">У календар</button><button type="button" data-a="edit">Виправити</button><button type="button" data-a="del"' + (del ? ' class="confirm"' : '') + '>' + (del ? 'Підтвердити видалення' : 'Видалити') + '</button></span></div>';
+  }).join('') : '<p class="note">Нагадувань ще немає. Додайте першу перевірку вище.</p>';
+  $('rm-all').disabled = !list.length;
+  renderBanner();
+}
+function setRemEdit(r) {
+  remEdit = r ? r.id : null;
+  $('rm-legend').textContent = r ? 'Редагування' : 'Нове нагадування';
+  $('rm-add').textContent = r ? 'Зберегти зміни' : 'Додати';
+  $('rm-cancel').hidden = !r;
+  $('rm-kind').value = r ? r.kind : RKINDS[0]; $('rm-own').value = r ? r.own : ''; $('rm-date').value = r ? r.date : '';
+  $('rm-lead').value = String(r ? r.lead : 14); $('rm-note').value = r ? r.note : '';
+  syncOwn();
+}
+$('rm-add').addEventListener('click', () => {
+  const st = $('rm-st'), kind = $('rm-kind').value, own = $('rm-own').value.trim(), date = $('rm-date').value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { st.textContent = 'Оберіть дату в календарі.'; return; }
+  if (kind === 'Інше' && !own) { st.textContent = 'Для виду «Інше» впишіть свою назву.'; return; }
+  const rec = { id: remEdit || uid(), kind, own: kind === 'Інше' ? own : '', date, lead: +$('rm-lead').value, note: $('rm-note').value.trim() };
+  const i = REM.findIndex(r => r.id === rec.id);
+  if (i >= 0) REM[i] = rec; else REM.push(rec);
+  const ok = saveRem(), was = !!remEdit;
+  setRemEdit(null); renderRem();
+  st.textContent = (was ? 'Збережено: ' : 'Додано: ') + rtitle(rec) + ' · ' + fD(rec.date) + (ok ? '' : ' (не вдалося зберегти в браузері — зробіть копію у файл)');
+});
+$('rm-cancel').addEventListener('click', () => { setRemEdit(null); $('rm-st').textContent = ''; });
+$('rm-list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const row = b.closest('.rmrow'), r = REM.find(x => x.id === row.dataset.id); if (!r) return;
+  const a = b.dataset.a;
+  if (a === 'edit') { setRemEdit(r); $('rm-legend').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  if (a === 'del') {
+    if (remDel !== r.id) { remDel = r.id; renderRem(); setTimeout(() => { if (remDel === r.id) { remDel = null; renderRem(); } }, 4000); return; }
+    REM = REM.filter(x => x.id !== r.id); remDel = null; saveRem(); if (remEdit === r.id) setRemEdit(null); renderRem(); $('rm-st').textContent = 'Нагадування видалено.'; return;
+  }
+  if (a === 'ics') await sendIcs([r], 'nagaduvannya-' + r.date + '.ics');
+});
+$('rm-all').addEventListener('click', () => sendIcs(REM.slice().sort((a, b) => a.date < b.date ? -1 : 1), 'nagaduvannya-ishr.ics'));
+
+/* .ics: подія на весь день у дату строку, сигнали о 09:00 за N, 7 і 1 день, у день строку */
+const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+function fold(line) {
+  const out = []; let s = Array.from(line);
+  out.push(s.splice(0, 30).join(''));
+  while (s.length) out.push(' ' + s.splice(0, 29).join(''));
+  return out;
+}
+const trig = n => n <= 0 ? 'PT9H' : n === 1 ? '-PT15H' : '-P' + (n - 1) + 'DT15H';
+function nextDay(iso) { const d = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) + 1)); return d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()); }
+function buildIcs(list) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalkulyator ISHR//UK', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  list.forEach(r => {
+    const t = rtitle(r), alarms = Array.from(new Set([r.lead, 7, 1, 0].filter(x => x <= r.lead))).sort((a, b) => b - a);
+    const desc = 'Нагадування з додатка «Калькулятор ІШР».' + (r.note ? ' ' + r.note : '');
+    [].push.apply(L, ['BEGIN:VEVENT', 'UID:rem-' + r.id + '@ishr', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + r.date.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + nextDay(r.date)]);
+    [].push.apply(L, fold('SUMMARY:' + icsEsc(t + ' — строк')));
+    [].push.apply(L, fold('DESCRIPTION:' + icsEsc(desc)));
+    L.push('TRANSP:TRANSPARENT');
+    alarms.forEach(n => {
+      L.push('BEGIN:VALARM', 'ACTION:DISPLAY');
+      [].push.apply(L, fold('DESCRIPTION:' + icsEsc(n > 0 ? t + ': ' + (n === 1 ? 'завтра' : 'через ' + n + ' ' + dayWord(n)) : t + ': сьогодні строк')));
+      L.push('TRIGGER:' + trig(n), 'END:VALARM');
+    });
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.join('\r\n') + '\r\n';
+}
+async function sendIcs(list, name) {
+  const st = $('rm-st');
+  if (!list.length) return;
+  try {
+    const res = await deliver(name, new TextEncoder().encode(buildIcs(list)), 'text/calendar');
+    st.textContent = res === 'cancelled' ? '' : 'Файл календаря готовий. Відкрийте його й підтвердьте «Додати в Календар».';
+  } catch (e) { st.textContent = 'Не вдалося створити файл: ' + errText(e); }
+}
+
+/* ---------- збережені PDF (IndexedDB) ---------- */
+let dbP = null;
+function pdfDb() {
+  if (dbP) return dbP;
+  dbP = new Promise((res, rej) => {
+    if (!window.indexedDB) { rej(new Error('IndexedDB недоступна')); return; }
+    const q = indexedDB.open('ishr-files', 1);
+    q.onupgradeneeded = () => { q.result.createObjectStore('pdf', { keyPath: 'id' }); };
+    q.onsuccess = () => res(q.result);
+    q.onerror = () => rej(q.error || new Error('IndexedDB'));
+  });
+  dbP.catch(() => { dbP = null; });
+  return dbP;
+}
+const idbDo = (mode, fn) => pdfDb().then(db => new Promise((res, rej) => {
+  const tx = db.transaction('pdf', mode), st = tx.objectStore('pdf'), rq = fn(st);
+  tx.oncomplete = () => res(rq && 'result' in rq ? rq.result : undefined);
+  tx.onerror = tx.onabort = () => rej(tx.error || new Error('IndexedDB'));
+}));
+const pdfAll = () => idbDo('readonly', s => s.getAll());
+const pdfPut = r => idbDo('readwrite', s => s.put(r));
+const pdfDelete = id => idbDo('readwrite', s => s.delete(id));
+const pdfClear = () => idbDo('readwrite', s => s.clear());
+const MAXPDF = 60;
+window.pdfSave = function (name, bytes, label) {
+  const copy = new Uint8Array(bytes).buffer.slice(0);   // копія одразу, до будь-якого await
+  const rec = { id: uid(), name: String(name), label: String(label || name), t: Date.now(), bytes: copy };
+  return pdfPut(rec).then(() => pdfAll()).then(all => {
+    const extra = all.sort((a, b) => b.t - a.t).slice(MAXPDF);
+    return Promise.all(extra.map(r => pdfDelete(r.id)));
+  }).then(() => { try { renderPdfs(); } catch (e) {} }).catch(() => {});
+};
+let pdfDel = null;
+async function renderPdfs() {
+  const box = $('pf-list');
+  let list;
+  try { list = (await pdfAll()).sort((a, b) => b.t - a.t); }
+  catch (e) { box.innerHTML = '<p class="note">Збереження PDF у цьому вікні недоступне. PDF усе одно можна створювати й надсилати.</p>'; $('pf-clear').disabled = true; return; }
+  $('pf-clear').disabled = !list.length;
+  const total = list.reduce((s, r) => s + r.bytes.byteLength, 0);
+  $('pf-sum').textContent = list.length ? 'Збережено: ' + list.length + ' · ' + fmtSize(total) + '. Зберігається останні ' + MAXPDF + '.' : '';
+  box.innerHTML = list.length ? list.map(r => {
+    const del = pdfDel === r.id;
+    return '<div class="pfrow" data-id="' + esc(r.id) + '"><span class="t"><b>' + esc(r.label) + '</b></span><small>' + fmtDT(r.t) + ' · ' + fmtSize(r.bytes.byteLength) + ' · ' + esc(r.name) + '</small>' +
+      '<span class="sbtn"><button type="button" class="primary" data-a="share">Поділитися / зберегти</button>' + (isStandalone() ? '' : '<button type="button" data-a="view">Переглянути</button>') +
+      '<button type="button" data-a="del"' + (del ? ' class="confirm"' : '') + '>' + (del ? 'Підтвердити видалення' : 'Видалити') + '</button></span></div>';
+  }).join('') : '<p class="note">Збережених PDF ще немає. Кожен PDF, який ви створюєте в розділах «Безпечна висота», «Паливо» і «Наліт», потрапляє сюди автоматично.</p>';
+}
+$('pf-list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const id = b.closest('.pfrow').dataset.id, a = b.dataset.a, st = $('pf-st');
+  try {
+    if (a === 'del') {
+      if (pdfDel !== id) { pdfDel = id; renderPdfs(); setTimeout(() => { if (pdfDel === id) { pdfDel = null; renderPdfs(); } }, 4000); return; }
+      pdfDel = null; await pdfDelete(id); st.textContent = 'PDF видалено.'; renderPdfs(); return;
+    }
+    const r = (await pdfAll()).find(x => x.id === id); if (!r) return;
+    if (a === 'view') { window.open(URL.createObjectURL(new Blob([r.bytes], { type: 'application/pdf' })), '_blank'); return; }
+    const res = await deliver(r.name, new Uint8Array(r.bytes), 'application/pdf', false);
+    st.textContent = res === 'cancelled' ? '' : 'Готово.';
+  } catch (err) { st.textContent = 'Не вдалося: ' + errText(err); }
+});
+let clrTimer = null;
+$('pf-clear').addEventListener('click', async () => {
+  const b = $('pf-clear');
+  if (b.textContent === 'Видалити всі') { b.textContent = 'Підтвердити: видалити всі'; clrTimer = setTimeout(() => { b.textContent = 'Видалити всі'; }, 4000); return; }
+  clearTimeout(clrTimer); b.textContent = 'Видалити всі';
+  try { await pdfClear(); $('pf-st').textContent = 'Усі збережені PDF видалено.'; } catch (e) { $('pf-st').textContent = 'Не вдалося: ' + errText(e); }
+  renderPdfs();
+});
+
+/* ---------- повна резервна копія ---------- */
+const b64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+const ALLBK = 'ishr-all-bk';
+async function buildBackup(withPdf) {
+  const data = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('ishr-') === 0 && !/-bk$/.test(k) && k !== 'ishr-tab') data[k] = localStorage.getItem(k); } } catch (e) {}
+  const out = { app: 'ishr-all', v: 1, created: new Date().toISOString(), version: APP_VERSION, data };
+  if (withPdf) { try { out.pdfs = (await pdfAll()).map(r => ({ id: r.id, name: r.name, label: r.label, t: r.t, b64: b64(r.bytes) })); } catch (e) { out.pdfs = []; } }
+  return out;
+}
+function backupStale() {
+  const has = ['ishr-log-v1', 'ishr-routes-v1', 'ishr-rem-v1'].some(k => { const v = LS.get(k); return v && v.length > 40; });
+  if (!has) return false;
+  const t = +LS.get(ALLBK);
+  return !t || (Date.now() - t) / 86400000 > 30;
+}
+function updBkLine() {
+  const t = +LS.get(ALLBK);
+  $('bk-last').textContent = t ? 'Остання повна копія: ' + fmtDT(t) + '.' : 'Повну копію ще не зберігали.';
+}
+$('bk-save').addEventListener('click', async () => {
+  const st = $('bk-st'), btn = $('bk-save'); btn.disabled = true; st.textContent = 'Готую копію…';
+  try {
+    const o = await buildBackup($('bk-pdf').checked);
+    const res = await deliver('ishr-povna-kopiya-' + todayIso() + '.json', new TextEncoder().encode(JSON.stringify(o)), 'application/json');
+    if (res !== 'cancelled') { LS.set(ALLBK, String(Date.now())); LS.set('ishr-log-bk', String(Date.now())); updBkLine(); renderBanner(); }
+    st.textContent = res === 'cancelled' ? '' : 'Копію збережено' + (o.pdfs ? ' (разом із PDF: ' + o.pdfs.length + ')' : '') + '. Покладіть файл у «Файли» або iCloud.';
+  } catch (e) { st.textContent = 'Не вдалося зберегти: ' + errText(e); }
+  btn.disabled = false;
+});
+const mergeById = (have, add) => { const ids = new Set(have.map(x => x && x.id)); let n = 0; add.forEach(x => { if (x && !ids.has(x.id)) { have.push(x); n++; } }); return n; };
+$('bk-file').addEventListener('change', async e => {
+  const st = $('bk-st'), file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  try {
+    const j = JSON.parse(await file.text()), rep = [];
+    if (j && j.app === 'ishr-log' && Array.isArray(j.flights)) rep.push('наліт: +' + window.__logMerge(j));
+    else if (j && j.app === 'ishr-all' && j.data && typeof j.data === 'object') {
+      const d = j.data, pj = k => { try { return JSON.parse(d[k]); } catch (e) { return null; } };
+      const lg = pj('ishr-log-v1'); if (lg && Array.isArray(lg.flights)) rep.push('наліт: +' + window.__logMerge(lg));
+      const rt = pj('ishr-routes-v1');
+      if (rt && typeof rt === 'object') {
+        let cur = {}; try { cur = JSON.parse(LS.get('ishr-routes-v1') || '{}') || {}; } catch (e2) {}
+        let n = 0; Object.keys(rt).forEach(sc => { if (Array.isArray(rt[sc])) { cur[sc] = Array.isArray(cur[sc]) ? cur[sc] : []; n += mergeById(cur[sc], rt[sc]); } });
+        LS.set('ishr-routes-v1', JSON.stringify(cur)); rep.push('збережені розрахунки: +' + n);
+      }
+      const rm = pj('ishr-rem-v1'); if (Array.isArray(rm)) { const n = mergeById(REM, rm); REM = loadRemFrom(REM); saveRem(); rep.push('нагадування: +' + n); }
+      if (!LS.get('ishr-theme') && d['ishr-theme']) LS.set('ishr-theme', d['ishr-theme']);
+      if (!LS.get('ishr-plan-v1') && d['ishr-plan-v1']) { LS.set('ishr-plan-v1', d['ishr-plan-v1']); rep.push('план зв’язку й примітки'); }
+      if (Array.isArray(j.pdfs) && j.pdfs.length) {
+        const have = new Set((await pdfAll()).map(r => r.id)); let n = 0;
+        for (const p of j.pdfs) if (p && p.id && p.b64 && !have.has(p.id)) { await pdfPut({ id: String(p.id), name: String(p.name || 'file.pdf'), label: String(p.label || p.name || ''), t: +p.t || Date.now(), bytes: unb64(p.b64) }); n++; }
+        rep.push('PDF: +' + n);
+      }
+    } else throw new Error('Це не файл копії цього додатка.');
+    st.textContent = 'Відновлено (додано нове, наявне не стерто) — ' + rep.join(', ') + '. Оновлюю сторінку…';
+    setTimeout(() => location.reload(), 1600);
+  } catch (err) { st.textContent = 'Не вдалося завантажити: ' + (err && err.message ? err.message : err); }
+});
+function loadRemFrom(a) { return a.filter(r => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date)); }
+
+/* ---------- оновлення й сховище ---------- */
+$('app-ver').textContent = 'Встановлена версія: ' + APP_VERSION;
+let swUpdated = false;
+function showUpBanner(text) { const b = $('upban'); b.hidden = false; b.querySelector('span').textContent = text; }
+$('upban').querySelector('button').addEventListener('click', () => location.reload());
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !swUpdated) { swUpdated = true; showUpBanner('Встановлено нову версію додатка.'); } });
+  navigator.serviceWorker.getRegistration().then(r => { if (r) r.update().catch(() => {}); }).catch(() => {});
+}
+async function hardUpdate() {
+  try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } catch (e) {}
+  try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}
+  location.replace(location.pathname + '?u=' + Date.now());
+}
+$('up-check').addEventListener('click', async () => {
+  const st = $('up-st'), go = $('up-go'); go.hidden = true;
+  if (navigator.onLine === false) { st.textContent = 'Немає інтернету: перевірити оновлення неможливо.'; return; }
+  st.textContent = 'Перевіряю…';
+  try {
+    const r = await fetch('index.html?_=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const m = /const APP_VERSION = '([^']+)'/.exec(await r.text());
+    if (!m) throw new Error('не вдалося визначити версію');
+    if (m[1] === APP_VERSION) st.textContent = 'У вас остання версія: ' + APP_VERSION + '.';
+    else { st.textContent = 'Є нова версія: ' + m[1] + '. Ваші дані й записи залишаться.'; go.hidden = false; }
+  } catch (e) { st.textContent = 'Не вдалося перевірити: ' + (e && e.message ? e.message : e); }
+});
+$('up-go').addEventListener('click', () => { $('up-st').textContent = 'Оновлюю…'; hardUpdate(); });
+async function storageInfo() {
+  const el = $('st-info'); let t = [];
+  try {
+    if (navigator.storage && navigator.storage.persist) { let p = await navigator.storage.persisted(); if (!p) p = await navigator.storage.persist(); t.push(p ? 'Сховище захищене від автоочищення.' : 'Сховище не захищене від автоочищення системою — робіть копії.'); }
+    if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); if (e && e.usage != null) t.push('Використано ' + fmtSize(e.usage) + '.'); }
+  } catch (e) {}
+  el.textContent = t.join(' ');
+}
+
+/* ---------- банер угорі ---------- */
+function renderBanner() {
+  const el = $('remban'), items = [];
+  REM.map(r => ({ r, n: left(r) })).filter(x => x.n <= x.r.lead).sort((a, b) => a.n - b.n).forEach(x =>
+    items.push({ cls: x.n < 0 ? 'over' : x.n <= 7 ? 'soon' : '', txt: cap(leftText(x.n)) + ': ' + rtitle(x.r) + ' (' + fD(x.r.date) + ')' }));
+  if (backupStale()) items.push({ cls: '', txt: 'Давно не зберігали повну копію даних. Відкрийте «Ще» → «Резервна копія».' });
+  el.hidden = !items.length || bannerOff;
+  el.innerHTML = items.length ? items.map(i => '<div class="rbn ' + i.cls + '" role="button" tabindex="0">' + esc(i.txt) + '</div>').join('') + '<button type="button" class="rbx" aria-label="Сховати до наступного відкриття">Сховати</button>' : '';
+}
+$('remban').addEventListener('click', e => {
+  if (e.target.closest('.rbx')) { bannerOff = true; renderBanner(); return; }
+  if (e.target.closest('.rbn')) { $('tab-more').click(); }
+});
+$('remban').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('rbn')) { e.preventDefault(); $('tab-more').click(); } });
+
+/* вихід у «Ще» з інших вкладок: пункт «Копія» */
+window.__more = { buildIcs, REM: () => REM, buildBackup, pdfAll, pdfPut, renderPdfs, applyTheme, left, leftText };
+
+renderRem(); renderPdfs(); updBkLine(); storageInfo();
+})();
+
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 
