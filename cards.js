@@ -12,7 +12,7 @@ const tbl=(hdr,rows)=>({k:'tbl',hdr,rows});                  // simple table
 const COL='Важіль «крок-газ»',CYC='Ручка керування',PED='Педалі',TWG='Корекція',RBR='Гальмо несучого гвинта';
 
 const PROTO=[
-{id:'3.2',n:'3.2',ua:'Відмова (зупинка) двигуна',en:'Engine flame-out',tags:'flame-out відмова двигуна зупинка самообертання авторотація запуск у польоті relight autorotation',pages:['cards/p-052.jpg','cards/p-053.jpg','cards/p-054.jpg'],sec:[
+{id:'3.2',n:'3.2',ua:'Відмова (зупинка) двигуна',en:'Engine flame-out',tags:'flame-out відмова двигуна зупинка самообертання авторотація запуск у польоті relight autorotation',pages:['p-052.jpg','p-053.jpg','p-054.jpg'],sec:[
  {t:'Крейсерський політ · над сушею',sy:'Двигун зупинився у польоті. Вертоліт переходить на самообертання несучого гвинта (авторотацію).',ms:'<b>Перші дії:</b> зменшити крок-газ і виставити швидкість Vy. Далі — заход проти вітру та посадка на самообертанні.',f:[
   s(1,'col',COL,'ЗМЕНШИТИ','щоб NR (оберти несучого гвинта) залишалися в нормальному діапазоні',1),s(2,'spd','Приладова швидкість (IAS)','ВСТАНОВИТИ Vy','',1),
   ph('Якщо втрачено тягу рульового гвинта'),s(3,'twg',TWG,'положення IDLE'),t(4,'Вивести вертоліт проти вітру на кінцевому заході.'),
@@ -33,7 +33,7 @@ const PROTO=[
  {t:'Запуск у польоті',sy:'Повторний запуск двигуна у польоті. Залежить від висоти й причини зупинки.',ms:'Потрібно <b>щонайменше 1000 ft (300 м)</b> висоти.',f:[
   s(1,'sw','FUEL P або FUEL PUMP*','ON'),s(2,'sw','GENE','OFF'),s(3,'sw','Селектор запуску двигуна','OFF, потім ON'),
   note('Далі запуск іде автоматично, щойно N1 < 10 %.'),ph('Після запуску'),s(4,'sw','GENE','ON'),s(5,'sw','FUEL P або FUEL PUMP*','OFF'),note('(*) Після доопрацювання MOD 07-4280.')]}]},
-{id:'3.4',n:'3.4',ua:'Дим у кабіні',en:'Smoke in the cabin',tags:'дим задимленість пожежа кабіна smoke cabin fire batt gene avionics emer shed',pages:['cards/p-057.jpg','cards/p-058.jpg'],sec:[
+{id:'3.4',n:'3.4',ua:'Дим у кабіні',en:'Smoke in the cabin',tags:'дим задимленість пожежа кабіна smoke cabin fire batt gene avionics emer shed',pages:['p-057.jpg','p-058.jpg'],sec:[
  {t:'Джерело невідоме',sy:'Дим у кабіні, причину визначити не вдалося.',ms:'<b>Перші дії:</b> вимкнути обігрів і протизапотівання, потім BATT у положення EMER SHED.',f:[
   s(0,'sw','Обігрів і протизапотівання','OFF','',1),
   br('Дим зник?',[
@@ -49,7 +49,7 @@ const PROTO=[
  {t:'Після вогнегасника',sy:'Кабінний вогнегасник було використано.',ms:'',f:[t(1,'Уникати вдихання вогнегасної речовини, наскільки можливо.'),t(2,'Провітрити кабіну.')]}]}
 ];
 const PART_partA_js=[
-{id:'3.1',n:'3.1',ua:'Аварійні процедури: загальне і звукові сигнали',en:'Emergency procedures: general and audio warnings',tags:'аварійні процедури загальне рекомендації land immediately as soon as possible practicable continue flight звукові сигнали звуковий сигнал horn gong continuous tone intermittent tone NR 360 410 285 310 Hz гонг тон',pages:['cards/p-050.jpg','cards/p-051.jpg'],sec:[
+{id:'3.1',n:'3.1',ua:'Аварійні процедури: загальне і звукові сигнали',en:'Emergency procedures: general and audio warnings',tags:'аварійні процедури загальне рекомендації land immediately as soon as possible practicable continue flight звукові сигнали звуковий сигнал horn gong continuous tone intermittent tone NR 360 410 285 310 Hz гонг тон',pages:['p-050.jpg','p-051.jpg'],sec:[
  {t:'Що означають рекомендації',sy:'Під час аварійної процедури FM дає одну з чотирьох рекомендацій про те, коли і як садити вертоліт.',ms:'',f:[
   rec('now'),p('Зрозуміло без пояснень.'),
   rec('asap'),p('Аварійні умови термінові й вимагають посадки на найближчому майданчику, де можна виконати безпечну посадку.'),
@@ -73,7 +73,7 @@ const PART_partA_js=[
   s(null,'col',COL,'ЗБІЛЬШИТИ','щоб утримати NR у нормальному робочому діапазоні',1),
   p('<b>Застосувати процедуру відповідно до ситуації.</b>')]}
 ]},
-{id:'3.3',n:'3.3',ua:'Відмови рульового гвинта',en:'Tail rotor failures',tags:'рульовий гвинт відмова tail rotor failure втрата тяги втрата керування педалі заклинювання yaw guiding ACCU TST IDLE Vy ковзання sideslip посадка з пробігом running landing HV діаграма',pages:['cards/p-055.jpg','cards/p-056.jpg'],sec:[
+{id:'3.3',n:'3.3',ua:'Відмови рульового гвинта',en:'Tail rotor failures',tags:'рульовий гвинт відмова tail rotor failure втрата тяги втрата керування педалі заклинювання yaw guiding ACCU TST IDLE Vy ковзання sideslip посадка з пробігом running landing HV діаграма',pages:['p-055.jpg','p-056.jpg'],sec:[
  {t:'1.1 Висіння IGE (або OGE в межах HV)',sy:'Повна втрата тяги рульового гвинта: вертоліт обертається вліво зі швидкістю, що залежить від потужності й поступальної швидкості на момент відмови. Тут — висіння в зоні впливу землі (IGE) або поза нею, але в межах діаграми HV.',ms:'<b>Перші дії:</b> Корекція — IDLE, потім збільшити крок-газ, щоб пом’якшити дотик.',f:[
   warn('<b>Увага.</b> Безпечну посадку на самообертанні <b>не гарантовано</b> при відмові на висінні OGE нижче верхньої точки діаграми HV (розділ 5.1) або в обмеженому просторі.'),
   rec('now'),
@@ -107,7 +107,7 @@ const PART_partA_js=[
   p('Виконати пологий заход з невеликим ковзанням вліво. Виконати посадку з пробігом. Ковзання поступово зменшуватиметься зі зменшенням швидкості та при додаванні крок-газу для пом’якшення посадки.'),
   note('<b>Примітка.</b> Посадку полегшує складова вітру справа (RH wind component).')]}
 ]},
-{id:'3.7',n:'3.7',ua:'Різні відмови, не показані на CWP',en:'Various warnings, failures and incidents not indicated on the CWP',tags:'різні відмови не на CWP гальмо несучого гвинта rotor brake inoperative servojam hardover flight control гідравліка hydraulic cut-off HYDR bleed valve клапан відбору повітря GOV ICS GMA 350H COM 1 servo transparency прозорість сервоприводів',pages:['cards/p-080.jpg','cards/p-081.jpg','cards/p-082.jpg'],sec:[
+{id:'3.7',n:'3.7',ua:'Різні відмови, не показані на CWP',en:'Various warnings, failures and incidents not indicated on the CWP',tags:'різні відмови не на CWP гальмо несучого гвинта rotor brake inoperative servojam hardover flight control гідравліка hydraulic cut-off HYDR bleed valve клапан відбору повітря GOV ICS GMA 350H COM 1 servo transparency прозорість сервоприводів',pages:['p-080.jpg','p-081.jpg','p-082.jpg'],sec:[
  {t:'1 Гальмо несучого гвинта не діє',sy:'Гальмо несучого гвинта не працює — гвинт зупиняється сам.',ms:'',f:[
   warn('<b>Увага.</b> Чекати повної зупинки несучого гвинта, перш ніж залишати вертоліт.'),
   ph('Зупинка гвинта при вітрі'),
@@ -148,7 +148,7 @@ const PART_partA_js=[
 ];
 
 const PART_partB_js=[
-{id:'3.5',n:'3.5',ua:'Відмови VEMD, повідомлення на VEMD, неправильні показання NR/N2 та параметрів',en:'VEMD failures, caution messages on VEMD, abnormal NR/N2 and parameter indications',tags:'VEMD екран відмова повідомлення NR N2 FLI N1 TOT TRQ torquemeter oil temperature pressure ENG P U/BUS I/GEN GENE BATT TEMP over voltage under voltage lane crosstalk overlimit GPS scroll масло тиск температура напруга генератор',pages:['cards/p-059.jpg','cards/p-060.jpg','cards/p-061.jpg','cards/p-062.jpg','cards/p-063.jpg','cards/p-064.jpg','cards/p-065.jpg'],sec:[
+{id:'3.5',n:'3.5',ua:'Відмови VEMD, повідомлення на VEMD, неправильні показання NR/N2 та параметрів',en:'VEMD failures, caution messages on VEMD, abnormal NR/N2 and parameter indications',tags:'VEMD екран відмова повідомлення NR N2 FLI N1 TOT TRQ torquemeter oil temperature pressure ENG P U/BUS I/GEN GENE BATT TEMP over voltage under voltage lane crosstalk overlimit GPS scroll масло тиск температура напруга генератор',pages:['p-059.jpg','p-060.jpg','p-061.jpg','p-062.jpg','p-063.jpg','p-064.jpg','p-065.jpg'],sec:[
  {t:'1 Відмова екранів VEMD',sy:'Вийшов з ладу один або обидва екрани VEMD.',ms:'',f:[
   ph('Відмова одного екрана'),
   s(1,'sw','[OFF1] або [OFF2]','OFF','вимкнути відмовивший екран'),
@@ -238,7 +238,7 @@ const PART_partB_js=[
 ];
 
 const PART_partC1_js=[
-{id:'3.6.1',n:'3.6.1',ua:'Табло CWP: двигун',en:'CWP alarms: Engine alarms',tags:'CWP табло двигун engine alarms ENG FIRE пожежа двигуна GOV регулятор FADEC EBCAU аварійний режим ENG P тиск оливи TWT GRIP корекція ENG CHIP стружка метал олива двигуна RC b EMER SW FUEL P 07.4280',pages:['cards/p-066.jpg','cards/p-067.jpg','cards/p-068.jpg','cards/p-069.jpg','cards/p-074.jpg'],sec:[
+{id:'3.6.1',n:'3.6.1',ua:'Табло CWP: двигун',en:'CWP alarms: Engine alarms',tags:'CWP табло двигун engine alarms ENG FIRE пожежа двигуна GOV регулятор FADEC EBCAU аварійний режим ENG P тиск оливи TWT GRIP корекція ENG CHIP стружка метал олива двигуна RC b EMER SW FUEL P 07.4280',pages:['p-066.jpg','p-067.jpg','p-068.jpg','p-069.jpg','p-074.jpg'],sec:[
  {t:'ENG FIRE',sy:'Червоний сигнал ENG FIRE: пожежа в моторному відсіку.',ms:'<b>Перші дії залежать від етапу.</b> У польоті: крок-газ ЗМЕНШИТИ, швидкість Vy, самообертання, аварійний важіль відсічки палива — НАЗАД (AFT).',f:[
   note('Існує умовна редакція цього параграфа (RC b, p.74) — див. вкладку «ENG FIRE (RC b)».'),
   ph('Під час запуску'),
@@ -336,7 +336,7 @@ const PART_partC1_js=[
   p('Заход і посадка — на малій потужності. Бути готовим до втрати потужності двигуна.'),
   note('<b>Примітка.</b> ЗЛІТ ЗАБОРОНЕНО, доки не виконано перевірки, зазначені в посібнику з технічного обслуговування виробника двигуна.')]}
 ]},
-{id:'3.6.2',n:'3.6.2',ua:'Табло CWP: трансмісія',en:'CWP alarms: Transmission alarms',tags:'CWP табло трансмісія transmission alarms MGB P тиск оливи головного редуктора MGB TEMP температура редуктора MGB CHIP TGB CHIP стружка метал олива редуктор рульовий гвинт Vy',pages:['cards/p-070.jpg'],sec:[
+{id:'3.6.2',n:'3.6.2',ua:'Табло CWP: трансмісія',en:'CWP alarms: Transmission alarms',tags:'CWP табло трансмісія transmission alarms MGB P тиск оливи головного редуктора MGB TEMP температура редуктора MGB CHIP TGB CHIP стружка метал олива редуктор рульовий гвинт Vy',pages:['p-070.jpg'],sec:[
  {t:'MGB P',sy:'Червоний сигнал MGB P: низький тиск оливи головного редуктора (MGB) — менше 1 bar (14.5 psi).',ms:'<b>Перша дія:</b> зменшити потужність важелем «крок-газ».',f:[
   s(null,'col',COL,'ЗМЕНШИТИ ПОТУЖНІСТЬ','',1),
   rec('asap'),
@@ -358,7 +358,7 @@ const PART_partC1_js=[
 ];
 
 const PART_partC2_js=[
-{id:'3.6.3',n:'3.6.3',ua:'Табло CWP: гідравліка',en:'CWP alarms: Hydraulic alarms',tags:'CWP табло гідравліка гідравлічний тиск HYDR hydraulic pressure ACCU TST accumulator гідроакумулятор hydraulic cut-off безпечна швидкість 40 60 KIAS відмова гідросистеми',pages:['cards/p-071.jpg','cards/p-072.jpg'],sec:[
+{id:'3.6.3',n:'3.6.3',ua:'Табло CWP: гідравліка',en:'CWP alarms: Hydraulic alarms',tags:'CWP табло гідравліка гідравлічний тиск HYDR hydraulic pressure ACCU TST accumulator гідроакумулятор hydraulic cut-off безпечна швидкість 40 60 KIAS відмова гідросистеми',pages:['p-071.jpg','p-072.jpg'],sec:[
  {t:'HYDR',sy:'Червоний сигнал HYDR: втрата гідравлічного тиску або низький гідравлічний тиск.',ms:'<b>Не натискати [ACCU TST]!</b> Далі — залежно від етапу: біля землі (якщо посадка можлива протягом 30 с) — сісти як зазвичай; у польоті — крен менше 30°, без різких маневрів, швидкість 40–60 KIAS.',f:[
   warn('<b>Увага.</b> НЕ НАТИСКАТИ КНОПКУ [ACCU TST] — ЦЕ ЗНИЗИТЬ ТИСК У КОМПЕНСАТОРІ НАВАНТАЖЕННЯ КАНАЛУ КУРСУ (YAW LOAD COMPENSATOR), І ЗУСИЛЛЯ НА ПЕДАЛЯХ СТАНУТЬ ВЕЛИКИМИ.'),
   warn('<b>Увага.</b> НЕВИКОНАННЯ НАСТУПНОЇ ПРОЦЕДУРИ МОЖЕ ПРИЗВЕСТИ ДО ВТРАТИ КЕРУВАННЯ.'),
@@ -392,7 +392,7 @@ const PART_partC2_js=[
   s(null,'twg',TWG,'положення IDLE'),
   t(null,'Виконати процедуру вимкнення двигуна (Shutdown procedure).')]}
  ]},
-{id:'3.6.4',n:'3.6.4',ua:'Табло CWP: електрика',en:'CWP alarms: Electrical alarms',tags:'CWP табло електрика BATT TEMP BATT GENE INV battery generator inverter акумулятор генератор інвертор температура акумулятора напруга шини U bus Umax RST AFCS змінний струм постійний струм DC AC',pages:['cards/p-073.jpg','cards/p-076.jpg'],sec:[
+{id:'3.6.4',n:'3.6.4',ua:'Табло CWP: електрика',en:'CWP alarms: Electrical alarms',tags:'CWP табло електрика BATT TEMP BATT GENE INV battery generator inverter акумулятор генератор інвертор температура акумулятора напруга шини U bus Umax RST AFCS змінний струм постійний струм DC AC',pages:['p-073.jpg','p-076.jpg'],sec:[
  {t:'BATT TEMP',sy:'Червоний сигнал BATT TEMP: температура акумулятора вище максимальної.',ms:'<b>Перші дії:</b> [BATT] — OFF, потім перевірити напругу шини U.',f:[
   s(1,'sw','[BATT]','OFF','',1),
   s(2,'sw','Напруга шини U (U bus voltage)','ПЕРЕВІРИТИ'),
@@ -448,7 +448,7 @@ const PART_partC2_js=[
 ];
 
 const PART_partC3_js=[
-{id:'3.6.5',n:'3.6.5',ua:'Табло CWP: паливо',en:'CWP alarms: Fuel alarms',tags:'CWP табло паливо fuel FUEL FUEL P FUEL FILT фільтр тиск палива залишок палива fuel quantity low fuel pressure filter pre-clogged 48 kg',pages:['cards/p-077.jpg','cards/p-078.jpg'],sec:[
+{id:'3.6.5',n:'3.6.5',ua:'Табло CWP: паливо',en:'CWP alarms: Fuel alarms',tags:'CWP табло паливо fuel FUEL FUEL P FUEL FILT фільтр тиск палива залишок палива fuel quantity low fuel pressure filter pre-clogged 48 kg',pages:['p-077.jpg','p-078.jpg'],sec:[
  {t:'FUEL',sy:'Жовтий сигнал FUEL: залишок палива менше 48 kg (106 lb).',ms:'',f:[
   rec('asap'),
   note('<b>Примітка.</b> На режимі MCP залишається 15 хв польоту.'),
@@ -472,7 +472,7 @@ const PART_partC3_js=[
   note('Досягнуто рівня 1 попереднього засмічення паливного фільтра.'),
   p('<b>До технічного обслуговування можна виконати один політ тривалістю не більше 3 годин.</b>')]}
 ]},
-{id:'3.6.6',n:'3.6.6',ua:'Табло CWP: різне',en:'CWP alarms: Miscellaneous alarms',tags:'CWP табло різне miscellaneous PITOT HORN DOOR INST LIGHT обігрів ПВД звукова сигналізація двері вантажний відсік підсвічування приладів pitot heating aural warning cargo door instrument lighting',pages:['cards/p-079.jpg'],sec:[
+{id:'3.6.6',n:'3.6.6',ua:'Табло CWP: різне',en:'CWP alarms: Miscellaneous alarms',tags:'CWP табло різне miscellaneous PITOT HORN DOOR INST LIGHT обігрів ПВД звукова сигналізація двері вантажний відсік підсвічування приладів pitot heating aural warning cargo door instrument lighting',pages:['p-079.jpg'],sec:[
  {t:'PITOT',sy:'Жовтий сигнал PITOT: обігрів трубки Піто (приймача повітряного тиску) не працює.',ms:'',f:[
   s(1,'sw','[PITOT]','ПЕРЕВІРИТИ, що ON'),
   br('[PITOT] у положенні ON?',[s(null,'sw','[PITOT]','ON')],[s(null,'spd','Покажчик швидкості (airspeed indicator)','КОНТРОЛЮВАТИ')]),
@@ -491,7 +491,7 @@ const PART_partC3_js=[
 ];
 
 const PART_partD1_js=[
-{id:'4.1',n:'4.1',ua:'Загальні положення (нормальні процедури)',en:'General',tags:'загальні положення планування польоту обмеження маса центрування зліт посадка general flight planning weight balance limitations нормальні процедури',pages:['cards/p-085.jpg'],sec:[
+{id:'4.1',n:'4.1',ua:'Загальні положення (нормальні процедури)',en:'General',tags:'загальні положення планування польоту обмеження маса центрування зліт посадка general flight planning weight balance limitations нормальні процедури',pages:['p-085.jpg'],sec:[
  {t:'Загальне',sy:'Розділ містить інструкції та процедури експлуатації вертольота — від планування до зупинки після посадки.',ms:'',f:[
   p('Розділ містить інструкції та процедури експлуатації вертольота: від етапу планування, через фактичні умови польоту, до закріплення (зупинки) вертольота після посадки.'),
   p('Процедури розраховані на нормальні та стандартні умови. Потрібні дані з інших розділів дано посиланнями, де це доречно.'),
@@ -515,7 +515,7 @@ const PART_partD1_js=[
   t(null,'Перевірити положення центру ваги (CG) вертольота.'),
   t(null,'Переконатися, що обмеження за масою та центруванням із РОЗДІЛУ 2 не перевищено.')]}
 ]},
-{id:'4.2',n:'4.2',ua:'Передпольотний огляд',en:'Preflight check',tags:'передпольотний огляд чек-лист зовнішній огляд внутрішній огляд між польотами preflight check exterior interior turn around station OP-4811 pre-flight',pages:['cards/p-086.jpg','cards/p-087.jpg','cards/p-088.jpg','cards/p-089.jpg'],sec:[
+{id:'4.2',n:'4.2',ua:'Передпольотний огляд',en:'Preflight check',tags:'передпольотний огляд чек-лист зовнішній огляд внутрішній огляд між польотами preflight check exterior interior turn around station OP-4811 pre-flight',pages:['p-086.jpg','p-087.jpg','p-088.jpg','p-089.jpg'],sec:[
  {t:'Перед оглядом',sy:'Загальні вимоги перед початком передпольотного огляду.',ms:'',f:[
   t(null,'Переконатися, що виконано всі технічні роботи, необхідні для льотної придатності.'),
   t(null,'Цей передпольотний огляд можна виконувати без відкривання капотів, якщо вертоліт не стояв на стоянці понад 2 доби і немає видимого витоку чи сумніву.'),
@@ -629,7 +629,7 @@ const OTHER='Решту кроків див. на інших вкладках ц
 
 return [
 // =====================================================================
-{id:'4.3.1',n:'4.3.1',ua:'Передстартова перевірка двигуна (основна редакція)',en:'Engine prestart check',tags:'запуск передстартова перевірка двигуна кабіна ремені гальмо гвинта корекція IDLE CWP VEMD W/LT TST FIRE TST ACCU TST педалі ручка важіль RC f RC g start up engine prestart check cockpit',pages:['cards/p-090.jpg','cards/p-093.jpg','cards/p-096.jpg','cards/p-097.jpg','cards/p-098.jpg'],sec:[
+{id:'4.3.1',n:'4.3.1',ua:'Передстартова перевірка двигуна (основна редакція)',en:'Engine prestart check',tags:'запуск передстартова перевірка двигуна кабіна ремені гальмо гвинта корекція IDLE CWP VEMD W/LT TST FIRE TST ACCU TST педалі ручка важіль RC f RC g start up engine prestart check cockpit',pages:['p-090.jpg','p-093.jpg','p-096.jpg','p-097.jpg','p-098.jpg'],sec:[
  {t:'Кроки 1–4: кабіна, керування',sy:'Початок передстартової перевірки (FM 4.3 § 1): крісла, ремені, гальмо несучого гвинта, кран палива, корекція, гідравліка.',ms:'',f:[
   note('Передстартова перевірка йде за порядком кроків 1→18 по вкладках: «Кроки 1–4» → «Кроки 5–12» → «Кроки 13–14» → «Кроки 15–18». Умовні редакції RC b і RC d — окремі картки 4.3.2 і 4.3.3; RC f / RC g — останні дві вкладки цієї картки.'),
   ...SEAT,...S1
@@ -661,7 +661,7 @@ return [
  ]}
 ]},
 // =====================================================================
-{id:'4.3.2',n:'4.3.2',ua:'Передстартова перевірка двигуна — умовна редакція RC b',en:'Engine prestart check (RC b)',tags:'запуск передстартова перевірка RC b умовна редакція EMER SW BAT/EPU DCT/BAT тест освітлення ICS GPS W/LT TST FIRE TST ACCU TST CWP VEMD engine prestart check MOD 07.4280',pages:['cards/p-091.jpg','cards/p-092.jpg'],sec:[
+{id:'4.3.2',n:'4.3.2',ua:'Передстартова перевірка двигуна — умовна редакція RC b',en:'Engine prestart check (RC b)',tags:'запуск передстартова перевірка RC b умовна редакція EMER SW BAT/EPU DCT/BAT тест освітлення ICS GPS W/LT TST FIRE TST ACCU TST CWP VEMD engine prestart check MOD 07.4280',pages:['p-091.jpg','p-092.jpg'],sec:[
  {t:'Кроки 1–4: кабіна, керування',sy:'Умовна редакція RC b передстартової перевірки (FM 4.3 § 1): крісла, ремені, гальмо гвинта, кран палива, корекція, гідравліка.',ms:'',f:[
   RCNOTE('RC b','MOD 07.4280',' Нумерація кроків у цій редакції — 1–19.'),
   ...SEAT,...S1
@@ -685,7 +685,7 @@ return [
  ]}
 ]},
 // =====================================================================
-{id:'4.3.3',n:'4.3.3',ua:'Передстартова перевірка двигуна — умовна редакція RC d',en:'Engine prestart check (RC d)',tags:'запуск передстартова перевірка RC d умовна редакція ICS GPS ACCU TST W/LT TST FIRE TST CWP VEMD engine prestart check MOD 07.4654',pages:['cards/p-094.jpg','cards/p-099.jpg','cards/p-095.jpg'],sec:[
+{id:'4.3.3',n:'4.3.3',ua:'Передстартова перевірка двигуна — умовна редакція RC d',en:'Engine prestart check (RC d)',tags:'запуск передстартова перевірка RC d умовна редакція ICS GPS ACCU TST W/LT TST FIRE TST CWP VEMD engine prestart check MOD 07.4654',pages:['p-094.jpg','p-099.jpg','p-095.jpg'],sec:[
  {t:'Кроки 1–4: кабіна, керування',sy:'Умовна редакція RC d передстартової перевірки (FM 4.3 § 1): крісла, ремені, гальмо гвинта, кран палива, корекція, гідравліка.',ms:'',f:[
   RCNOTE('RC d','MOD 07.4654',' Нумерація кроків у цій редакції — 1–19. Кроки 1–13 надруковано двічі (сторінки FM 23-40 і 22-21), зміст однаковий.'),
   ...SEAT,...S1
@@ -709,7 +709,7 @@ return [
  ]}
 ]},
 // =====================================================================
-{id:'4.3.4',n:'4.3.4',ua:'Запуск двигуна',en:'Engine starting',tags:'запуск двигуна селектор запуску N1 TOT GENE PITOT FUEL P AVIONICS EPU CWP GOV engine starting start up',pages:['cards/p-100.jpg'],sec:[
+{id:'4.3.4',n:'4.3.4',ua:'Запуск двигуна',en:'Engine starting',tags:'запуск двигуна селектор запуску N1 TOT GENE PITOT FUEL P AVIONICS EPU CWP GOV engine starting start up',pages:['p-100.jpg'],sec:[
  {t:'Кроки 1–6: запуск',sy:'Запуск двигуна (FM 4.3 § 2): від перевірки табла GOV до контролю параметрів двигуна під час розкрутки.',ms:'',f:[
   note('На схемі FM сигнали CWP показано сірими плашками (не червоними й не жовтими); у тексті FM не пояснено, що саме це означає. <b>Звірити з оригіналом EN.</b>'),
   s(1,'sw','CWP','ПЕРЕВІРИТИ табло GOV'),
@@ -743,7 +743,7 @@ return [
 ];})();
 
 const PART_partD3_js=[
-{id:'4.3.5',n:'4.3.5',ua:'Запуск: перевірка після запуску двигуна (Run-up)',en:'Start up — Run-up check',tags:'запуск після запуску двигуна перевірка гідравліка акумулятор ACCU TST HYDR гідравлічна відсічка корекція FLIGHT HORN NR FIRE TST ENG FIRE run-up check start up hydraulic accumulator cut-off twist grip',pages:['cards/p-101.jpg','cards/p-102.jpg'],sec:[
+{id:'4.3.5',n:'4.3.5',ua:'Запуск: перевірка після запуску двигуна (Run-up)',en:'Start up — Run-up check',tags:'запуск після запуску двигуна перевірка гідравліка акумулятор ACCU TST HYDR гідравлічна відсічка корекція FLIGHT HORN NR FIRE TST ENG FIRE run-up check start up hydraulic accumulator cut-off twist grip',pages:['p-101.jpg','p-102.jpg'],sec:[
  {t:'1 Перевірка гідравліки',sy:'Після запуску двигуна перевіряють роботу гідроакумуляторів і гідравлічної відсічки на важелі «крок-газ».',ms:'',f:[
   warn('<b>Увага.</b> Якщо важіль «крок-газ» не заблоковано, він піде вгору, коли акумулятори розряджені або коли вимикач гідравлічної відсічки на ручці важеля «крок-газ» встановлено в OFF.'),
   ph('Перевірка акумуляторів'),
@@ -773,7 +773,7 @@ const PART_partD3_js=[
   t(6,'<b>Перевірка параметрів:</b><br>– жодна сигнальна лампа не горить;<br>– напруга та струм електросистеми;<br>– тиск масла двигуна.'),
   note('<b>Звірити з оригіналом EN:</b> у FM фраза «When NR ≥ 340 rpm» стоїть на початку сторінки перед п. 3 (як і «When N1 ≥ 67 %» у розділі запуску); тут вважається, що вона діє на п. 3–6. Біля [HORN] на сторінці FM зображено табло HORN сірим (стан лампи не уточнено).')]}
 ]},
-{id:'4.3.6',n:'4.3.6',ua:'Прокручування двигуна (Cranking)',en:'Cranking',tags:'прокручування двигуна cranking невдалий запуск перерваний запуск CRANK стартер FUEL P FUEL PUMP аварійний кран палива N1 failed start aborted start',pages:['cards/p-102.jpg'],sec:[
+{id:'4.3.6',n:'4.3.6',ua:'Прокручування двигуна (Cranking)',en:'Cranking',tags:'прокручування двигуна cranking невдалий запуск перерваний запуск CRANK стартер FUEL P FUEL PUMP аварійний кран палива N1 failed start aborted start',pages:['p-102.jpg'],sec:[
  {t:'Прокручування двигуна',sy:'Прокручування виконують після невдалого або перерваного запуску; його також можна застосовувати для перевірки чи в цілях технічного обслуговування.',ms:'',f:[
   warn('<b>Увага.</b> Не прокручувати двигун із закритим аварійним краном відсічення палива — це може пошкодити паливний насос високого тиску двигуна.'),
   note('<b>Примітка.</b> Дотримуватися обмеження за стартером двигуна (РОЗДІЛ 2.5 § 5).'),
@@ -790,7 +790,7 @@ const PART_partD3_js=[
 ];
 
 const PART_partD4_js=[
-{id:'4.4',n:'4.4',ua:'Зліт',en:'Takeoff',tags:'зліт перевірка перед зльотом takeoff before takeoff check HIGE HV діаграма фрикціони двері RC g',pages:['cards/p-103.jpg','cards/p-104.jpg'],sec:[
+{id:'4.4',n:'4.4',ua:'Зліт',en:'Takeoff',tags:'зліт перевірка перед зльотом takeoff before takeoff check HIGE HV діаграма фрикціони двері RC g',pages:['p-103.jpg','p-104.jpg'],sec:[
  {t:'1 Перевірка перед зльотом',sy:'Перевірка кабіни та систем безпосередньо перед зльотом.',ms:'',f:[
   s(1,'door','Двері','ЗАКРИТІ або розсувні двері ВІДКРИТІ й ЗАФІКСОВАНІ'),
   s(2,'sw','Фрикціони ручки керування та важеля «крок-газ»','ЗА ПОТРЕБИ'),
@@ -819,7 +819,7 @@ const PART_partD4_js=[
   tbl(['Етап','IAS','Висота'],[['Висіння (HIGE)','—','H = 5 ft (1,5 м)'],['Розгін','≈ 40 kt (74 км/год)','H ≈ 10 ft (3 м)'],['Набір','50 kt (93 км/год)','H = 40 ft (12 м)']]),
   warn('<b>Увага.</b> Для безпечної експлуатації траєкторія зльоту має уникати зони діаграми HV (див. розділ 5).')]}
 ]},
-{id:'4.5',n:'4.5',ua:'Набір висоти, крейсерський політ, маневри, заход і посадка',en:'Climb - cruise flight, maneuvers - approach - landing',tags:'набір висоти крейсер маневри заход посадка climb cruise approach landing Vy турбулентність навантаження сервоуправління VNE',pages:['cards/p-105.jpg','cards/p-106.jpg'],sec:[
+{id:'4.5',n:'4.5',ua:'Набір висоти, крейсерський політ, маневри, заход і посадка',en:'Climb - cruise flight, maneuvers - approach - landing',tags:'набір висоти крейсер маневри заход посадка climb cruise approach landing Vy турбулентність навантаження сервоуправління VNE',pages:['p-105.jpg','p-106.jpg'],sec:[
  {t:'1 Набір висоти',sy:'Набір висоти вище 100 ft (30 м) з максимальною швидкістю підйому.',ms:'',f:[
   p('Вище 100 ft (30 м) для максимальної швидкості набору висоти: встановити потужність до максимальної тривалої (Maximum Continuous Power) включно та оптимальну швидкість набору (Vy):'),
   tbl(['Одиниці','Vy (IAS)'],[['kt','65 kt на Hp = 0, мінус 1 kt на кожні 1000 ft'],['км/год','120 км/год на Hp = 0, мінус 2 км/год на кожні 300 м']])]},
@@ -848,7 +848,7 @@ const PART_partD4_js=[
   s(1,'col',COL,'ПЛАВНО ЗМЕНШУВАТИ','на висінні — до дотику'),
   s(2,'col',COL,'ПОВНІСТЮ ВНИЗ','після дотику')]}
 ]},
-{id:'4.6',n:'4.6',ua:'Вимкнення двигуна і несучого гвинта',en:'Engine and rotor shutdown',tags:'вимкнення двигуна гвинта shutdown rotor brake гальмо гвинта ACCU TST компенсатор педалей yaw load compensator VEMD flight report BATT PITOT HORN',pages:['cards/p-107.jpg','cards/p-108.jpg'],sec:[
+{id:'4.6',n:'4.6',ua:'Вимкнення двигуна і несучого гвинта',en:'Engine and rotor shutdown',tags:'вимкнення двигуна гвинта shutdown rotor brake гальмо гвинта ACCU TST компенсатор педалей yaw load compensator VEMD flight report BATT PITOT HORN',pages:['p-107.jpg','p-108.jpg'],sec:[
  {t:'1 Вимкнення двигуна і гвинта',sy:'Порядок вимкнення двигуна та зупинки несучого гвинта після польоту.',ms:'',f:[
   s(1,'cyc',CYC,'ПО ЦЕНТРУ'),
   s(2,'col',COL,'ЗАБЛОКУВАТИ'),
@@ -885,7 +885,7 @@ const PART_partD4_js=[
   t(14,'Встановити заглушки: трубки Піто, статичних отворів, повітрозабірника й вихлопу, чохли лопатей — за потреби.'),
   note('(*) Після доопрацювання MOD 07-4280.')]}
 ]},
-{id:'4.7',n:'4.7',ua:'Різне: місткість баків і паливомір',en:'Miscellaneous procedures and data',tags:'паливо бак місткість паливомір FUEL QTY tank capacity fuel gauge 540 літрів густина 0.79',pages:['cards/p-109.jpg'],sec:[
+{id:'4.7',n:'4.7',ua:'Різне: місткість баків і паливомір',en:'Miscellaneous procedures and data',tags:'паливо бак місткість паливомір FUEL QTY tank capacity fuel gauge 540 літрів густина 0.79',pages:['p-109.jpg'],sec:[
  {t:'1 Місткість баків',sy:'Максимальна місткість паливного бака та як читати паливомір FUEL QTY.',ms:'',f:[
   tbl(['Параметр','Значення'],[['Максимальна місткість','540 л (142,7 US gal — 427 кг — 941 lb)']]),
   ph('Паливомір (FUEL QTY)'),
@@ -894,7 +894,7 @@ const PART_partD4_js=[
   note('<b>Примітка 1.</b> Некорисний (невикористовуваний) залишок палива досягається, коли паливомір показує нуль.'),
   note('<b>Примітка 2.</b> Показ кількості палива в кг і витрати палива в кг/год базується на густині палива 0,79.')]}
 ]},
-{id:'4.8',n:'4.8',ua:'Робота в екстремальних погодних умовах',en:'Extreme weather operations',tags:'сильний вітер холодна погода high wind cold weather SUP.4 стоянка запуск вимкнення гальмо гвинта привязати',pages:['cards/p-110.jpg'],sec:[
+{id:'4.8',n:'4.8',ua:'Робота в екстремальних погодних умовах',en:'Extreme weather operations',tags:'сильний вітер холодна погода high wind cold weather SUP.4 стоянка запуск вимкнення гальмо гвинта привязати',pages:['p-110.jpg'],sec:[
  {t:'1 Сильний вітер (понад 30 kt)',sy:'Робота при вітрі понад 30 kt (56 км/год).',ms:'',f:[
   ph('Стоянка'),
   t(1,'Поставити вертоліт носом проти вітру. Тримати гальмо несучого гвинта ввімкненим, одна лопать — у положенні «12 годин». Чохли лопатей не знімати до запуску.'),
