@@ -3,17 +3,21 @@ const DEF = [['Бережці', NaN], ['Височьк', 8], ['Кладнів', 
   ['Згорани', 10], ['Рогові смоли', 7], ['Новогрузьк', 13], ['Вишнівка', 10], ['Гуща', 5], ['Рівне', 4], ['ЗПМ', 5], ['Посадка', 3]];
 let pts = DEF.map(([name, s]) => ({ name, s, h: NaN, m: NaN }));
 function renderPts() {
+  if (pts.some(q => Number.isFinite(q.v))) $('f-vary').checked = true;
+  $('pts').classList.toggle('usev', $('f-vary').checked); $('ptshead').classList.toggle('usev', $('f-vary').checked);
   $('pts').innerHTML = pts.map((q, i) =>
     '<div class="pt"><span class="no">' + (i + 1) + '</span>' +
     '<input type="text" class="txt nm" id="nm' + i + '" data-i="' + i + '" value="' + esc(q.name) + '" aria-label="Назва рубежу ' + (i + 1) + '">' +
     '<input type="text" class="sk" id="sk' + i + '" data-i="' + i + '" inputmode="decimal" ' + (i ? 'value="' + (Number.isFinite(q.s) ? String(q.s).replace('.', ',') : '') + '" placeholder="S, км"' : 'value="" placeholder="старт" disabled') + ' aria-label="Відстань до рубежу ' + (i + 1) + ', км">' +
     '<input type="text" class="hk" id="hk' + i + '" data-i="' + i + '" inputmode="decimal" value="' + (Number.isFinite(q.h) ? String(q.h).replace('.', ',') : '') + '" placeholder="Hрел" aria-label="Hрел на рубежі ' + (i + 1) + ', м">' +
+    (i ? '<input type="text" class="vk" id="vk' + i + '" data-i="' + i + '" inputmode="decimal" value="' + (Number.isFinite(q.v) ? String(q.v).replace('.', ',') : '') + '" placeholder="V на плечі, км/год" aria-label="Швидкість на плечі до рубежу ' + (i + 1) + ', км/год">' : '') +
     '<input type="text" class="mk" style="color:var(--red)" id="mk' + i + '" data-i="' + i + '" inputmode="decimal" value="' + (Number.isFinite(q.m) ? String(q.m).replace('.', ',') : '') + '" placeholder="HмБ" aria-label="HмБ на рубежі ' + (i + 1) + ', м">' +
     '<span class="ctl"><button type="button" data-up="' + i + '" aria-label="Підняти рубіж ' + (i + 1) + '"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-down="' + i + '" aria-label="Опустити рубіж ' + (i + 1) + '"' + (i < pts.length - 1 ? '' : ' disabled') + '>↓</button><button type="button" data-del="' + i + '" aria-label="Видалити рубіж ' + (i + 1) + '">×</button></span></div>').join('');
 }
+$('f-vary').addEventListener('change', () => { if (!$('f-vary').checked) pts.forEach(q => { q.v = NaN; }); renderPts(); renderFuel(); });
 $('pts').addEventListener('input', e => {
   const t = e.target, i = +t.dataset.i;
-  if (t.classList.contains('nm')) pts[i].name = t.value; else if (t.classList.contains('sk')) pts[i].s = parseNum(t.value); else if (t.classList.contains('hk')) pts[i].h = parseNum(t.value); else if (t.classList.contains('mk')) pts[i].m = parseNum(t.value);
+  if (t.classList.contains('nm')) pts[i].name = t.value; else if (t.classList.contains('sk')) pts[i].s = parseNum(t.value); else if (t.classList.contains('hk')) pts[i].h = parseNum(t.value); else if (t.classList.contains('mk')) pts[i].m = parseNum(t.value); else if (t.classList.contains('vk')) pts[i].v = parseNum(t.value);
   renderFuel();
 });
 $('pts').addEventListener('click', e => {
@@ -21,7 +25,7 @@ $('pts').addEventListener('click', e => {
   if (u) {
     const i = +(u.dataset.up ?? u.dataset.down), j = u.dataset.up != null ? i - 1 : i + 1;
     if (j < 0 || j >= pts.length) return;
-    ['name', 'h', 'm', 'lat', 'lon'].forEach(k => { const t = pts[i][k]; pts[i][k] = pts[j][k]; pts[j][k] = t; });
+    ['name', 'h', 'm', 'v', 'lat', 'lon'].forEach(k => { const t = pts[i][k]; pts[i][k] = pts[j][k]; pts[j][k] = t; });
     renderPts(); renderFuel();
     const nb = $((u.dataset.up != null ? 'nm' : 'nm') + j); if (nb) nb.focus();
     return;
@@ -67,30 +71,81 @@ function parseRouteFile(text) {
   } else if (root === 'kml') {
     const tr = [];
     all('coordinates').forEach(c => c.textContent.trim().split(/\s+/).forEach(t => { const [lo, la, al] = t.split(',').map(Number); if (Number.isFinite(lo) && Number.isFinite(la)) tr.push({ lat: la, lon: lo, alt: Number.isFinite(al) ? al : NaN }); }));
-    all('coord').forEach(c => { const [lo, la, al] = c.textContent.trim().split(/\s+/).map(Number); if (Number.isFinite(lo) && Number.isFinite(la)) tr.push({ lat: la, lon: lo, alt: Number.isFinite(al) ? al : NaN }); });
+    if (!tr.length) all('coord').forEach(c => { const [lo, la, al] = c.textContent.trim().split(/\s+/).map(Number); if (Number.isFinite(lo) && Number.isFinite(la)) tr.push({ lat: la, lon: lo, alt: Number.isFinite(al) ? al : NaN }); });
     const nearAlt = p => { let best = null, bd = Infinity; tr.forEach(t => { if (!Number.isFinite(t.alt)) return; const d = (t.lat - p.lat) ** 2 + ((t.lon - p.lon) * Math.cos(p.lat * Math.PI / 180)) ** 2; if (d < bd) { bd = d; best = t; } }); return best && bd < 4e-6 ? best.alt : NaN; };
     all('routePoint').forEach(r => { const p = { name: kid(r, 'name'), lat: +r.getAttribute('lat'), lon: +r.getAttribute('lon') }; p.alt = nearAlt(p); P.push(p); });
     if (!P.length) all('Placemark').forEach(pm => { const c = Array.from(pm.getElementsByTagNameNS('*', 'Point'))[0]; if (!c) return; const [lo, la, al] = kid(c, 'coordinates').split(',').map(Number); P.push({ name: kid(pm, 'name'), lat: la, lon: lo, alt: al > 0 ? al : NaN }); });
     const pm0 = all('Placemark')[0]; name = pm0 ? kid(pm0, 'name') : '';
-    if (P.length < 2 && tr.length) throw new Error('У файлі є лише лінія маршруту без названих точок. Додайте в Guru Maps точки маршруту.');
+    if (P.length < 2 && tr.length > 1) return { name, track: true, pts: tr };
   } else throw new Error('Невідомий формат файлу.');
   const R = P.filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lon));
   if (R.length < 2) throw new Error('У файлі менше двох точок маршруту.');
   return { name, pts: R };
 }
+/* вибір точок маршруту при імпорті: проміжні точки (без власної назви, або з автоназвою «… громада, … район») не потрапляють у таблицю,
+   але їхня відстань додається до плеча між залишеними точками */
+const RT = { r: null, keep: [], cum: [] };
+const isAutoName = (n, i, last) => { n = (n || '').trim(); return !n || /^[\d\s.,;:°'"-]*$/.test(n) || /безімен/i.test(n) || (/,/.test(n) && /(громада|район|область|україна|oblast|district|county)/i.test(n)); };
+function rdp(P, tol) {
+  const n = P.length, k = new Array(n).fill(false); k[0] = k[n - 1] = true;
+  const kx = Math.cos(P[0].lat * Math.PI / 180) * 111.195, ky = 111.195, X = P.map(p => [p.lon * kx, p.lat * ky]);
+  const st = [[0, n - 1]];
+  while (st.length) {
+    const [a, b] = st.pop(); if (b <= a + 1) continue;
+    const [x1, y1] = X[a], dx = X[b][0] - x1, dy = X[b][1] - y1, L = Math.hypot(dx, dy) || 1e-9;
+    let m = -1, md = 0;
+    for (let i = a + 1; i < b; i++) { const d = Math.abs(dy * (X[i][0] - x1) - dx * (X[i][1] - y1)) / L; if (d > md) { md = d; m = i; } }
+    if (md > tol) { k[m] = true; st.push([a, m], [m, b]); }
+  }
+  return k;
+}
+function pickAuto() {
+  const r = RT.r, n = r.pts.length;
+  if (r.track) { const tol = Math.max(0.1, parseNum($('rt-tol').value) || 2); RT.keep = rdp(r.pts, tol); }
+  else RT.keep = r.pts.map((p, i) => i === 0 || i === n - 1 || !isAutoName(p.name));
+}
+function pickRender() {
+  const r = RT.r, box = $('rt-list');
+  box.innerHTML = r.pts.map((p, i) => '<label class="rtrow"><input type="checkbox" data-k="' + i + '"' + (RT.keep[i] ? ' checked' : '') + (i === 0 || i === r.pts.length - 1 ? ' disabled' : '') + '><span class="rtn">' + (i + 1) + '</span><span class="rtt">' + esc((p.name || '').trim() || (r.track ? 'точка треку' : 'без назви')) + '</span><span class="rtk">' + String(Math.round(RT.cum[i] * 10) / 10).replace('.', ',') + ' км</span></label>').join('');
+  pickSum();
+}
+function pickSum() {
+  const c = RT.keep.filter(Boolean).length;
+  $('rt-sum').textContent = 'Усього точок у файлі: ' + RT.r.pts.length + ', залишити в маршруті: ' + c + ', довжина по всіх точках ' + String(Math.round(RT.cum[RT.cum.length - 1] * 10) / 10).replace('.', ',') + ' км.';
+  $('rt-ok').disabled = c < 2;
+}
+function openPick(r) {
+  RT.r = r; RT.cum = [0];
+  for (let i = 1; i < r.pts.length; i++) RT.cum.push(RT.cum[i - 1] + geoKm(r.pts[i - 1], r.pts[i]));
+  $('rt-tolw').hidden = !r.track;
+  $('rt-hint').textContent = r.track ? 'У файлі лише записаний трек без названих точок. Залишено початок, кінець і повороти (точність вище = менше точок). Відстань між ними додає всі проміжні точки.' : 'Зміни одразу потрапляють у таблицю нижче й на скріншот ШПП. Точки з власною назвою, перша й остання залишені. Безіменні та з автоназвою (громада, район) вважаються проміжними: їхня відстань додається до плеча.';
+  RT.bak = { pts: pts, to: $('to-h').value, name: $('fu-route') ? $('fu-route').value : '' };
+  pickAuto(); pickRender(); pickApply(false); $('rt-pick').hidden = false;
+  $('rt-pick').scrollIntoView({ block: 'nearest' });
+}
+function pickApply(close) {
+  const r = RT.r, idx = []; r.pts.forEach((p, i) => { if (RT.keep[i]) idx.push(i); });
+  let tn = 0;
+  pts = idx.map((k, j) => { const p = r.pts[k]; let nm = (p.name || '').trim(); if (r.track) nm = j === 0 ? 'Зліт' : j === idx.length - 1 ? 'Посадка' : 'Т' + (++tn); else if (isAutoName(nm)) nm = j === 0 ? 'Зліт' : j === idx.length - 1 ? 'Посадка' : ''; const via = []; if (j) { let last = null; for (let m = idx[j - 1] + 1; m < k; m++) { const q = r.pts[m]; if (!last || geoKm(last, q) >= 0.4) { via.push([Math.round(q.lat * 1e5) / 1e5, Math.round(q.lon * 1e5) / 1e5]); last = q; } } } return { lat: p.lat, lon: p.lon, via, name: nm, s: j ? Math.round((RT.cum[k] - RT.cum[idx[j - 1]]) * 10) / 10 : NaN, h: Number.isFinite(p.alt) ? Math.round(p.alt) : NaN, m: NaN }; });
+  $('to-h').value = Number.isFinite(pts[0].h) ? String(pts[0].h) : ''; $('to-m').value = '';
+  if (r.name && $('fu-route') && !r.track) $('fu-route').value = (r.name.length > 60 ? '' : r.name).trim() || $('fu-route').value;
+  NP.pos = []; NP.placing = !!NP.img; if (NP.img) { npDraw(); npMsg(); }
+  renderPts(); renderFuel();
+  const tot = pts.reduce((a, p) => a + (Number.isFinite(p.s) ? p.s : 0), 0), nh = pts.filter(p => Number.isFinite(p.h)).length;
+  if (close !== false) $('rt-pick').hidden = true;
+  $('rt-st').textContent = 'Завантажено точок: ' + pts.length + ' (з ' + r.pts.length + ' у файлі), довжина ' + String(Math.round(tot * 10) / 10).replace('.', ',') + ' км' + (nh ? ', Hрел є для ' + nh + ' точок (з карти, наближено, перевірте)' : ', висот у файлі немає');
+}
+$('rt-list').addEventListener('change', e => { const k = e.target.dataset.k; if (k == null) return; RT.keep[+k] = e.target.checked; pickSum(); pickApply(false); });
+$('rt-tol').addEventListener('change', () => { pickAuto(); pickRender(); pickApply(false); });
+$('rt-ok').addEventListener('click', () => pickApply(true));
+$('rt-cancel').addEventListener('click', () => { if (RT.bak) { pts = RT.bak.pts; $('to-h').value = RT.bak.to; if ($('fu-route')) $('fu-route').value = RT.bak.name; NP.pos = []; renderPts(); renderFuel(); $('rt-st').textContent = 'Імпорт скасовано, повернуто попередній маршрут.'; } $('rt-pick').hidden = true; });
 $('rt-file').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0], st = $('rt-st'); e.target.value = '';
   if (!f) return;
   try {
     if (/\.kmz$/i.test(f.name)) throw new Error('Це KMZ (архів). Збережіть маршрут як KML.');
     const r = parseRouteFile(await f.text());
-    pts = r.pts.map((p, i) => ({ lat: p.lat, lon: p.lon, name: p.name.trim(), s: i ? Math.round(geoKm(r.pts[i - 1], p) * 10) / 10 : NaN, h: Number.isFinite(p.alt) ? Math.round(p.alt) : NaN, m: NaN }));
-    $('to-h').value = Number.isFinite(pts[0].h) ? String(pts[0].h) : ''; $('to-m').value = '';
-    if (r.name && $('fu-route')) $('fu-route').value = r.name.trim();
-    NP.pos = []; NP.placing = !!NP.img; if (NP.img) { npDraw(); npMsg(); }
-    renderPts(); renderFuel();
-    const tot = pts.reduce((a, p) => a + (Number.isFinite(p.s) ? p.s : 0), 0), nh = pts.filter(p => Number.isFinite(p.h)).length;
-    st.textContent = 'Завантажено точок: ' + pts.length + ', довжина ' + String(Math.round(tot * 10) / 10).replace('.', ',') + ' км' + (nh ? ', Hрел є для ' + nh + ' точок (з карти, наближено — перевірте)' : ', висот у файлі немає');
+    openPick(r);
   } catch (err) { st.textContent = 'Помилка: ' + (err && err.message || err); }
 });
 /* штурманський план: скріншоти, точки, підписи, лінії, план зв'язку, примітки, розкладка */
@@ -174,7 +229,8 @@ function mkAnn(X, isMap) {
     if (A.isMap) {
       const xy = A.pos.map(q => [q.x * W, q.y * H]);
       c.lineWidth = 3; c.strokeStyle = '#c62828';
-      c.beginPath(); xy.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke();
+      const vn = viaNorm(pts, A.pos, A.cv.width, A.cv.height);
+      c.beginPath(); xy.forEach((q, i) => { if (i) (vn && vn[i] || []).forEach(v => c.lineTo(v.x * W, v.y * H)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.stroke();
       xy.forEach((q, i) => { c.beginPath(); c.arc(q[0], q[1], 9, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#000'; c.stroke(); c.fillStyle = '#000'; c.font = 'bold 12px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), q[0], q[1]); });
     }
     c.textAlign = 'left'; c.textBaseline = 'middle';
@@ -378,10 +434,10 @@ function setHeights(list, key) { pts.forEach((q, i) => { q[key] = i < list.lengt
 const listH = () => $('hpaste').value.split(/[\s;]+/).filter(Boolean).map(parseNum);
 $('applyh').addEventListener('click', () => setHeights(listH(), 'h'));
 $('applym').addEventListener('click', () => setHeights(listH(), 'm'));
-$('autom').addEventListener('click', () => { const m = num('madd'); if (bad(m)) { $('madd').setAttribute('aria-invalid', 'true'); return; } $('madd').setAttribute('aria-invalid', 'false'); pts.forEach(q => { q.m = Number.isFinite(q.h) ? q.h + m : NaN; }); { const th = num('to-h'); $('to-m').value = Number.isFinite(th) ? String(th + m).replace('.', ',') : ''; } renderPts(); renderFuel(); });
+$('autom').addEventListener('click', () => { const m = num('madd'); if (bad(m)) { $('madd').setAttribute('aria-invalid', 'true'); return; } $('madd').setAttribute('aria-invalid', 'false'); pts.forEach((q, i) => { q.m = Number.isFinite(q.h) ? q.h + (i === 0 || i === pts.length - 1 ? 0 : m) : NaN; }); { const th = num('to-h'); $('to-m').value = Number.isFinite(th) ? String(th).replace('.', ',') : ''; } renderPts(); renderFuel(); });
 $('clearh').addEventListener('click', () => { $('hpaste').value = ''; $('to-h').value = ''; $('to-m').value = ''; pts.forEach(q => { q.h = NaN; q.m = NaN; }); renderPts(); renderFuel(); });
 function profileSvg(r) {
-  const PS = r.rows;
+  const PS = r.rows.filter(x => !x.start);
   const sh = PS.filter(x => Number.isFinite(x.h)), sm = PS.filter(x => Number.isFinite(x.m));
   if (sh.length < 2 && sm.length < 2) return '';
   const W = 640, H = 210, L = 44, R = 14, T = 22, B = 34;
@@ -408,7 +464,7 @@ function profileSvg(r) {
 function readFuel() {
   const l = String($('f-l').value).trim();
   return { empty: num('f-empty'), crew: num('f-crew'), cargo: num('f-cargo'), fuelKg: num('f-kg'), fuelL: l === '' ? 0 : num('f-l'),
-    toH: num('to-h'), toM: num('to-m'), v: num('f-v'), q: num('f-q'), qTo: num('f-qto'), tTo: num('f-tto'), pts: pts.map(x => ({ name: x.name, s: x.s, h: x.h, m: x.m })) };
+    toH: num('to-h'), toM: num('to-m'), v: num('f-v'), q: num('f-q'), qTo: num('f-qto'), tTo: num('f-tto'), vary: $('f-vary').checked, pts: pts.map(x => ({ name: x.name, s: x.s, h: x.h, m: x.m, v: x.v, via: x.via })) };
 }
 function checksFuel() {
   const { I, err, warn, val } = mkChecker();
@@ -431,7 +487,6 @@ function checksFuel() {
     if (m > 1800) warn('to-m', 'Зліт: HмБ ' + m + ' м вище за шкалу бланка (1800 м).');
     if (Number.isFinite(h) && Number.isFinite(m)) {
       if (m < h) err('to-m', 'Зліт: HмБ (' + m + ' м) нижче за Hрел (' + h + ' м) — політ під рельєфом.', false);
-      else if (Number.isFinite(moc) && moc > 0 && m - h < moc) low.push({ id: 'to-m', d: m - h, nm: 'Зліт' });
     }
   }
   pts.forEach((x, i) => {
@@ -447,7 +502,7 @@ function checksFuel() {
     if (m > 1800) warn('mk' + i, nm + ': HмБ ' + m + ' м вище за шкалу бланка (1800 м) — у PDF точка стане на верхню межу.');
     if (Number.isFinite(h) && Number.isFinite(m)) {
       if (m < h) err('mk' + i, nm + ': HмБ (' + m + ' м) нижче за Hрел (' + h + ' м) — політ під рельєфом.', false);
-      else if (Number.isFinite(moc) && moc > 0 && m - h < moc) low.push({ id: 'mk' + i, d: m - h, nm });
+      else if (i > 0 && i < pts.length - 1 && Number.isFinite(moc) && moc > 0 && m - h < moc) low.push({ id: 'mk' + i, d: m - h, nm });
     }
   });
   if (low.length) {
@@ -484,7 +539,7 @@ function renderFuel() {
   const t = r.tot, neg = t.remKg < 0;
   const hm = sec => Math.floor(sec / 3600) + ' год ' + pad2(Math.floor(sec % 3600 / 60)) + ' хв';
   const body = r.rows.map(rw => {
-    if (rw.start) return '<tr><td>Зліт (повний бак)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="rem">' + I(rw.remKg) + '</td><td>' + I(rw.remL) + '</td><td>' + I(rw.weight) + '</td></tr>';
+    if (rw.start) return '<tr><td>Запуск (повний бак)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="rem">' + I(rw.remKg) + '</td><td>' + I(rw.remL) + '</td><td>' + I(rw.weight) + '</td></tr>';
     return '<tr' + (rw.remKg < 0 ? ' class="neg"' : '') + '><td>' + esc(rw.name) + '</td><td>' + (rw.s == null ? '—' : nf(rw.s)) + '</td><td>' + hms(rw.t, false) + '</td><td>' + I(rw.kg) + '</td><td>' + I(rw.l) +
       '</td><td>' + (rw.cumS == null ? '—' : nf(rw.cumS)) + '</td><td>' + (rw.cumT == null ? '—' : hms(rw.cumT, true)) + '</td><td>' + I(rw.cumKg) + '</td><td>' + I(rw.cumL) +
       '</td><td class="rem">' + I(rw.remKg) + '</td><td>' + I(rw.remL) + '</td><td>' + I(rw.weight) + '</td></tr>';
@@ -542,7 +597,7 @@ async function exportPdf(kind) {
     let plan = null;
     if (kind === 'fuel' && ($('np-on').checked || $('np-memo').checked)) {
       const geo = npGeo(), hasImg = !!NP.img, wantPage = $('np-on').checked;
-      plan = { page: wantPage && (hasImg || geo), memo: $('np-memo').checked, img: NP.img, pos: NP.pos, labels: NP.labels, strokes: NP.strokes, arrows: $('np-arrows').checked, layout: PLAN.layout, items: npItems(), geo, pts: pts.map(q => ({ name: q.name, lat: q.lat, lon: q.lon })), decl: npDecl() };
+      plan = { page: wantPage && (hasImg || geo), memo: $('np-memo').checked, img: NP.img, pos: NP.pos, labels: NP.labels, strokes: NP.strokes, arrows: $('np-arrows').checked, layout: PLAN.layout, items: npItems(), geo, pts: pts.map(q => ({ name: q.name, lat: q.lat, lon: q.lon, via: q.via })), via: (hasImg && NP.cv && NP.pos.length === pts.length) ? viaNorm(pts, NP.pos, NP.cv.width, NP.cv.height) : null, decl: npDecl() };
       if (wantPage && !plan.page) st.textContent = 'Сторінку плану не додано: немає ні скріншота, ні координат точок (завантажте маршрут з файлу).';
     }
     const out = kind === 'fuel' ? buildFuelPdf(fb, src.r, src.p, meta, plan) : buildMocPdf(fb, src.a, src.n, src.p, meta);

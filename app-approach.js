@@ -204,7 +204,7 @@ function snapshot(scope) {
     else if (el.id) v[el.id] = el.value;
   });
   const d = { v, r };
-  if (scope === 'fuel') d.pts = pts.map(x => ({ lat: Number.isFinite(x.lat) ? x.lat : null, lon: Number.isFinite(x.lon) ? x.lon : null, name: x.name, s: Number.isFinite(x.s) ? x.s : null, h: Number.isFinite(x.h) ? x.h : null, m: Number.isFinite(x.m) ? x.m : null }));
+  if (scope === 'fuel') d.pts = pts.map(x => ({ lat: Number.isFinite(x.lat) ? x.lat : null, lon: Number.isFinite(x.lon) ? x.lon : null, name: x.name, s: Number.isFinite(x.s) ? x.s : null, h: Number.isFinite(x.h) ? x.h : null, m: Number.isFinite(x.m) ? x.m : null, v: Number.isFinite(x.v) ? x.v : null, via: x.via && x.via.length ? x.via : null }));
   return d;
 }
 function restore(scope, d) {
@@ -213,8 +213,8 @@ function restore(scope, d) {
     else if (el.id && d.v && d.v[el.id] != null) { el.value = d.v[el.id]; if (el.value !== '') el.dataset.touched = '1'; else delete el.dataset.touched; }
   });
   if (scope === 'fuel' && Array.isArray(d.pts) && d.pts.length >= 2) {
-    pts = d.pts.map(x => ({ lat: x.lat == null ? undefined : x.lat, lon: x.lon == null ? undefined : x.lon, name: x.name || '', s: x.s == null ? NaN : x.s, h: x.h == null ? NaN : x.h, m: x.m == null ? NaN : x.m }));
-    renderPts();
+    pts = d.pts.map(x => ({ lat: x.lat == null ? undefined : x.lat, lon: x.lon == null ? undefined : x.lon, name: x.name || '', s: x.s == null ? NaN : x.s, h: x.h == null ? NaN : x.h, m: x.m == null ? NaN : x.m, v: x.v == null ? NaN : x.v, via: x.via || undefined }));
+    $('f-vary').checked = false; renderPts();
   }
   if (scope === 'moc') { applyTable(); if (d.v && d.v.moc != null) $('moc').value = d.v.moc; }
   REFRESH[scope]();

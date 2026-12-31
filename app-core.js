@@ -50,14 +50,14 @@ function calcFuel(p) {
   const kgPerL = p.fuelL > 0 ? p.fuelKg / p.fuelL : 0.8;
   const base = p.empty + p.crew + p.cargo;
   const toKg = p.qTo * p.tTo / 60;
-  const p0 = p.pts[0] || {}, rows = [{ name: 'Зліт', start: true, h: Number.isFinite(p.toH) ? p.toH : p0.h, m: Number.isFinite(p.toM) ? p.toM : p0.m, remKg: p.fuelKg, remL: p.fuelKg / kgPerL, weight: base + p.fuelKg }];
-  let cumS = 0, cumT = 0, cumKg = toKg;
+  const p0 = p.pts[0] || {}, rows = [{ name: 'Запуск', start: true, h: Number.isFinite(p.toH) ? p.toH : p0.h, m: Number.isFinite(p.toM) ? p.toM : p0.m, remKg: p.fuelKg, remL: p.fuelKg / kgPerL, weight: base + p.fuelKg }];
+  let cumS = 0, cumT = 0, cumKg = toKg, vCur = p.v;
   p.pts.forEach((q, i) => {
     let s = null, t, kg;
     if (i === 0) { t = p.tTo * 60; kg = toKg; }
-    else { s = q.s; t = s / p.v * 3600; kg = p.q * t / 3600; cumS += s; cumT += t; cumKg += kg; }
+    else { if (p.vary && q.v > 0) vCur = q.v; s = q.s; t = s / vCur * 3600; kg = p.q * t / 3600; cumS += s; cumT += t; cumKg += kg; }
     const rem = p.fuelKg - cumKg;
-    rows.push({ name: q.name, h: q.h, m: q.m, s, t, kg, l: kg / kgPerL, cumS: i ? cumS : null, cumT: i ? cumT : null,
+    rows.push({ name: q.name, h: (i === 0 && !Number.isFinite(q.h)) ? rows[0].h : q.h, m: (i === 0 && !Number.isFinite(q.m)) ? rows[0].m : q.m, vUsed: i ? vCur : null, s, t, kg, l: kg / kgPerL, cumS: i ? cumS : null, cumT: i ? cumT : null,
       cumKg, cumL: cumKg / kgPerL, remKg: rem, remL: rem / kgPerL, weight: base + rem });
   });
   const last = rows[rows.length - 1];
@@ -307,6 +307,20 @@ function buildMemoPage(pdf) {
   let sz = 11.5; while (sz > 6.5 && run(sz, false) > 200) sz -= 0.2;
   run(sz, true);
 }
+/* геопривʼязка скріншота (карта північ-угору, Меркатор): з поставлених точок знаходимо lat/lon → нормовані x,y і розкладаємо проміжні точки ділянок */
+const mercY = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
+function viaNorm(P, pos, W, H) {
+  const n = Math.min(P.length, pos.length), A = [];
+  for (let i = 0; i < n; i++) if (Number.isFinite(P[i].lat) && Number.isFinite(P[i].lon)) A.push({ l: P[i].lon * Math.PI / 180, y: mercY(P[i].lat), x: pos[i].x * W, z: pos[i].y * H });
+  if (A.length < 2) return null;
+  const m = k => A.reduce((a, q) => a + q[k], 0) / A.length, ml = m('l'), my = m('y'), mx = m('x'), mz = m('z');
+  let num = 0, den = 0; A.forEach(q => { num += (q.l - ml) * (q.x - mx) - (q.y - my) * (q.z - mz); den += (q.l - ml) ** 2 + (q.y - my) ** 2; });
+  if (den < 1e-12) return null;
+  const s = num / den, tx = mx - s * ml, ty = mz + s * my;
+  let e = 0; A.forEach(q => { e += (s * q.l + tx - q.x) ** 2 + (-s * q.y + ty - q.z) ** 2; });
+  if (!(s > 0) || Math.sqrt(e / A.length) > 0.05 * Math.min(W, H)) return null;
+  return P.map((p, i) => (i && i < n && p.via && p.via.length) ? p.via.map(([la, lo]) => ({ x: (s * lo * Math.PI / 180 + tx) / W, y: (-s * mercY(la) + ty) / H })) : null);
+}
 const bearingDeg = (a, b) => {
   const r = Math.PI / 180, p1 = a.lat * r, p2 = b.lat * r, dl = (b.lon - a.lon) * r;
   return (Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / r + 360) % 360;
@@ -418,7 +432,7 @@ function buildPlanPage(pdf, r, p, meta, plan) {
   const items = plan.items || [], RC = planRects(plan.layout || 'C', items.length), mapR = RC.map;
   const BX = mapR.x, BY = mapR.y, BW = mapR.w, BH = mapR.h, P = plan.pts, n = P.length;
   const hasXY = plan.img && plan.pos && plan.pos.length === n;
-  let xy = null, box = { x: BX, y: BY, w: BW, h: BH }, lbl = [];
+  let xy = null, box = { x: BX, y: BY, w: BW, h: BH }, lbl = [], geoXY = null;
   if (plan.img) {
     const sc = Math.min(BW / plan.img.w, BH / plan.img.h), w = plan.img.w * sc, h = plan.img.h * sc;
     box = { x: BX + (BW - w) / 2, y: BY + (BH - h) / 2, w, h };
@@ -433,6 +447,7 @@ function buildPlanPage(pdf, r, p, meta, plan) {
     const pad = 22, sc = Math.min((BW - 2 * pad) / Math.max(x1 - x0, 0.01), (BH - 2 * pad) / Math.max(y1 - y0, 0.01));
     const ox = BX + (BW - (x1 - x0) * sc) / 2, oy = BY + (BH - (y1 - y0) * sc) / 2;
     xy = raw.map(a => [ox + (a[0] - x0) * sc, oy + (a[1] - y0) * sc]);
+    geoXY = (la, lo) => [ox + (lo * kx - x0) * sc, oy + (-la * ky - y0) * sc];
     const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500].find(v => v * sc >= 25) || 500;
     pg.line(BX + 8, BY + BH - 8, BX + 8 + nice * sc, BY + BH - 8, 0.5);
     pg.line(BX + 8, BY + BH - 9.5, BX + 8, BY + BH - 6.5, 0.5); pg.line(BX + 8 + nice * sc, BY + BH - 9.5, BX + 8 + nice * sc, BY + BH - 6.5, 0.5);
@@ -441,13 +456,24 @@ function buildPlanPage(pdf, r, p, meta, plan) {
     pg.text('Пн', BX + BW - 10, BY + 21, 8, { bold: true, align: 'c' });
   }
   if (xy) {
-    const rows = r.rows, occ = [], segs = [];
-    for (let i = 1; i < n; i++) segs.push([xy[i - 1], xy[i]]);
-    for (let i = 1; i < n; i++) { pg.line(xy[i - 1][0], xy[i - 1][1], xy[i][0], xy[i][1], 1.5, '1 G'); pg.line(xy[i - 1][0], xy[i - 1][1], xy[i][0], xy[i][1], 0.55, '0 G'); }
+    const rows = r.rows, occ = [], segs = [], path = [null];
+    for (let i = 1; i < n; i++) {
+      let vv = [];
+      if (plan.img && plan.via && plan.via[i]) vv = plan.via[i].map(q => [box.x + q.x * box.w, box.y + q.y * box.h]);
+      else if (!plan.img && P[i].via && P[i].via.length && plan.geo) vv = P[i].via.map(([la, lo]) => geoXY(la, lo));
+      path.push([xy[i - 1]].concat(vv, [xy[i]]));
+      for (let k = 1; k < path[i].length; k++) segs.push([path[i][k - 1], path[i][k]]);
+    }
+    for (let i = 1; i < n; i++) for (let k = 1; k < path[i].length; k++) { const a = path[i][k - 1], b = path[i][k]; pg.line(a[0], a[1], b[0], b[1], 1.5, '1 J 1 j 1 G'); }
+    for (let i = 1; i < n; i++) for (let k = 1; k < path[i].length; k++) { const a = path[i][k - 1], b = path[i][k]; pg.line(a[0], a[1], b[0], b[1], 0.55, '1 J 1 j 0 G'); }
+    const ptAt = (pa, f) => {
+      let tot = 0; for (let k = 1; k < pa.length; k++) tot += Math.hypot(pa[k][0] - pa[k - 1][0], pa[k][1] - pa[k - 1][1]);
+      let d = tot * f; for (let k = 1; k < pa.length; k++) { const a = pa[k - 1], b = pa[k], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= L || k === pa.length - 1) { const t = L ? Math.min(1, d / L) : 0; return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, dx: b[0] - a[0], dy: b[1] - a[1], tot }; } d -= L; }
+    };
     if (plan.arrows) for (let i = 1; i < n; i++) {
-      const a = xy[i - 1], b = xy[i], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
-      if (L < 14) continue;
-      const ux = dx / L, uy = dy / L, nx = -uy, ny = ux, cx = a[0] + dx * 0.62, cy = a[1] + dy * 0.62, tip = [cx + ux * 1.5, cy + uy * 1.5], w1 = [cx - ux * 1.3 + nx * 1.5, cy - uy * 1.3 + ny * 1.5], w2 = [cx - ux * 1.3 - nx * 1.5, cy - uy * 1.3 - ny * 1.5];
+      const q0 = ptAt(path[i], 0.62), dx = q0.dx, dy = q0.dy, L = Math.hypot(dx, dy);
+      if (q0.tot < 14 || !L) continue;
+      const ux = dx / L, uy = dy / L, nx = -uy, ny = ux, cx = q0.x, cy = q0.y, tip = [cx + ux * 1.5, cy + uy * 1.5], w1 = [cx - ux * 1.3 + nx * 1.5, cy - uy * 1.3 + ny * 1.5], w2 = [cx - ux * 1.3 - nx * 1.5, cy - uy * 1.3 - ny * 1.5];
       pg.line(w1[0], w1[1], tip[0], tip[1], 1.5, '1 J 1 j 1 G'); pg.line(w2[0], w2[1], tip[0], tip[1], 1.5, '1 J 1 j 1 G');
       pg.line(w1[0], w1[1], tip[0], tip[1], 0.55, '1 J 1 j 0 G'); pg.line(w2[0], w2[1], tip[0], tip[1], 0.55, '1 J 1 j 0 G');
       occ.push([cx - 2.6, cy - 2.6, cx + 2.6, cy + 2.6]);
@@ -467,15 +493,15 @@ function buildPlanPage(pdf, r, p, meta, plan) {
       occ.push(c.rc); names.push([nm, c.rc]);
     }
     for (let i = 1; i < n; i++) {
-      const a = xy[i - 1], b = xy[i], rw = rows[i + 1];
+      const rw = rows[i + 1], merged = !!(P[i].via && P[i].via.length);
       let mc = null;
-      if (plan.geo) mc = Math.round(((bearingDeg(P[i - 1], P[i]) - plan.decl) % 360 + 360) % 360) % 360;
+      if (plan.geo && !merged) mc = Math.round(((bearingDeg(P[i - 1], P[i]) - plan.decl) % 360 + 360) % 360) % 360;
       const sT = rw && rw.s != null ? nf(rw.s) : '—', tT = rw && Number.isFinite(rw.t) ? hms(rw.t, false) : '—', kT = mc == null ? '' : String(mc).padStart(3, '0') + '°';
       const fw = Math.max(pg.tw(sT, 7.5, true), pg.tw(tT, 7.5, true)) + 1, kw = kT ? pg.tw(kT, 8.8, true) + 1.4 : 0, w = fw + kw, h = 7.4;
-      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; let nx = -dy / L, ny = dx / L;
       const cands = [];
       [0.5, 0.38, 0.62, 0.28, 0.72].forEach(f => [1, -1].forEach(sd => [0, 5, 10, 16].forEach(d => {
-        const off = (w / 2 * Math.abs(nx) + h / 2 * Math.abs(ny) + 0.8 + d) * sd, cx = a[0] + dx * f + nx * off, cy = a[1] + dy * f + ny * off;
+        const q1 = ptAt(path[i], f), L = Math.hypot(q1.dx, q1.dy) || 1, nx = -q1.dy / L, ny = q1.dx / L;
+        const off = (w / 2 * Math.abs(nx) + h / 2 * Math.abs(ny) + 0.8 + d) * sd, cx = q1.x + nx * off, cy = q1.y + ny * off;
         cands.push({ rc: [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], cx, cy, pen: Math.abs(f - 0.5) * 2 + d * 0.05 + (ny * sd > 0 ? 0.4 : 0) });
       })));
       const c = best(cands); occ.push(c.rc);
@@ -537,7 +563,7 @@ function buildFuelPdf(fb, r, p, meta, plan) {
   const RED = '0.78 0.06 0.06 rg', REDS = '0.78 0.06 0.06 RG';
   const trace = (key, stroke, fillc, up) => {
     const hp = [];
-    r.rows.forEach((rw, j) => { const h = rw[key]; if (Number.isFinite(h)) hp.push([GX + (j + 0.5) * cw, hpos(h), h, false]); });
+    r.rows.forEach((rw, j) => { const h = rw[key]; if (!rw.start && Number.isFinite(h)) hp.push([GX + (j + 0.5) * cw, hpos(h), h, false]); });
     for (let k = 1; k < hp.length; k++) pg.line(hp[k - 1][0], hp[k - 1][1], hp[k][0], hp[k][1], 0.6, stroke);
     hp.forEach(q => { pg.rect(q[0] - 0.7, q[1] - 0.7, 1.4, 1.4, { fill: fillc }); if (!q[3]) pg.text(I(q[2]), q[0], q[1] + (up ? -1.2 : 2.6), 5, { align: 'c', col: stroke === '0 G' ? '0 g' : RED }); });
   };
@@ -547,7 +573,7 @@ function buildFuelPdf(fb, r, p, meta, plan) {
   pg.text('HмБ — мінімально безпечна висота', X0, 95, 6.5, { col: RED });
   const ty = gy + nR * rh + 3, hh = 7.5, rhh = 5;
   cell(pg, X0, ty, GX - X0, hh, 'Контрольні рубежі', { bold: true, align: 'l' });
-  r.rows.forEach((rw, j) => cell(pg, GX + j * cw, ty, cw, hh, rw.start ? 'Зліт' : rw.name, { bold: true, size: 6 }));
+  r.rows.forEach((rw, j) => cell(pg, GX + j * cw, ty, cw, hh, rw.start ? 'Запуск' : rw.name, { bold: true, size: 6 }));
   cell(pg, GX + r.rows.length * cw, ty, cw, hh, 'сума', { bold: true, size: 6 });
   const defs = [
     ['S по етапах (км)', true, rw => rw.start ? '' : rw.s == null ? '—' : nf(rw.s), nf(r.tot.S)],
